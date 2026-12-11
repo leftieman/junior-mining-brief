@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S&amp;P 500 Powerbar Execution Dashboard — 2026-12-11</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #161f31;
+      --surface-hover: #1b263c;
+      --border: #1e293b;
+      --border-strong: #2d3b52;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.13);
+      --green-border: rgba(34, 197, 94, 0.36);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.13);
+      --red-border: rgba(239, 68, 68, 0.36);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.13);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --slate-bg: rgba(148, 163, 184, 0.11);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px 22px 32px;
+      background: radial-gradient(circle at top right, #131c2e 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.42;
+    }
+
+    .container {
+      max-width: 1760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    header.top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 18px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill strong { color: var(--text); }
+    .pill.bull { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .pill.bear { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .pill.warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+
+    .nav-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      transition: background 0.15s ease;
+    }
+
+    .nav-link:hover { background: rgba(56, 189, 248, 0.22); }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 650;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-value.green { color: var(--green); }
+    .kpi-value.red { color: var(--red); }
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.amber { color: var(--amber); }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chg-badge {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+      font-weight: 650;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .chg-badge.pos { background: var(--green-bg); color: var(--green); }
+    .chg-badge.neg { background: var(--red-bg); color: var(--red); }
+    .chg-badge.flat { background: var(--slate-bg); color: var(--muted); }
+
+    /* Regime / Brief Strip */
+    .brief-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .brief-strip strong { color: var(--text); }
+
+    .catalyst-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .catalyst-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .catalyst-item a:hover { text-decoration: underline; }
+
+    /* Panel / Sections */
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      background: rgba(22, 31, 49, 0.55);
+    }
+
+    .panel-title-wrap h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--surface-alt);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    .seg-btn.active.long { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px var(--green-border); }
+    .seg-btn.active.short { background: var(--red-bg); color: var(--red); box-shadow: inset 0 0 0 1px var(--red-border); }
+
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      width: 170px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .copy-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 0.77rem;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.22); }
+    .copy-btn.copied {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    /* Tables (compact, zero horizontal scroll at 1920px) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { color: var(--text); }
+    thead th.num, tbody td.num { text-align: right; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+
+    tbody td {
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    .ticker-link {
+      font-family: var(--mono);
+      font-weight: 750;
+      font-size: 0.88rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .ticker-link:hover { color: var(--accent); text-decoration: underline; }
+
+    .sub-text {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      background: var(--slate-bg);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .chip.red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .chip.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .chip.accent { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+    .chip.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+    .chip.muted { color: var(--dim); background: transparent; border-color: var(--border); }
+
+    .entry-stack, .target-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+    .entry-stack .opt-label { color: var(--muted); font-family: inherit; }
+    .target-line { display: flex; flex-wrap: wrap; gap: 8px; }
+    .t-be { color: var(--accent); }
+    .t-pt { color: var(--green); }
+    .t-fn { color: #4ade80; font-weight: 700; }
+    .t-run { color: var(--dim); font-size: 0.7rem; }
+
+    .sl-val { color: var(--red); font-weight: 700; font-family: var(--mono); }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--dim);
+      padding: 4px 4px 0;
+    }
+
+    @media (max-width: 1280px) {
+      .kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="title-group">
+        <h1>S&amp;P 500 Powerbar Execution Dashboard</h1>
+        <p class="subtitle">Two-Pass Weekly/Daily HTF + 4h/1h Powerbar Scanner · 60-Second Power Hour Execution</p>
+      </div>
+      <div class="header-meta">
+        <span id="regime-pill" class="pill">Regime: <strong>--</strong></span>
+        <span class="pill">Last Updated: <strong id="last-updated-el">--</strong></span>
+        <a class="nav-link" href="./index.html">Market Brief →</a>
+      </div>
+    </header>
+
+    <div id="kpi-strip" class="kpi-strip"></div>
+
+    <div id="brief-strip" class="brief-strip" style="display:none;"></div>
+
+    <!-- Section 1: Actionable Powerbars -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>Section 1 — Actionable Powerbars</h2>
+          <p>Confirmed single &amp; 2–3 bar composite breakouts off SMA 20 with RelVol ≥ 1.3x and fresh 5–10 bar S/R breaks</p>
+        </div>
+        <div class="toolbar">
+          <div class="seg-group" id="dir-tabs">
+            <button class="seg-btn" data-dir="Long">Long (<span id="cnt-long">0</span>)</button>
+            <button class="seg-btn" data-dir="Short">Short (<span id="cnt-short">0</span>)</button>
+            <button class="seg-btn" data-dir="All">All (<span id="cnt-all">0</span>)</button>
+          </div>
+          <div class="seg-group" id="tf-filters">
+            <button class="seg-btn active" data-tf="All">All</button>
+            <button class="seg-btn" data-tf="Daily">Daily</button>
+            <button class="seg-btn" data-tf="4h">4h</button>
+            <button class="seg-btn" data-tf="1h">1h</button>
+          </div>
+          <div class="seg-group" id="basis-toggle" title="Switch R:R target prices between Option A and Option B">
+            <button class="seg-btn active" data-basis="A">R:R Opt A (Mkt)</button>
+            <button class="seg-btn" data-basis="B">R:R Opt B (Retest)</button>
+          </div>
+          <button class="copy-btn" id="copy-powerbars-btn" type="button">Copy TradingView Tickers</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker / Sector</th>
+              <th>TF</th>
+              <th>HTF Bias (W/D)</th>
+              <th>Powerbar</th>
+              <th class="num">RelVol</th>
+              <th>Confluences</th>
+              <th>Earnings</th>
+              <th>Option A vs Option B</th>
+              <th>Stop Loss</th>
+              <th>R:R Targets (1:1 BE · 1.5:1 · 2:1)</th>
+            </tr>
+          </thead>
+          <tbody id="powerbars-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Narrow State & Compression Watchlist -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>Section 2 — Narrow State &amp; Compression Watchlist (Pre-Breakout Radar)</h2>
+          <p>Liquid trend-aligned names tightly coiled between SMA 20 &amp; SMA 200 with fresh 10-bar S/R levels ready to break</p>
+        </div>
+        <div class="toolbar">
+          <div class="seg-group" id="coil-dir-filters">
+            <button class="seg-btn active" data-cdir="All">All</button>
+            <button class="seg-btn" data-cdir="Long">Long</button>
+            <button class="seg-btn" data-cdir="Short">Short</button>
+          </div>
+          <div class="seg-group" id="coil-state-filters">
+            <button class="seg-btn active" data-cstate="All">All Setups</button>
+            <button class="seg-btn" data-cstate="Both">Narrow + Comp</button>
+            <button class="seg-btn" data-cstate="Narrow">Narrow State</button>
+            <button class="seg-btn" data-cstate="Comp">Compression</button>
+          </div>
+          <input id="coil-search" class="search-input" type="search" placeholder="Filter ticker or sector..." />
+          <button class="copy-btn" id="copy-coiling-btn" type="button">Copy TradingView Tickers</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="ticker">Ticker / Sector</th>
+              <th class="sortable" data-sort="direction">Bias (W/D)</th>
+              <th class="sortable num" data-sort="last_close">Close / Chg%</th>
+              <th class="sortable" data-sort="coil_rank">Coil State</th>
+              <th class="sortable num" data-sort="sma_spread_pct">SMA20/200 · ATR5/20</th>
+              <th class="sortable num" data-sort="avg_dollar_vol_20d">RSI · 20d $Vol</th>
+              <th>Fresh S/R Zone (10d)</th>
+              <th>Breakout Plan (SL / Opt B → 2:1)</th>
+              <th>Earnings</th>
+            </tr>
+          </thead>
+          <tbody id="coiling-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Source: <code>data/latest_sp500_powerbar.json</code><span id="brief-src-note"></span></span>
+      <span>For research &amp; execution prep only — verify live quotes &amp; earnings dates prior to order entry.</span>
+    </footer>
+  </div>
+
+  <script id="dashboard-data" type="application/json">{"report_date": "2026-12-11", "last_updated_iso": "2026-12-11T10:06:00-05:00", "last_updated_et": "Dec 11, 10:06 AM ET", "universe_summary": {"universe_count": 503, "daily_downloaded": 503, "pass1_eligible": 223, "pass2_shortlisted": 86, "hourly_downloaded": 86, "confirmed_powerbars_total": 4, "confirmed_long": 0, "confirmed_short": 4, "coiling_watchlist_total": 82}, "scanner_config": {"min_avg_share_vol_20d": 1000000.0, "min_avg_dollar_vol_20d": 50000000.0, "narrow_state_max_sma_spread": 0.04, "compression_max_atr_5_20_ratio": 0.85, "min_breakout_relvol": 1.3, "rejection_wick_max_pct": 0.2, "overextension_sma200_pct": 15.0}, "market_regime": {"SPY": {"as_of": "2026-12-11", "close": 703.64, "daily_pct": 0.02, "sma_20": 725.21, "sma_200": 733.23, "sma_200_slope_10d_pct": 0.308, "rsi_14": 35.81, "atr_14": 12.58, "above_sma200": false, "weekly_bias": "bullish"}, "QQQ": {"as_of": "2026-12-11", "close": 634.26, "daily_pct": 0.26, "sma_20": 651.05, "sma_200": 685.24, "sma_200_slope_10d_pct": 0.365, "rsi_14": 40.73, "atr_14": 17.0, "above_sma200": false, "weekly_bias": "bullish"}, "VIX": {"as_of": "2026-12-11", "close": 26.16, "daily_pct": -0.27, "sma_20": 24.35, "regime_label": "High Vol / Risk-Off"}, "overall_regime": "High-Vol Risk-Off", "regime_note": "VIX >= 25 signals elevated volatility; favor high-RelVol setups and tighter stops.", "brief_regime_note": "High-Vol Risk-Off tape (VIX 26.16): SPY ($703.64, +0.02%) and QQQ ($634.26, +0.26%) stabilizing flat after Dec 10's ~3% drop on AI financing delays, sticky inflation, and hawkish Fed signals; 0 Long / 4 Short 4h Powerbars confirmed, 82 Narrow/Coiling names on radar."}, "confirmed_powerbars": [{"as_of_date": "2026-12-11", "direction": "Short", "last_close": 88.665, "daily_pct": 0.78, "avg_vol_20d": 4602714, "avg_dollar_vol_20d": 430706663, "weekly": {"weekly_bars": 261, "weekly_close": 88.67, "weekly_sma20": 97.57, "weekly_sma200": 101.16, "weekly_bias": "bearish"}, "daily": {"sma_20": 93.656, "sma_200": 96.4593, "sma_200_slope_10d_pct": -0.247, "sma_spread_pct": 2.91, "atr_14": 3.1541, "atr_5_20_ratio": 0.927, "rsi_14": 37.62}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.91% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "KKR", "tv_symbol": "KKR", "company": "KKR & Co.", "sector": "Financials", "sub_industry": "Asset Management & Custody Banks", "primary_powerbar": {"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 88.73, "pb_open": 93.43, "pb_high": 93.91, "pb_low": 87.88, "pb_close": 87.98, "rejection_wick_pct": 1.7, "sma20_at_origin": 94.8373, "sma20_cut_pct": 0.0, "rel_vol": 1.68, "atr_14_tf": 2.1674, "rsi_14_tf": 29.59, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 92.67, "wick_edge": 91.6, "range": [91.6, 92.67]}, "confluences": ["RSI Divergence"]}, "all_powerbar_signals": [{"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 88.73, "pb_open": 93.43, "pb_high": 93.91, "pb_low": 87.88, "pb_close": 87.98, "rejection_wick_pct": 1.7, "sma20_at_origin": 94.8373, "sma20_cut_pct": 0.0, "rel_vol": 1.68, "atr_14_tf": 2.1674, "rsi_14_tf": 29.59, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 92.67, "wick_edge": 91.6, "range": [91.6, 92.67]}, "confluences": ["RSI Divergence"]}], "trade_plan": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 88.73, "stop_loss": 94.0184, "risk_per_share": 5.2884, "risk_pct": 5.96, "rr_1_1_breakeven": 83.4416, "rr_1_5_1_partial": 80.7974, "rr_2_1_target": 78.1533, "rr_3_1_runner": 72.8649}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 91.6, "stop_loss": 94.0184, "risk_per_share": 2.4184, "risk_pct": 2.64, "rr_1_1_breakeven": 89.1816, "rr_1_5_1_partial": 87.9724, "rr_2_1_target": 86.7633, "rr_3_1_runner": 84.3449}}, "stop_loss": 94.0184, "dist_from_sma200_pct": -8.01, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": "Clear (est. early Feb 2027). Dec 10 slide (-5.3%) alongside KKR's 2027 Macro Outlook caution on concentrated AI/semi capex and Capital Group interval fund SEC filing.", "signal_trade_plans": {"4h": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 88.73, "stop_loss": 94.0184, "risk_per_share": 5.2884, "risk_pct": 5.96, "rr_1_1_breakeven": 83.4416, "rr_1_5_1_partial": 80.7974, "rr_2_1_target": 78.1533, "rr_3_1_runner": 72.8649}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 91.6, "stop_loss": 94.0184, "risk_per_share": 2.4184, "risk_pct": 2.64, "rr_1_1_breakeven": 89.1816, "rr_1_5_1_partial": 87.9724, "rr_2_1_target": 86.7633, "rr_3_1_runner": 84.3449}}, "stop_loss": 94.0184, "dist_from_sma200_pct": -8.01, "overextended": false, "overextension_warning": null}}}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 113.1699, "daily_pct": 0.65, "avg_vol_20d": 3963336, "avg_dollar_vol_20d": 467279759, "weekly": {"weekly_bars": 261, "weekly_close": 113.17, "weekly_sma20": 123.06, "weekly_sma200": 122.93, "weekly_bias": "bearish"}, "daily": {"sma_20": 118.3775, "sma_200": 119.7128, "sma_200_slope_10d_pct": -0.028, "sma_spread_pct": 1.12, "atr_14": 4.0428, "atr_5_20_ratio": 0.932, "rsi_14": 40.99}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.12% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "BX", "tv_symbol": "BX", "company": "Blackstone Inc.", "sector": "Financials", "sub_industry": "Asset Management & Custody Banks", "primary_powerbar": {"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 113.2, "pb_open": 119.98, "pb_high": 120.595, "pb_low": 112.39, "pb_close": 112.43, "rejection_wick_pct": 0.5, "sma20_at_origin": 120.941, "sma20_cut_pct": 0.0, "rel_vol": 1.64, "atr_14_tf": 2.6934, "rsi_14_tf": 32.46, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 119.54, "wick_edge": 118.96, "range": [118.96, 119.54]}, "confluences": ["RSI Divergence"]}, "all_powerbar_signals": [{"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 113.2, "pb_open": 119.98, "pb_high": 120.595, "pb_low": 112.39, "pb_close": 112.43, "rejection_wick_pct": 0.5, "sma20_at_origin": 120.941, "sma20_cut_pct": 0.0, "rel_vol": 1.64, "atr_14_tf": 2.6934, "rsi_14_tf": 32.46, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 119.54, "wick_edge": 118.96, "range": [118.96, 119.54]}, "confluences": ["RSI Divergence"]}], "trade_plan": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 113.2, "stop_loss": 120.7297, "risk_per_share": 7.5297, "risk_pct": 6.65, "rr_1_1_breakeven": 105.6703, "rr_1_5_1_partial": 101.9055, "rr_2_1_target": 98.1407, "rr_3_1_runner": 90.611}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 118.96, "stop_loss": 120.7297, "risk_per_share": 1.7697, "risk_pct": 1.49, "rr_1_1_breakeven": 117.1903, "rr_1_5_1_partial": 116.3055, "rr_2_1_target": 115.4207, "rr_3_1_runner": 113.651}}, "stop_loss": 120.7297, "dist_from_sma200_pct": -5.44, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": "Clear (est. Jan 28, 2027). Dec 10 selloff (-3.5% to -5.5%) on higher yields and slower PE exit volumes; Mizuho reiterated Outperform ($139 PT) on Dec 11.", "signal_trade_plans": {"4h": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 113.2, "stop_loss": 120.7297, "risk_per_share": 7.5297, "risk_pct": 6.65, "rr_1_1_breakeven": 105.6703, "rr_1_5_1_partial": 101.9055, "rr_2_1_target": 98.1407, "rr_3_1_runner": 90.611}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 118.96, "stop_loss": 120.7297, "risk_per_share": 1.7697, "risk_pct": 1.49, "rr_1_1_breakeven": 117.1903, "rr_1_5_1_partial": 116.3055, "rr_2_1_target": 115.4207, "rr_3_1_runner": 113.651}}, "stop_loss": 120.7297, "dist_from_sma200_pct": -5.44, "overextended": false, "overextension_warning": null}}}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 400.8, "daily_pct": 1.3, "avg_vol_20d": 1995661, "avg_dollar_vol_20d": 839487387, "weekly": {"weekly_bars": 261, "weekly_close": 400.8, "weekly_sma20": 404.37, "weekly_sma200": 428.16, "weekly_bias": "bearish"}, "daily": {"sma_20": 420.2585, "sma_200": 422.3476, "sma_200_slope_10d_pct": -0.942, "sma_spread_pct": 0.49, "atr_14": 13.5264, "atr_5_20_ratio": 0.927, "rsi_14": 39.46}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.49% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "ISRG", "tv_symbol": "ISRG", "company": "Intuitive Surgical", "sector": "Health Care", "sub_industry": "Health Care Equipment", "primary_powerbar": {"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 400.43, "pb_open": 418.35, "pb_high": 423.375, "pb_low": 394.47, "pb_close": 395.67, "rejection_wick_pct": 4.2, "sma20_at_origin": 422.041, "sma20_cut_pct": 4.6, "rel_vol": 1.49, "atr_14_tf": 9.5053, "rsi_14_tf": 32.84, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 411.677, "wick_edge": 408.71, "range": [408.71, 411.677]}, "confluences": ["RSI Divergence"]}, "all_powerbar_signals": [{"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 400.43, "pb_open": 418.35, "pb_high": 423.375, "pb_low": 394.47, "pb_close": 395.67, "rejection_wick_pct": 4.2, "sma20_at_origin": 422.041, "sma20_cut_pct": 4.6, "rel_vol": 1.49, "atr_14_tf": 9.5053, "rsi_14_tf": 32.84, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 411.677, "wick_edge": 408.71, "range": [408.71, 411.677]}, "confluences": ["RSI Divergence"]}], "trade_plan": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 400.43, "stop_loss": 423.8503, "risk_per_share": 23.4203, "risk_pct": 5.85, "rr_1_1_breakeven": 377.0097, "rr_1_5_1_partial": 365.2996, "rr_2_1_target": 353.5895, "rr_3_1_runner": 330.1692}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 408.71, "stop_loss": 423.8503, "risk_per_share": 15.1403, "risk_pct": 3.7, "rr_1_1_breakeven": 393.5697, "rr_1_5_1_partial": 385.9996, "rr_2_1_target": 378.4295, "rr_3_1_runner": 363.2892}}, "stop_loss": 423.8503, "dist_from_sma200_pct": -5.19, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": "Clear (est. late Jan 2027). Dec 10 slide (-4.1%) extending multi-week weakness amid 3%-5% 2027 instrument price-cut margin debate and insider selling.", "signal_trade_plans": {"4h": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 400.43, "stop_loss": 423.8503, "risk_per_share": 23.4203, "risk_pct": 5.85, "rr_1_1_breakeven": 377.0097, "rr_1_5_1_partial": 365.2996, "rr_2_1_target": 353.5895, "rr_3_1_runner": 330.1692}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 408.71, "stop_loss": 423.8503, "risk_per_share": 15.1403, "risk_pct": 3.7, "rr_1_1_breakeven": 393.5697, "rr_1_5_1_partial": 385.9996, "rr_2_1_target": 378.4295, "rr_3_1_runner": 363.2892}}, "stop_loss": 423.8503, "dist_from_sma200_pct": -5.19, "overextended": false, "overextension_warning": null}}}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 53.805, "daily_pct": 1.14, "avg_vol_20d": 2480862, "avg_dollar_vol_20d": 134100945, "weekly": {"weekly_bars": 261, "weekly_close": 53.81, "weekly_sma20": 57.87, "weekly_sma200": 61.78, "weekly_bias": "bearish"}, "daily": {"sma_20": 54.2727, "sma_200": 58.9367, "sma_200_slope_10d_pct": -1.023, "sma_spread_pct": 7.91, "atr_14": 1.6134, "atr_5_20_ratio": 0.838, "rsi_14": 42.64}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "TRMB", "tv_symbol": "TRMB", "company": "Trimble Inc.", "sector": "Information Technology", "sub_industry": "Application Software", "primary_powerbar": {"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 53.805, "pb_open": 54.51, "pb_high": 54.67, "pb_low": 52.89, "pb_close": 53.195, "rejection_wick_pct": 17.1, "sma20_at_origin": 54.9598, "sma20_cut_pct": 0.0, "rel_vol": 1.31, "atr_14_tf": 0.9404, "rsi_14_tf": 36.22, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 54.39, "wick_edge": 54.03, "range": [54.03, 54.39]}, "confluences": ["RSI Divergence"]}, "all_powerbar_signals": [{"timeframe": "4h", "bars_ago": 1, "candle_count": 3, "signal_type": "3-Bar Composite Powerbar", "bar_timestamp": "2026-12-10T12:30:00-05:00", "latest_close": 53.805, "pb_open": 54.51, "pb_high": 54.67, "pb_low": 52.89, "pb_close": 53.195, "rejection_wick_pct": 17.1, "sma20_at_origin": 54.9598, "sma20_cut_pct": 0.0, "rel_vol": 1.31, "atr_14_tf": 0.9404, "rsi_14_tf": 36.22, "zone": {"type": "support", "lookback_bars": 10, "body_edge": 54.39, "wick_edge": 54.03, "range": [54.03, 54.39]}, "confluences": ["RSI Divergence"]}], "trade_plan": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 53.805, "stop_loss": 54.7238, "risk_per_share": 0.9188, "risk_pct": 1.71, "rr_1_1_breakeven": 52.8862, "rr_1_5_1_partial": 52.4268, "rr_2_1_target": 51.9674, "rr_3_1_runner": 51.0486}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 54.03, "stop_loss": 54.7238, "risk_per_share": 0.6938, "risk_pct": 1.28, "rr_1_1_breakeven": 53.3362, "rr_1_5_1_partial": 52.9893, "rr_2_1_target": 52.6424, "rr_3_1_runner": 51.9486}}, "stop_loss": 54.7238, "dist_from_sma200_pct": -8.71, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": "Clear (est. early Feb 2027). Barclays Tech Conference (Dec 10-11) flagged a $90M 2027 term-license timing revenue headwind.", "signal_trade_plans": {"4h": {"option_a_market": {"label": "Power Hour Market Entry", "plan": {"entry": 53.805, "stop_loss": 54.7238, "risk_per_share": 0.9188, "risk_pct": 1.71, "rr_1_1_breakeven": 52.8862, "rr_1_5_1_partial": 52.4268, "rr_2_1_target": 51.9674, "rr_3_1_runner": 51.0486}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h", "plan": {"entry": 54.03, "stop_loss": 54.7238, "risk_per_share": 0.6938, "risk_pct": 1.28, "rr_1_1_breakeven": 53.3362, "rr_1_5_1_partial": 52.9893, "rr_2_1_target": 52.6424, "rr_3_1_runner": 51.9486}}, "stop_loss": 54.7238, "dist_from_sma200_pct": -8.71, "overextended": false, "overextension_warning": null}}}], "coiling_watchlist": [{"as_of_date": "2026-12-11", "direction": "Long", "last_close": 251.9301, "daily_pct": 0.82, "avg_vol_20d": 41235538, "avg_dollar_vol_20d": 10567799872, "weekly": {"weekly_bars": 261, "weekly_close": 251.93, "weekly_sma20": 256.9, "weekly_sma200": 194.44, "weekly_bias": "bullish"}, "daily": {"sma_20": 256.5755, "sma_200": 248.6281, "sma_200_slope_10d_pct": 1.055, "sma_spread_pct": 3.2, "atr_14": 8.542, "atr_5_20_ratio": 0.663, "rsi_14": 46.3}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.20% <= 4%"], "compression": true, "ticker": "AMZN", "tv_symbol": "AMZN", "company": "Amazon", "sector": "Consumer Discretionary", "sub_industry": "Broadline Retail", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 264.95, "wick_edge": 267.0, "range": [264.95, 267.0]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 251.9301, "stop_loss": 248.7629, "risk_per_share": 3.1672, "risk_pct": 1.26, "rr_1_1_breakeven": 255.0973, "rr_1_5_1_partial": 256.6809, "rr_2_1_target": 258.2645, "rr_3_1_runner": 261.4317}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 267.0, "stop_loss": 248.7629, "risk_per_share": 18.2371, "risk_pct": 6.83, "rr_1_1_breakeven": 285.2371, "rr_1_5_1_partial": 294.3556, "rr_2_1_target": 303.4742, "rr_3_1_runner": 321.7113}}, "stop_loss": 248.7629, "dist_from_sma200_pct": 1.33, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 227.255, "daily_pct": 0.64, "avg_vol_20d": 4942848, "avg_dollar_vol_20d": 1093367221, "weekly": {"weekly_bars": 261, "weekly_close": 227.26, "weekly_sma20": 220.31, "weekly_sma200": 187.0, "weekly_bias": "bullish"}, "daily": {"sma_20": 225.5452, "sma_200": 220.5246, "sma_200_slope_10d_pct": 0.787, "sma_spread_pct": 2.28, "atr_14": 10.4204, "atr_5_20_ratio": 0.69, "rsi_14": 52.18}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.28% <= 4%", "SMA20/200 cross <=10d"], "compression": true, "ticker": "TTWO", "tv_symbol": "TTWO", "company": "Take-Two Interactive", "sector": "Communication Services", "sub_industry": "Interactive Home Entertainment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 244.54, "wick_edge": 244.81, "range": [244.54, 244.81]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 227.255, "stop_loss": 223.879, "risk_per_share": 3.376, "risk_pct": 1.49, "rr_1_1_breakeven": 230.631, "rr_1_5_1_partial": 232.319, "rr_2_1_target": 234.0071, "rr_3_1_runner": 237.3831}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 244.81, "stop_loss": 223.879, "risk_per_share": 20.931, "risk_pct": 8.55, "rr_1_1_breakeven": 265.741, "rr_1_5_1_partial": 276.2065, "rr_2_1_target": 286.6721, "rr_3_1_runner": 307.6031}}, "stop_loss": 223.879, "dist_from_sma200_pct": 3.05, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 253.55, "daily_pct": 0.91, "avg_vol_20d": 4699542, "avg_dollar_vol_20d": 1197853165, "weekly": {"weekly_bars": 261, "weekly_close": 253.55, "weekly_sma20": 238.84, "weekly_sma200": 216.23, "weekly_bias": "bullish"}, "daily": {"sma_20": 255.6283, "sma_200": 247.8618, "sma_200_slope_10d_pct": 0.595, "sma_spread_pct": 3.13, "atr_14": 13.2894, "atr_5_20_ratio": 0.726, "rsi_14": 49.32}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.13% <= 4%"], "compression": true, "ticker": "NXPI", "tv_symbol": "NXPI", "company": "NXP Semiconductors", "sector": "Information Technology", "sub_industry": "Semiconductors", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 285.6798, "wick_edge": 285.9986, "range": [285.6798, 285.9986]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 253.55, "stop_loss": 247.3555, "risk_per_share": 6.1945, "risk_pct": 2.44, "rr_1_1_breakeven": 259.7445, "rr_1_5_1_partial": 262.8417, "rr_2_1_target": 265.9389, "rr_3_1_runner": 272.1334}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 285.9986, "stop_loss": 247.3555, "risk_per_share": 38.6431, "risk_pct": 13.51, "rr_1_1_breakeven": 324.6417, "rr_1_5_1_partial": 343.9632, "rr_2_1_target": 363.2847, "rr_3_1_runner": 401.9278}}, "stop_loss": 247.3555, "dist_from_sma200_pct": 2.29, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 83.58, "daily_pct": 2.26, "avg_vol_20d": 5511725, "avg_dollar_vol_20d": 456931768, "weekly": {"weekly_bars": 261, "weekly_close": 83.58, "weekly_sma20": 84.18, "weekly_sma200": 53.72, "weekly_bias": "bullish"}, "daily": {"sma_20": 83.0612, "sma_200": 80.6469, "sma_200_slope_10d_pct": 0.172, "sma_spread_pct": 2.99, "atr_14": 2.6356, "atr_5_20_ratio": 0.786, "rsi_14": 50.14}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.99% <= 4%"], "compression": true, "ticker": "GM", "tv_symbol": "GM", "company": "General Motors", "sector": "Consumer Discretionary", "sub_industry": "Automobile Manufacturers", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 85.4311, "wick_edge": 85.94, "range": [85.4311, 85.94]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 83.58, "stop_loss": 79.7815, "risk_per_share": 3.7985, "risk_pct": 4.54, "rr_1_1_breakeven": 87.3785, "rr_1_5_1_partial": 89.2777, "rr_2_1_target": 91.177, "rr_3_1_runner": 94.9755}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 85.94, "stop_loss": 79.7815, "risk_per_share": 6.1585, "risk_pct": 7.17, "rr_1_1_breakeven": 92.0985, "rr_1_5_1_partial": 95.1777, "rr_2_1_target": 98.257, "rr_3_1_runner": 104.4155}}, "stop_loss": 79.7815, "dist_from_sma200_pct": 3.64, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 74.42, "daily_pct": 0.98, "avg_vol_20d": 5974369, "avg_dollar_vol_20d": 459072784, "weekly": {"weekly_bars": 261, "weekly_close": 74.42, "weekly_sma20": 78.72, "weekly_sma200": 68.99, "weekly_bias": "bullish"}, "daily": {"sma_20": 77.1845, "sma_200": 74.2379, "sma_200_slope_10d_pct": 1.748, "sma_spread_pct": 3.97, "atr_14": 3.4002, "atr_5_20_ratio": 0.794, "rsi_14": 42.87}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.97% <= 4%"], "compression": true, "ticker": "XYZ", "tv_symbol": "XYZ", "company": "Block, Inc.", "sector": "Financials", "sub_industry": "Transaction & Payment Processing Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 79.81, "wick_edge": 82.23, "range": [79.81, 82.23]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 74.42, "stop_loss": 73.108, "risk_per_share": 1.312, "risk_pct": 1.76, "rr_1_1_breakeven": 75.732, "rr_1_5_1_partial": 76.388, "rr_2_1_target": 77.044, "rr_3_1_runner": 78.356}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 82.23, "stop_loss": 73.108, "risk_per_share": 9.122, "risk_pct": 11.09, "rr_1_1_breakeven": 91.352, "rr_1_5_1_partial": 95.913, "rr_2_1_target": 100.474, "rr_3_1_runner": 109.596}}, "stop_loss": 73.108, "dist_from_sma200_pct": 0.25, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 70.2225, "daily_pct": -0.2, "avg_vol_20d": 2638645, "avg_dollar_vol_20d": 189573716, "weekly": {"weekly_bars": 261, "weekly_close": 70.22, "weekly_sma20": 69.15, "weekly_sma200": 60.72, "weekly_bias": "bullish"}, "daily": {"sma_20": 71.7516, "sma_200": 69.276, "sma_200_slope_10d_pct": 0.036, "sma_spread_pct": 3.57, "atr_14": 1.1984, "atr_5_20_ratio": 0.804, "rsi_14": 45.52}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.57% <= 4%"], "compression": true, "ticker": "ES", "tv_symbol": "ES", "company": "Eversource Energy", "sector": "Utilities", "sub_industry": "Electric Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 72.94, "wick_edge": 73.05, "range": [72.94, 73.05]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 70.2225, "stop_loss": 70.0498, "risk_per_share": 0.1727, "risk_pct": 0.25, "rr_1_1_breakeven": 70.3952, "rr_1_5_1_partial": 70.4816, "rr_2_1_target": 70.5679, "rr_3_1_runner": 70.7407}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 73.05, "stop_loss": 70.0498, "risk_per_share": 3.0002, "risk_pct": 4.11, "rr_1_1_breakeven": 76.0502, "rr_1_5_1_partial": 77.5503, "rr_2_1_target": 79.0504, "rr_3_1_runner": 82.0507}}, "stop_loss": 70.0498, "dist_from_sma200_pct": 1.37, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 182.49, "daily_pct": 0.32, "avg_vol_20d": 5730270, "avg_dollar_vol_20d": 1070303759, "weekly": {"weekly_bars": 261, "weekly_close": 182.49, "weekly_sma20": 191.65, "weekly_sma200": 129.33, "weekly_bias": "bullish"}, "daily": {"sma_20": 187.377, "sma_200": 181.6869, "sma_200_slope_10d_pct": 0.117, "sma_spread_pct": 3.13, "atr_14": 4.7748, "atr_5_20_ratio": 0.807, "rsi_14": 39.69}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.13% <= 4%"], "compression": true, "ticker": "PM", "tv_symbol": "PM", "company": "Philip Morris International", "sector": "Consumer Staples", "sub_industry": "Tobacco", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 192.25, "wick_edge": 192.84, "range": [192.25, 192.84]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 182.49, "stop_loss": 179.0813, "risk_per_share": 3.4087, "risk_pct": 1.87, "rr_1_1_breakeven": 185.8987, "rr_1_5_1_partial": 187.6031, "rr_2_1_target": 189.3075, "rr_3_1_runner": 192.7162}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 192.84, "stop_loss": 179.0813, "risk_per_share": 13.7587, "risk_pct": 7.13, "rr_1_1_breakeven": 206.5987, "rr_1_5_1_partial": 213.4781, "rr_2_1_target": 220.3575, "rr_3_1_runner": 234.1162}}, "stop_loss": 179.0813, "dist_from_sma200_pct": 0.44, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 49.53, "daily_pct": 2.93, "avg_vol_20d": 5027443, "avg_dollar_vol_20d": 241408972, "weekly": {"weekly_bars": 261, "weekly_close": 49.53, "weekly_sma20": 49.29, "weekly_sma200": 65.65, "weekly_bias": "bearish"}, "daily": {"sma_20": 48.0735, "sma_200": 49.9568, "sma_200_slope_10d_pct": -1.875, "sma_spread_pct": 3.77, "atr_14": 1.575, "atr_5_20_ratio": 0.815, "rsi_14": 56.29}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.77% <= 4%"], "compression": true, "ticker": "MKC", "tv_symbol": "MKC", "company": "McCormick & Company", "sector": "Consumer Staples", "sub_industry": "Packaged Foods & Meats", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 47.37, "wick_edge": 46.76, "range": [46.76, 47.37]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 49.53, "stop_loss": 50.6787, "risk_per_share": 1.1487, "risk_pct": 2.32, "rr_1_1_breakeven": 48.3813, "rr_1_5_1_partial": 47.8069, "rr_2_1_target": 47.2325, "rr_3_1_runner": 46.0838}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 46.76, "stop_loss": 50.6787, "risk_per_share": 3.9187, "risk_pct": 8.38, "rr_1_1_breakeven": 42.8413, "rr_1_5_1_partial": 40.8819, "rr_2_1_target": 38.9225, "rr_3_1_runner": 35.0038}}, "stop_loss": 50.6787, "dist_from_sma200_pct": -0.85, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 93.85, "daily_pct": -0.09, "avg_vol_20d": 6891280, "avg_dollar_vol_20d": 649525522, "weekly": {"weekly_bars": 261, "weekly_close": 93.85, "weekly_sma20": 89.92, "weekly_sma200": 78.38, "weekly_bias": "bullish"}, "daily": {"sma_20": 94.4325, "sma_200": 91.5484, "sma_200_slope_10d_pct": 0.168, "sma_spread_pct": 3.15, "atr_14": 1.4774, "atr_5_20_ratio": 0.827, "rsi_14": 50.82}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.15% <= 4%"], "compression": true, "ticker": "SO", "tv_symbol": "SO", "company": "Southern Company", "sector": "Utilities", "sub_industry": "Electric Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 96.78, "wick_edge": 97.02, "range": [96.78, 97.02]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 93.85, "stop_loss": 93.4661, "risk_per_share": 0.3839, "risk_pct": 0.41, "rr_1_1_breakeven": 94.2339, "rr_1_5_1_partial": 94.4258, "rr_2_1_target": 94.6177, "rr_3_1_runner": 95.0016}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 97.02, "stop_loss": 93.4661, "risk_per_share": 3.5539, "risk_pct": 3.66, "rr_1_1_breakeven": 100.5739, "rr_1_5_1_partial": 102.3508, "rr_2_1_target": 104.1277, "rr_3_1_runner": 107.6816}}, "stop_loss": 93.4661, "dist_from_sma200_pct": 2.51, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 71.59, "daily_pct": -0.1, "avg_vol_20d": 2327944, "avg_dollar_vol_20d": 168872987, "weekly": {"weekly_bars": 261, "weekly_close": 71.59, "weekly_sma20": 69.02, "weekly_sma200": 56.93, "weekly_bias": "bullish"}, "daily": {"sma_20": 72.5875, "sma_200": 70.3445, "sma_200_slope_10d_pct": 0.247, "sma_spread_pct": 3.19, "atr_14": 1.0813, "atr_5_20_ratio": 0.844, "rsi_14": 46.45}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.19% <= 4%"], "compression": true, "ticker": "LNT", "tv_symbol": "LNT", "company": "Alliant Energy", "sector": "Utilities", "sub_industry": "Electric Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 74.41, "wick_edge": 74.68, "range": [74.41, 74.68]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 71.59, "stop_loss": 71.4934, "risk_per_share": 0.0966, "risk_pct": 0.13, "rr_1_1_breakeven": 71.6866, "rr_1_5_1_partial": 71.7349, "rr_2_1_target": 71.7832, "rr_3_1_runner": 71.8798}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 74.68, "stop_loss": 71.4934, "risk_per_share": 3.1866, "risk_pct": 4.27, "rr_1_1_breakeven": 77.8666, "rr_1_5_1_partial": 79.4599, "rr_2_1_target": 81.0532, "rr_3_1_runner": 84.2398}}, "stop_loss": 71.4934, "dist_from_sma200_pct": 1.77, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 270.965, "daily_pct": 0.44, "avg_vol_20d": 7534117, "avg_dollar_vol_20d": 2113123668, "weekly": {"weekly_bars": 261, "weekly_close": 270.96, "weekly_sma20": 276.91, "weekly_sma200": 190.75, "weekly_bias": "bullish"}, "daily": {"sma_20": 282.7068, "sma_200": 268.4879, "sma_200_slope_10d_pct": 1.233, "sma_spread_pct": 5.3, "atr_14": 13.5027, "atr_5_20_ratio": 0.584, "rsi_14": 44.78}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "TXN", "tv_symbol": "TXN", "company": "Texas Instruments", "sector": "Information Technology", "sub_industry": "Semiconductors", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 295.0, "wick_edge": 297.61, "range": [295.0, 297.61]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 270.965, "stop_loss": 268.5749, "risk_per_share": 2.3901, "risk_pct": 0.88, "rr_1_1_breakeven": 273.3551, "rr_1_5_1_partial": 274.5502, "rr_2_1_target": 275.7453, "rr_3_1_runner": 278.1354}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 297.61, "stop_loss": 268.5749, "risk_per_share": 29.0351, "risk_pct": 9.76, "rr_1_1_breakeven": 326.6451, "rr_1_5_1_partial": 341.1627, "rr_2_1_target": 355.6803, "rr_3_1_runner": 384.7154}}, "stop_loss": 268.5749, "dist_from_sma200_pct": 0.92, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 139.71, "daily_pct": 0.16, "avg_vol_20d": 10855944, "avg_dollar_vol_20d": 1527638943, "weekly": {"weekly_bars": 261, "weekly_close": 139.71, "weekly_sma20": 143.2, "weekly_sma200": 104.75, "weekly_bias": "bullish"}, "daily": {"sma_20": 140.992, "sma_200": 129.7968, "sma_200_slope_10d_pct": 0.888, "sma_spread_pct": 8.63, "atr_14": 3.6842, "atr_5_20_ratio": 0.592, "rsi_14": 44.37}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "MRK", "tv_symbol": "MRK", "company": "Merck & Co.", "sector": "Health Care", "sub_industry": "Pharmaceuticals", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 145.83, "wick_edge": 147.53, "range": [145.83, 147.53]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 139.71, "stop_loss": 139.0958, "risk_per_share": 0.6142, "risk_pct": 0.44, "rr_1_1_breakeven": 140.3242, "rr_1_5_1_partial": 140.6313, "rr_2_1_target": 140.9384, "rr_3_1_runner": 141.5526}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 147.53, "stop_loss": 139.0958, "risk_per_share": 8.4342, "risk_pct": 5.72, "rr_1_1_breakeven": 155.9642, "rr_1_5_1_partial": 160.1813, "rr_2_1_target": 164.3984, "rr_3_1_runner": 172.8326}}, "stop_loss": 139.0958, "dist_from_sma200_pct": 7.64, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 528.72, "daily_pct": 0.79, "avg_vol_20d": 1312256, "avg_dollar_vol_20d": 701940119, "weekly": {"weekly_bars": 261, "weekly_close": 528.72, "weekly_sma20": 523.67, "weekly_sma200": 432.83, "weekly_bias": "bullish"}, "daily": {"sma_20": 536.0855, "sma_200": 489.2966, "sma_200_slope_10d_pct": 0.571, "sma_spread_pct": 9.56, "atr_14": 16.8399, "atr_5_20_ratio": 0.645, "rsi_14": 47.33}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "VRTX", "tv_symbol": "VRTX", "company": "Vertex Pharmaceuticals", "sector": "Health Care", "sub_industry": "Biotechnology", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 547.34, "wick_edge": 548.42, "range": [547.34, 548.42]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 528.72, "stop_loss": 512.938, "risk_per_share": 15.782, "risk_pct": 2.98, "rr_1_1_breakeven": 544.502, "rr_1_5_1_partial": 552.3929, "rr_2_1_target": 560.2839, "rr_3_1_runner": 576.0659}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 548.42, "stop_loss": 512.938, "risk_per_share": 35.482, "risk_pct": 6.47, "rr_1_1_breakeven": 583.902, "rr_1_5_1_partial": 601.6429, "rr_2_1_target": 619.3839, "rr_3_1_runner": 654.8659}}, "stop_loss": 512.938, "dist_from_sma200_pct": 8.06, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 136.145, "daily_pct": 1.68, "avg_vol_20d": 1511766, "avg_dollar_vol_20d": 208942864, "weekly": {"weekly_bars": 261, "weekly_close": 136.15, "weekly_sma20": 142.32, "weekly_sma200": 231.3, "weekly_bias": "bearish"}, "daily": {"sma_20": 138.1862, "sma_200": 162.1509, "sma_200_slope_10d_pct": -3.335, "sma_spread_pct": 14.78, "atr_14": 5.4219, "atr_5_20_ratio": 0.662, "rsi_14": 45.21}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "PODD", "tv_symbol": "PODD", "company": "Insulet Corporation", "sector": "Health Care", "sub_industry": "Health Care Equipment", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 131.11, "wick_edge": 126.5, "range": [126.5, 131.11]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 136.145, "stop_loss": 141.2711, "risk_per_share": 5.1261, "risk_pct": 3.77, "rr_1_1_breakeven": 131.0189, "rr_1_5_1_partial": 128.4559, "rr_2_1_target": 125.8928, "rr_3_1_runner": 120.7667}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 126.5, "stop_loss": 141.2711, "risk_per_share": 14.7711, "risk_pct": 11.68, "rr_1_1_breakeven": 111.7289, "rr_1_5_1_partial": 104.3434, "rr_2_1_target": 96.9578, "rr_3_1_runner": 82.1867}}, "stop_loss": 141.2711, "dist_from_sma200_pct": -16.04, "overextended": true, "overextension_warning": "Price is -16.0% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 34.695, "daily_pct": 1.77, "avg_vol_20d": 24431979, "avg_dollar_vol_20d": 858416427, "weekly": {"weekly_bars": 261, "weekly_close": 34.69, "weekly_sma20": 36.95, "weekly_sma200": 72.56, "weekly_bias": "bearish"}, "daily": {"sma_20": 35.2593, "sma_200": 41.2319, "sma_200_slope_10d_pct": -3.131, "sma_spread_pct": 14.49, "atr_14": 1.2975, "atr_5_20_ratio": 0.677, "rsi_14": 45.54}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "NKE", "tv_symbol": "NKE", "company": "Nike, Inc.", "sector": "Consumer Discretionary", "sub_industry": "Apparel, Accessories & Luxury Goods", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 34.09, "wick_edge": 33.88, "range": [33.88, 34.09]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 34.695, "stop_loss": 36.6466, "risk_per_share": 1.9516, "risk_pct": 5.63, "rr_1_1_breakeven": 32.7434, "rr_1_5_1_partial": 31.7676, "rr_2_1_target": 30.7918, "rr_3_1_runner": 28.8401}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 33.88, "stop_loss": 36.6466, "risk_per_share": 2.7666, "risk_pct": 8.17, "rr_1_1_breakeven": 31.1134, "rr_1_5_1_partial": 29.7301, "rr_2_1_target": 28.3468, "rr_3_1_runner": 25.5801}}, "stop_loss": 36.6466, "dist_from_sma200_pct": -15.85, "overextended": true, "overextension_warning": "Price is -15.9% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 106.36, "daily_pct": 1.24, "avg_vol_20d": 3573768, "avg_dollar_vol_20d": 377548835, "weekly": {"weekly_bars": 261, "weekly_close": 106.36, "weekly_sma20": 93.27, "weekly_sma200": 80.49, "weekly_bias": "bullish"}, "daily": {"sma_20": 105.672, "sma_200": 88.7741, "sma_200_slope_10d_pct": 1.467, "sma_spread_pct": 19.03, "atr_14": 2.4012, "atr_5_20_ratio": 0.678, "rsi_14": 60.04}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "EW", "tv_symbol": "EW", "company": "Edwards Lifesciences", "sector": "Health Care", "sub_industry": "Health Care Equipment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 108.9, "wick_edge": 108.94, "range": [108.9, 108.94]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 106.36, "stop_loss": 103.1999, "risk_per_share": 3.1601, "risk_pct": 2.97, "rr_1_1_breakeven": 109.5201, "rr_1_5_1_partial": 111.1001, "rr_2_1_target": 112.6801, "rr_3_1_runner": 115.8402}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 108.94, "stop_loss": 103.1999, "risk_per_share": 5.7401, "risk_pct": 5.27, "rr_1_1_breakeven": 114.6801, "rr_1_5_1_partial": 117.5501, "rr_2_1_target": 120.4201, "rr_3_1_runner": 126.1602}}, "stop_loss": 103.1999, "dist_from_sma200_pct": 19.81, "overextended": true, "overextension_warning": "Price is +19.8% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 97.4301, "daily_pct": 0.69, "avg_vol_20d": 29327337, "avg_dollar_vol_20d": 3099957794, "weekly": {"weekly_bars": 261, "weekly_close": 97.43, "weekly_sma20": 131.33, "weekly_sma200": 149.13, "weekly_bias": "bearish"}, "daily": {"sma_20": 106.8435, "sma_200": 148.8974, "sma_200_slope_10d_pct": -1.597, "sma_spread_pct": 28.24, "atr_14": 6.6873, "atr_5_20_ratio": 0.691, "rsi_14": 37.69}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ORCL", "tv_symbol": "ORCL", "company": "Oracle Corporation", "sector": "Information Technology", "sub_industry": "Application Software", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 94.46, "wick_edge": 92.27, "range": [92.27, 94.46]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 97.4301, "stop_loss": 112.7244, "risk_per_share": 15.2943, "risk_pct": 15.7, "rr_1_1_breakeven": 82.1358, "rr_1_5_1_partial": 74.4887, "rr_2_1_target": 66.8416, "rr_3_1_runner": 51.5473}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 92.27, "stop_loss": 112.7244, "risk_per_share": 20.4544, "risk_pct": 22.17, "rr_1_1_breakeven": 71.8156, "rr_1_5_1_partial": 61.5885, "rr_2_1_target": 51.3613, "rr_3_1_runner": 30.9069}}, "stop_loss": 112.7244, "dist_from_sma200_pct": -34.57, "overextended": true, "overextension_warning": "Price is -34.6% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 67.62, "daily_pct": -0.01, "avg_vol_20d": 6209468, "avg_dollar_vol_20d": 426191054, "weekly": {"weekly_bars": 261, "weekly_close": 67.62, "weekly_sma20": 62.42, "weekly_sma200": 55.93, "weekly_bias": "bullish"}, "daily": {"sma_20": 68.7705, "sma_200": 63.3766, "sma_200_slope_10d_pct": 0.057, "sma_spread_pct": 8.51, "atr_14": 1.9138, "atr_5_20_ratio": 0.694, "rsi_14": 48.98}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "KR", "tv_symbol": "KR", "company": "Kroger", "sector": "Consumer Staples", "sub_industry": "Food Retail", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 71.84, "wick_edge": 72.31, "range": [71.84, 72.31]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 67.62, "stop_loss": 64.7143, "risk_per_share": 2.9057, "risk_pct": 4.3, "rr_1_1_breakeven": 70.5257, "rr_1_5_1_partial": 71.9785, "rr_2_1_target": 73.4314, "rr_3_1_runner": 76.3371}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 72.31, "stop_loss": 64.7143, "risk_per_share": 7.5957, "risk_pct": 10.5, "rr_1_1_breakeven": 79.9057, "rr_1_5_1_partial": 83.7035, "rr_2_1_target": 87.5014, "rr_3_1_runner": 95.0971}}, "stop_loss": 64.7143, "dist_from_sma200_pct": 6.7, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 252.46, "daily_pct": 0.68, "avg_vol_20d": 2825010, "avg_dollar_vol_20d": 696910368, "weekly": {"weekly_bars": 261, "weekly_close": 252.46, "weekly_sma20": 237.42, "weekly_sma200": 140.29, "weekly_bias": "bullish"}, "daily": {"sma_20": 247.477, "sma_200": 224.4768, "sma_200_slope_10d_pct": 0.979, "sma_spread_pct": 10.25, "atr_14": 4.8264, "atr_5_20_ratio": 0.694, "rsi_14": 59.78}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "WELL", "tv_symbol": "WELL", "company": "Welltower", "sector": "Real Estate", "sub_industry": "Health Care REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 256.06, "wick_edge": 258.23, "range": [256.06, 258.23]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 252.46, "stop_loss": 240.0975, "risk_per_share": 12.3625, "risk_pct": 4.9, "rr_1_1_breakeven": 264.8225, "rr_1_5_1_partial": 271.0037, "rr_2_1_target": 277.1849, "rr_3_1_runner": 289.5474}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 258.23, "stop_loss": 240.0975, "risk_per_share": 18.1325, "risk_pct": 7.02, "rr_1_1_breakeven": 276.3625, "rr_1_5_1_partial": 285.4287, "rr_2_1_target": 294.4949, "rr_3_1_runner": 312.6274}}, "stop_loss": 240.0975, "dist_from_sma200_pct": 12.47, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 105.63, "daily_pct": -3.16, "avg_vol_20d": 3312467, "avg_dollar_vol_20d": 345955173, "weekly": {"weekly_bars": 261, "weekly_close": 105.63, "weekly_sma20": 110.02, "weekly_sma200": 59.98, "weekly_bias": "bullish"}, "daily": {"sma_20": 105.536, "sma_200": 90.531, "sma_200_slope_10d_pct": 2.239, "sma_spread_pct": 16.57, "atr_14": 8.2673, "atr_5_20_ratio": 0.698, "rsi_14": 46.78}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "P", "tv_symbol": "P", "company": "Everpure", "sector": "Information Technology", "sub_industry": "Technology Hardware, Storage & Peripherals", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 119.32, "wick_edge": 120.58, "range": [119.32, 120.58]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 105.63, "stop_loss": 103.3966, "risk_per_share": 2.2334, "risk_pct": 2.11, "rr_1_1_breakeven": 107.8634, "rr_1_5_1_partial": 108.9801, "rr_2_1_target": 110.0967, "rr_3_1_runner": 112.3301}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 120.58, "stop_loss": 103.3966, "risk_per_share": 17.1834, "risk_pct": 14.25, "rr_1_1_breakeven": 137.7634, "rr_1_5_1_partial": 146.3551, "rr_2_1_target": 154.9467, "rr_3_1_runner": 172.1301}}, "stop_loss": 103.3966, "dist_from_sma200_pct": 16.68, "overextended": true, "overextension_warning": "Price is +16.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 185.65, "daily_pct": -1.29, "avg_vol_20d": 7529821, "avg_dollar_vol_20d": 1401756485, "weekly": {"weekly_bars": 261, "weekly_close": 185.65, "weekly_sma20": 189.28, "weekly_sma200": 102.58, "weekly_bias": "bullish"}, "daily": {"sma_20": 186.7465, "sma_200": 172.0848, "sma_200_slope_10d_pct": 1.712, "sma_spread_pct": 8.52, "atr_14": 11.1548, "atr_5_20_ratio": 0.7, "rsi_14": 48.87}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ANET", "tv_symbol": "ANET", "company": "Arista Networks", "sector": "Information Technology", "sub_industry": "Communications Equipment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 201.48, "wick_edge": 204.66, "range": [201.48, 204.66]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 185.65, "stop_loss": 178.0763, "risk_per_share": 7.5737, "risk_pct": 4.08, "rr_1_1_breakeven": 193.2237, "rr_1_5_1_partial": 197.0106, "rr_2_1_target": 200.7975, "rr_3_1_runner": 208.3712}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 204.66, "stop_loss": 178.0763, "risk_per_share": 26.5837, "risk_pct": 12.99, "rr_1_1_breakeven": 231.2437, "rr_1_5_1_partial": 244.5356, "rr_2_1_target": 257.8275, "rr_3_1_runner": 284.4112}}, "stop_loss": 178.0763, "dist_from_sma200_pct": 7.88, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 293.0, "daily_pct": -0.01, "avg_vol_20d": 5438101, "avg_dollar_vol_20d": 1578201154, "weekly": {"weekly_bars": 261, "weekly_close": 293.0, "weekly_sma20": 272.18, "weekly_sma200": 183.72, "weekly_bias": "bullish"}, "daily": {"sma_20": 290.419, "sma_200": 244.8036, "sma_200_slope_10d_pct": 1.375, "sma_spread_pct": 18.63, "atr_14": 5.9853, "atr_5_20_ratio": 0.7, "rsi_14": 55.89}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ABBV", "tv_symbol": "ABBV", "company": "AbbVie", "sector": "Health Care", "sub_industry": "Biotechnology", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 293.52, "wick_edge": 294.705, "range": [293.52, 294.705]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 293.0, "stop_loss": 283.0707, "risk_per_share": 9.9293, "risk_pct": 3.39, "rr_1_1_breakeven": 302.9293, "rr_1_5_1_partial": 307.8939, "rr_2_1_target": 312.8585, "rr_3_1_runner": 322.7878}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 294.705, "stop_loss": 283.0707, "risk_per_share": 11.6343, "risk_pct": 3.95, "rr_1_1_breakeven": 306.3393, "rr_1_5_1_partial": 312.1564, "rr_2_1_target": 317.9735, "rr_3_1_runner": 329.6078}}, "stop_loss": 283.0707, "dist_from_sma200_pct": 19.69, "overextended": true, "overextension_warning": "Price is +19.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 61.77, "daily_pct": 0.16, "avg_vol_20d": 9222118, "avg_dollar_vol_20d": 605239728, "weekly": {"weekly_bars": 261, "weekly_close": 61.77, "weekly_sma20": 72.9, "weekly_sma200": 70.76, "weekly_bias": "bearish"}, "daily": {"sma_20": 65.9975, "sma_200": 82.649, "sma_200_slope_10d_pct": -0.226, "sma_spread_pct": 20.15, "atr_14": 3.8914, "atr_5_20_ratio": 0.704, "rsi_14": 41.95}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ON", "tv_symbol": "ON", "company": "ON Semiconductor", "sector": "Information Technology", "sub_industry": "Semiconductors", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 61.67, "wick_edge": 61.35, "range": [61.35, 61.67]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 61.77, "stop_loss": 72.9746, "risk_per_share": 11.2046, "risk_pct": 18.14, "rr_1_1_breakeven": 50.5654, "rr_1_5_1_partial": 44.9631, "rr_2_1_target": 39.3609, "rr_3_1_runner": 28.1563}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 61.35, "stop_loss": 72.9746, "risk_per_share": 11.6246, "risk_pct": 18.95, "rr_1_1_breakeven": 49.7254, "rr_1_5_1_partial": 43.9131, "rr_2_1_target": 38.1009, "rr_3_1_runner": 26.4763}}, "stop_loss": 72.9746, "dist_from_sma200_pct": -25.26, "overextended": true, "overextension_warning": "Price is -25.3% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 104.21, "daily_pct": 0.8, "avg_vol_20d": 1939226, "avg_dollar_vol_20d": 219013599, "weekly": {"weekly_bars": 59, "weekly_close": 104.21, "weekly_sma20": 120.98, "weekly_sma200": null, "weekly_bias": "bearish"}, "daily": {"sma_20": 112.552, "sma_200": 130.6002, "sma_200_slope_10d_pct": -0.062, "sma_spread_pct": 13.82, "atr_14": 5.9095, "atr_5_20_ratio": 0.709, "rsi_14": 40.34}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "Q", "tv_symbol": "Q", "company": "Qnity Electronics", "sector": "Information Technology", "sub_industry": "Semiconductor Materials & Equipment", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 103.38, "wick_edge": 103.0, "range": [103.0, 103.38]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 104.21, "stop_loss": 122.9855, "risk_per_share": 18.7755, "risk_pct": 18.02, "rr_1_1_breakeven": 85.4345, "rr_1_5_1_partial": 76.0468, "rr_2_1_target": 66.659, "rr_3_1_runner": 47.8836}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 103.0, "stop_loss": 122.9855, "risk_per_share": 19.9855, "risk_pct": 19.4, "rr_1_1_breakeven": 83.0145, "rr_1_5_1_partial": 73.0218, "rr_2_1_target": 63.029, "rr_3_1_runner": 43.0436}}, "stop_loss": 122.9855, "dist_from_sma200_pct": -20.21, "overextended": true, "overextension_warning": "Price is -20.2% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 76.72, "daily_pct": -0.78, "avg_vol_20d": 6823986, "avg_dollar_vol_20d": 524284606, "weekly": {"weekly_bars": 261, "weekly_close": 76.72, "weekly_sma20": 71.74, "weekly_sma200": 49.57, "weekly_bias": "bullish"}, "daily": {"sma_20": 76.9595, "sma_200": 69.4442, "sma_200_slope_10d_pct": 0.927, "sma_spread_pct": 10.82, "atr_14": 1.5359, "atr_5_20_ratio": 0.737, "rsi_14": 50.32}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "MO", "tv_symbol": "MO", "company": "Altria", "sector": "Consumer Staples", "sub_industry": "Tobacco", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 79.87, "wick_edge": 80.31, "range": [79.87, 80.31]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 76.72, "stop_loss": 75.3332, "risk_per_share": 1.3868, "risk_pct": 1.81, "rr_1_1_breakeven": 78.1068, "rr_1_5_1_partial": 78.8002, "rr_2_1_target": 79.4936, "rr_3_1_runner": 80.8804}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 80.31, "stop_loss": 75.3332, "risk_per_share": 4.9768, "risk_pct": 6.2, "rr_1_1_breakeven": 85.2868, "rr_1_5_1_partial": 87.7752, "rr_2_1_target": 90.2636, "rr_3_1_runner": 95.2404}}, "stop_loss": 75.3332, "dist_from_sma200_pct": 10.48, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 19.335, "daily_pct": 1.44, "avg_vol_20d": 6751524, "avg_dollar_vol_20d": 144121293, "weekly": {"weekly_bars": 261, "weekly_close": 19.33, "weekly_sma20": 21.56, "weekly_sma200": 27.32, "weekly_bias": "bearish"}, "daily": {"sma_20": 21.6342, "sma_200": 21.9765, "sma_200_slope_10d_pct": -0.732, "sma_spread_pct": 1.56, "atr_14": 0.7414, "atr_5_20_ratio": 0.742, "rsi_14": 34.15}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.56% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "HRL", "tv_symbol": "HRL", "company": "Hormel Foods", "sector": "Consumer Staples", "sub_industry": "Packaged Foods & Meats", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 19.06, "wick_edge": 18.7, "range": [18.7, 19.06]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 19.335, "stop_loss": 22.6971, "risk_per_share": 3.3621, "risk_pct": 17.39, "rr_1_1_breakeven": 15.9729, "rr_1_5_1_partial": 14.2919, "rr_2_1_target": 12.6109, "rr_3_1_runner": 9.2488}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 18.7, "stop_loss": 22.6971, "risk_per_share": 3.9971, "risk_pct": 21.37, "rr_1_1_breakeven": 14.7029, "rr_1_5_1_partial": 12.7044, "rr_2_1_target": 10.7059, "rr_3_1_runner": 6.7088}}, "stop_loss": 22.6971, "dist_from_sma200_pct": -12.02, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 636.795, "daily_pct": 0.36, "avg_vol_20d": 1278393, "avg_dollar_vol_20d": 823023778, "weekly": {"weekly_bars": 261, "weekly_close": 636.79, "weekly_sma20": 650.85, "weekly_sma200": 459.06, "weekly_bias": "bullish"}, "daily": {"sma_20": 647.0182, "sma_200": 615.3039, "sma_200_slope_10d_pct": 0.275, "sma_spread_pct": 5.15, "atr_14": 20.5784, "atr_5_20_ratio": 0.743, "rsi_14": 44.95}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "DE", "tv_symbol": "DE", "company": "Deere & Company", "sector": "Industrials", "sub_industry": "Agricultural & Farm Machinery", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 670.16, "wick_edge": 678.5, "range": [670.16, 678.5]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 636.795, "stop_loss": 632.8111, "risk_per_share": 3.9839, "risk_pct": 0.63, "rr_1_1_breakeven": 640.7789, "rr_1_5_1_partial": 642.7708, "rr_2_1_target": 644.7628, "rr_3_1_runner": 648.7467}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 678.5, "stop_loss": 632.8111, "risk_per_share": 45.6889, "risk_pct": 6.73, "rr_1_1_breakeven": 724.1889, "rr_1_5_1_partial": 747.0333, "rr_2_1_target": 769.8778, "rr_3_1_runner": 815.5667}}, "stop_loss": 632.8111, "dist_from_sma200_pct": 3.49, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 146.37, "daily_pct": -0.78, "avg_vol_20d": 1013618, "avg_dollar_vol_20d": 154003384, "weekly": {"weekly_bars": 261, "weekly_close": 146.37, "weekly_sma20": 141.5, "weekly_sma200": 109.69, "weekly_bias": "bullish"}, "daily": {"sma_20": 152.0245, "sma_200": 118.8496, "sma_200_slope_10d_pct": 2.411, "sma_spread_pct": 27.91, "atr_14": 5.4593, "atr_5_20_ratio": 0.743, "rsi_14": 40.81}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "RVTY", "tv_symbol": "RVTY", "company": "Revvity", "sector": "Health Care", "sub_industry": "Health Care Equipment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 157.53, "wick_edge": 158.22, "range": [157.53, 158.22]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 146.37, "stop_loss": 144.217, "risk_per_share": 2.153, "risk_pct": 1.47, "rr_1_1_breakeven": 148.523, "rr_1_5_1_partial": 149.5994, "rr_2_1_target": 150.6759, "rr_3_1_runner": 152.8289}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 158.22, "stop_loss": 144.217, "risk_per_share": 14.003, "risk_pct": 8.85, "rr_1_1_breakeven": 172.223, "rr_1_5_1_partial": 179.2244, "rr_2_1_target": 186.2259, "rr_3_1_runner": 200.2289}}, "stop_loss": 144.217, "dist_from_sma200_pct": 23.16, "overextended": true, "overextension_warning": "Price is +23.2% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 221.6175, "daily_pct": 0.6, "avg_vol_20d": 2036502, "avg_dollar_vol_20d": 453608661, "weekly": {"weekly_bars": 261, "weekly_close": 221.62, "weekly_sma20": 210.04, "weekly_sma200": 174.61, "weekly_bias": "bullish"}, "daily": {"sma_20": 223.0699, "sma_200": 193.6541, "sma_200_slope_10d_pct": 0.694, "sma_spread_pct": 15.19, "atr_14": 4.6883, "atr_5_20_ratio": 0.748, "rsi_14": 50.1}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "CTAS", "tv_symbol": "CTAS", "company": "Cintas", "sector": "Industrials", "sub_industry": "Diversified Support Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 228.14, "wick_edge": 228.99, "range": [228.14, 228.99]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 221.6175, "stop_loss": 214.3056, "risk_per_share": 7.3119, "risk_pct": 3.3, "rr_1_1_breakeven": 228.9294, "rr_1_5_1_partial": 232.5854, "rr_2_1_target": 236.2413, "rr_3_1_runner": 243.5533}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 228.99, "stop_loss": 214.3056, "risk_per_share": 14.6844, "risk_pct": 6.41, "rr_1_1_breakeven": 243.6744, "rr_1_5_1_partial": 251.0166, "rr_2_1_target": 258.3588, "rr_3_1_runner": 273.0433}}, "stop_loss": 214.3056, "dist_from_sma200_pct": 14.44, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 257.68, "daily_pct": 1.05, "avg_vol_20d": 1390351, "avg_dollar_vol_20d": 357102080, "weekly": {"weekly_bars": 261, "weekly_close": 257.68, "weekly_sma20": 259.25, "weekly_sma200": 209.04, "weekly_bias": "bullish"}, "daily": {"sma_20": 257.17, "sma_200": 218.1482, "sma_200_slope_10d_pct": 2.181, "sma_spread_pct": 17.89, "atr_14": 8.3891, "atr_5_20_ratio": 0.748, "rsi_14": 47.17}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "IQV", "tv_symbol": "IQV", "company": "IQVIA", "sector": "Health Care", "sub_industry": "Life Sciences Tools & Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 266.06, "wick_edge": 269.8, "range": [266.06, 269.8]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 257.68, "stop_loss": 244.3805, "risk_per_share": 13.2995, "risk_pct": 5.16, "rr_1_1_breakeven": 270.9795, "rr_1_5_1_partial": 277.6292, "rr_2_1_target": 284.2789, "rr_3_1_runner": 297.5784}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 269.8, "stop_loss": 244.3805, "risk_per_share": 25.4195, "risk_pct": 9.42, "rr_1_1_breakeven": 295.2195, "rr_1_5_1_partial": 307.9292, "rr_2_1_target": 320.6389, "rr_3_1_runner": 346.0584}}, "stop_loss": 244.3805, "dist_from_sma200_pct": 18.12, "overextended": true, "overextension_warning": "Price is +18.1% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 58.018, "daily_pct": 1.43, "avg_vol_20d": 14892687, "avg_dollar_vol_20d": 889028551, "weekly": {"weekly_bars": 261, "weekly_close": 58.02, "weekly_sma20": 70.69, "weekly_sma200": 70.85, "weekly_bias": "bearish"}, "daily": {"sma_20": 59.9429, "sma_200": 76.5646, "sma_200_slope_10d_pct": -0.926, "sma_spread_pct": 21.71, "atr_14": 3.6044, "atr_5_20_ratio": 0.749, "rsi_14": 43.25}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "MCHP", "tv_symbol": "MCHP", "company": "Microchip Technology", "sector": "Information Technology", "sub_industry": "Semiconductors", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 57.2, "wick_edge": 57.11, "range": [57.11, 57.2]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 58.018, "stop_loss": 67.1202, "risk_per_share": 9.1022, "risk_pct": 15.69, "rr_1_1_breakeven": 48.9158, "rr_1_5_1_partial": 44.3647, "rr_2_1_target": 39.8136, "rr_3_1_runner": 30.7113}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 57.11, "stop_loss": 67.1202, "risk_per_share": 10.0102, "risk_pct": 17.53, "rr_1_1_breakeven": 47.0998, "rr_1_5_1_partial": 42.0947, "rr_2_1_target": 37.0896, "rr_3_1_runner": 27.0793}}, "stop_loss": 67.1202, "dist_from_sma200_pct": -24.22, "overextended": true, "overextension_warning": "Price is -24.2% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 117.355, "daily_pct": -0.11, "avg_vol_20d": 2621946, "avg_dollar_vol_20d": 308796499, "weekly": {"weekly_bars": 261, "weekly_close": 117.36, "weekly_sma20": 109.41, "weekly_sma200": 92.7, "weekly_bias": "bullish"}, "daily": {"sma_20": 117.9557, "sma_200": 110.6989, "sma_200_slope_10d_pct": 0.285, "sma_spread_pct": 6.56, "atr_14": 1.7342, "atr_5_20_ratio": 0.755, "rsi_14": 53.89}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "WEC", "tv_symbol": "WEC", "company": "WEC Energy Group", "sector": "Utilities", "sub_industry": "Electric Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 121.01, "wick_edge": 121.5, "range": [121.01, 121.5]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 117.355, "stop_loss": 116.5726, "risk_per_share": 0.7824, "risk_pct": 0.67, "rr_1_1_breakeven": 118.1374, "rr_1_5_1_partial": 118.5285, "rr_2_1_target": 118.9197, "rr_3_1_runner": 119.7021}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 121.5, "stop_loss": 116.5726, "risk_per_share": 4.9274, "risk_pct": 4.06, "rr_1_1_breakeven": 126.4274, "rr_1_5_1_partial": 128.891, "rr_2_1_target": 131.3547, "rr_3_1_runner": 136.2821}}, "stop_loss": 116.5726, "dist_from_sma200_pct": 6.01, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 63.635, "daily_pct": 0.55, "avg_vol_20d": 4353515, "avg_dollar_vol_20d": 273354865, "weekly": {"weekly_bars": 261, "weekly_close": 63.63, "weekly_sma20": 56.65, "weekly_sma200": 53.49, "weekly_bias": "bullish"}, "daily": {"sma_20": 62.9018, "sma_200": 58.4055, "sma_200_slope_10d_pct": 0.145, "sma_spread_pct": 7.7, "atr_14": 1.5372, "atr_5_20_ratio": 0.759, "rsi_14": 61.35}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "TSN", "tv_symbol": "TSN", "company": "Tyson Foods", "sector": "Consumer Staples", "sub_industry": "Packaged Foods & Meats", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 64.17, "wick_edge": 64.98, "range": [64.17, 64.98]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 63.635, "stop_loss": 61.0931, "risk_per_share": 2.5419, "risk_pct": 3.99, "rr_1_1_breakeven": 66.1769, "rr_1_5_1_partial": 67.4478, "rr_2_1_target": 68.7187, "rr_3_1_runner": 71.2606}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 64.98, "stop_loss": 61.0931, "risk_per_share": 3.8869, "risk_pct": 5.98, "rr_1_1_breakeven": 68.8669, "rr_1_5_1_partial": 70.8103, "rr_2_1_target": 72.7537, "rr_3_1_runner": 76.6406}}, "stop_loss": 61.0931, "dist_from_sma200_pct": 8.95, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 118.56, "daily_pct": -0.18, "avg_vol_20d": 2954392, "avg_dollar_vol_20d": 352877270, "weekly": {"weekly_bars": 261, "weekly_close": 118.56, "weekly_sma20": 110.98, "weekly_sma200": 93.72, "weekly_bias": "bullish"}, "daily": {"sma_20": 119.5767, "sma_200": 109.1892, "sma_200_slope_10d_pct": 0.494, "sma_spread_pct": 9.51, "atr_14": 1.9658, "atr_5_20_ratio": 0.759, "rsi_14": 51.14}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ED", "tv_symbol": "ED", "company": "Consolidated Edison", "sector": "Utilities", "sub_industry": "Multi-Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 122.18, "wick_edge": 122.64, "range": [122.18, 122.64]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 118.56, "stop_loss": 117.1714, "risk_per_share": 1.3886, "risk_pct": 1.17, "rr_1_1_breakeven": 119.9486, "rr_1_5_1_partial": 120.6428, "rr_2_1_target": 121.3371, "rr_3_1_runner": 122.7257}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 122.64, "stop_loss": 117.1714, "risk_per_share": 5.4686, "risk_pct": 4.46, "rr_1_1_breakeven": 128.1086, "rr_1_5_1_partial": 130.8428, "rr_2_1_target": 133.5771, "rr_3_1_runner": 139.0457}}, "stop_loss": 117.1714, "dist_from_sma200_pct": 8.58, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 87.65, "daily_pct": -2.84, "avg_vol_20d": 1455127, "avg_dollar_vol_20d": 132413993, "weekly": {"weekly_bars": 261, "weekly_close": 87.65, "weekly_sma20": 104.25, "weekly_sma200": 92.83, "weekly_bias": "bearish"}, "daily": {"sma_20": 91.398, "sma_200": 112.3461, "sma_200_slope_10d_pct": -1.28, "sma_spread_pct": 18.65, "atr_14": 2.9815, "atr_5_20_ratio": 0.761, "rsi_14": 38.88}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "BG", "tv_symbol": "BG", "company": "Bunge Global", "sector": "Consumer Staples", "sub_industry": "Agricultural Products & Services", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 87.59, "wick_edge": 87.12, "range": [87.12, 87.59]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 87.65, "stop_loss": 93.9691, "risk_per_share": 6.3191, "risk_pct": 7.21, "rr_1_1_breakeven": 81.3309, "rr_1_5_1_partial": 78.1714, "rr_2_1_target": 75.0119, "rr_3_1_runner": 68.6928}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 87.12, "stop_loss": 93.9691, "risk_per_share": 6.8491, "risk_pct": 7.86, "rr_1_1_breakeven": 80.2709, "rr_1_5_1_partial": 76.8464, "rr_2_1_target": 73.4219, "rr_3_1_runner": 66.5728}}, "stop_loss": 93.9691, "dist_from_sma200_pct": -21.98, "overextended": true, "overextension_warning": "Price is -22.0% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 169.31, "daily_pct": -0.05, "avg_vol_20d": 6305983, "avg_dollar_vol_20d": 1086986766, "weekly": {"weekly_bars": 261, "weekly_close": 169.31, "weekly_sma20": 154.26, "weekly_sma200": 98.55, "weekly_bias": "bullish"}, "daily": {"sma_20": 171.8085, "sma_200": 142.9901, "sma_200_slope_10d_pct": 0.87, "sma_spread_pct": 20.15, "atr_14": 3.8434, "atr_5_20_ratio": 0.762, "rsi_14": 49.11}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "GILD", "tv_symbol": "GILD", "company": "Gilead Sciences", "sector": "Health Care", "sub_industry": "Biotechnology", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 177.18, "wick_edge": 177.8, "range": [177.18, 177.8]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 169.31, "stop_loss": 168.1978, "risk_per_share": 1.1122, "risk_pct": 0.66, "rr_1_1_breakeven": 170.4222, "rr_1_5_1_partial": 170.9783, "rr_2_1_target": 171.5343, "rr_3_1_runner": 172.6465}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 177.8, "stop_loss": 168.1978, "risk_per_share": 9.6022, "risk_pct": 5.4, "rr_1_1_breakeven": 187.4022, "rr_1_5_1_partial": 192.2033, "rr_2_1_target": 197.0043, "rr_3_1_runner": 206.6065}}, "stop_loss": 168.1978, "dist_from_sma200_pct": 18.41, "overextended": true, "overextension_warning": "Price is +18.4% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 474.0501, "daily_pct": 0.5, "avg_vol_20d": 2594046, "avg_dollar_vol_20d": 1203755886, "weekly": {"weekly_bars": 261, "weekly_close": 474.05, "weekly_sma20": 430.14, "weekly_sma200": 293.83, "weekly_bias": "bullish"}, "daily": {"sma_20": 466.2991, "sma_200": 386.3, "sma_200_slope_10d_pct": 1.414, "sma_spread_pct": 20.71, "atr_14": 11.4383, "atr_5_20_ratio": 0.764, "rsi_14": 55.86}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "AMGN", "tv_symbol": "AMGN", "company": "Amgen", "sector": "Health Care", "sub_industry": "Biotechnology", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 485.35, "wick_edge": 488.53, "range": [485.35, 488.53]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 474.0501, "stop_loss": 463.2981, "risk_per_share": 10.752, "risk_pct": 2.27, "rr_1_1_breakeven": 484.8021, "rr_1_5_1_partial": 490.1781, "rr_2_1_target": 495.5541, "rr_3_1_runner": 506.3062}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 488.53, "stop_loss": 463.2981, "risk_per_share": 25.2319, "risk_pct": 5.16, "rr_1_1_breakeven": 513.7619, "rr_1_5_1_partial": 526.3779, "rr_2_1_target": 538.9938, "rr_3_1_runner": 564.2258}}, "stop_loss": 463.2981, "dist_from_sma200_pct": 22.72, "overextended": true, "overextension_warning": "Price is +22.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 85.962, "daily_pct": 1.23, "avg_vol_20d": 1579492, "avg_dollar_vol_20d": 135023947, "weekly": {"weekly_bars": 261, "weekly_close": 85.96, "weekly_sma20": 86.6, "weekly_sma200": 74.84, "weekly_bias": "bullish"}, "daily": {"sma_20": 85.5086, "sma_200": 82.1706, "sma_200_slope_10d_pct": 0.341, "sma_spread_pct": 4.06, "atr_14": 2.2081, "atr_5_20_ratio": 0.768, "rsi_14": 50.97}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "HSIC", "tv_symbol": "HSIC", "company": "Henry Schein", "sector": "Health Care", "sub_industry": "Health Care Distributors", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 89.16, "wick_edge": 89.42, "range": [89.16, 89.42]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 85.962, "stop_loss": 82.7096, "risk_per_share": 3.2524, "risk_pct": 3.78, "rr_1_1_breakeven": 89.2144, "rr_1_5_1_partial": 90.8406, "rr_2_1_target": 92.4668, "rr_3_1_runner": 95.7192}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 89.42, "stop_loss": 82.7096, "risk_per_share": 6.7104, "risk_pct": 7.5, "rr_1_1_breakeven": 96.1304, "rr_1_5_1_partial": 99.4856, "rr_2_1_target": 102.8408, "rr_3_1_runner": 109.5512}}, "stop_loss": 82.7096, "dist_from_sma200_pct": 4.61, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 269.51, "daily_pct": 0.63, "avg_vol_20d": 1762385, "avg_dollar_vol_20d": 481447320, "weekly": {"weekly_bars": 261, "weekly_close": 269.51, "weekly_sma20": 247.81, "weekly_sma200": 143.21, "weekly_bias": "bullish"}, "daily": {"sma_20": 274.0265, "sma_200": 229.3677, "sma_200_slope_10d_pct": 1.042, "sma_spread_pct": 19.47, "atr_14": 5.8648, "atr_5_20_ratio": 0.768, "rsi_14": 51.11}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "CAH", "tv_symbol": "CAH", "company": "Cardinal Health", "sector": "Health Care", "sub_industry": "Health Care Distributors", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 284.25, "wick_edge": 284.36, "range": [284.25, 284.36]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 269.51, "stop_loss": 262.7068, "risk_per_share": 6.8032, "risk_pct": 2.52, "rr_1_1_breakeven": 276.3132, "rr_1_5_1_partial": 279.7149, "rr_2_1_target": 283.1165, "rr_3_1_runner": 289.9197}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 284.36, "stop_loss": 262.7068, "risk_per_share": 21.6532, "risk_pct": 7.61, "rr_1_1_breakeven": 306.0132, "rr_1_5_1_partial": 316.8399, "rr_2_1_target": 327.6665, "rr_3_1_runner": 349.3197}}, "stop_loss": 262.7068, "dist_from_sma200_pct": 17.5, "overextended": true, "overextension_warning": "Price is +17.5% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 167.15, "daily_pct": -1.34, "avg_vol_20d": 8852094, "avg_dollar_vol_20d": 1663511337, "weekly": {"weekly_bars": 261, "weekly_close": 167.15, "weekly_sma20": 217.71, "weekly_sma200": 239.33, "weekly_bias": "bearish"}, "daily": {"sma_20": 188.706, "sma_200": 197.0739, "sma_200_slope_10d_pct": -0.105, "sma_spread_pct": 4.25, "atr_14": 8.5954, "atr_5_20_ratio": 0.779, "rsi_14": 25.32}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 cross <=10d"], "compression": false, "ticker": "CRM", "tv_symbol": "CRM", "company": "Salesforce", "sector": "Information Technology", "sub_industry": "Application Software", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 167.03, "wick_edge": 165.71, "range": [165.71, 167.03]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 167.15, "stop_loss": 198.3298, "risk_per_share": 31.1798, "risk_pct": 18.65, "rr_1_1_breakeven": 135.9702, "rr_1_5_1_partial": 120.3804, "rr_2_1_target": 104.7905, "rr_3_1_runner": 73.6107}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 165.71, "stop_loss": 198.3298, "risk_per_share": 32.6198, "risk_pct": 19.68, "rr_1_1_breakeven": 133.0902, "rr_1_5_1_partial": 116.7804, "rr_2_1_target": 100.4705, "rr_3_1_runner": 67.8507}}, "stop_loss": 198.3298, "dist_from_sma200_pct": -15.18, "overextended": true, "overextension_warning": "Price is -15.2% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 419.39, "daily_pct": -1.38, "avg_vol_20d": 1556878, "avg_dollar_vol_20d": 643145202, "weekly": {"weekly_bars": 261, "weekly_close": 419.39, "weekly_sma20": 404.25, "weekly_sma200": 339.2, "weekly_bias": "bullish"}, "daily": {"sma_20": 417.164, "sma_200": 338.2236, "sma_200_slope_10d_pct": 3.707, "sma_spread_pct": 23.34, "atr_14": 17.6486, "atr_5_20_ratio": 0.789, "rsi_14": 50.36}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "HUM", "tv_symbol": "HUM", "company": "Humana", "sector": "Health Care", "sub_industry": "Managed Health Care", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 439.34, "wick_edge": 441.32, "range": [439.34, 441.32]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 419.39, "stop_loss": 403.8376, "risk_per_share": 15.5524, "risk_pct": 3.71, "rr_1_1_breakeven": 434.9424, "rr_1_5_1_partial": 442.7186, "rr_2_1_target": 450.4949, "rr_3_1_runner": 466.0473}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 441.32, "stop_loss": 403.8376, "risk_per_share": 37.4824, "risk_pct": 8.49, "rr_1_1_breakeven": 478.8024, "rr_1_5_1_partial": 497.5436, "rr_2_1_target": 516.2849, "rr_3_1_runner": 553.7673}}, "stop_loss": 403.8376, "dist_from_sma200_pct": 24.0, "overextended": true, "overextension_warning": "Price is +24.0% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 168.6475, "daily_pct": -2.37, "avg_vol_20d": 2104715, "avg_dollar_vol_20d": 361878043, "weekly": {"weekly_bars": 261, "weekly_close": 168.65, "weekly_sma20": 191.88, "weekly_sma200": 109.05, "weekly_bias": "bullish"}, "daily": {"sma_20": 171.9844, "sma_200": 160.3142, "sma_200_slope_10d_pct": 2.353, "sma_spread_pct": 7.28, "atr_14": 9.9319, "atr_5_20_ratio": 0.79, "rsi_14": 43.82}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "NTAP", "tv_symbol": "NTAP", "company": "NetApp", "sector": "Information Technology", "sub_industry": "Technology Hardware, Storage & Peripherals", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 180.82, "wick_edge": 183.46, "range": [180.82, 183.46]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 168.6475, "stop_loss": 163.8734, "risk_per_share": 4.7741, "risk_pct": 2.83, "rr_1_1_breakeven": 173.4216, "rr_1_5_1_partial": 175.8086, "rr_2_1_target": 178.1957, "rr_3_1_runner": 182.9698}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 183.46, "stop_loss": 163.8734, "risk_per_share": 19.5866, "risk_pct": 10.68, "rr_1_1_breakeven": 203.0466, "rr_1_5_1_partial": 212.8399, "rr_2_1_target": 222.6332, "rr_3_1_runner": 242.2198}}, "stop_loss": 163.8734, "dist_from_sma200_pct": 5.2, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 200.205, "daily_pct": -0.19, "avg_vol_20d": 1319882, "avg_dollar_vol_20d": 260729193, "weekly": {"weekly_bars": 261, "weekly_close": 200.21, "weekly_sma20": 190.63, "weekly_sma200": 129.28, "weekly_bias": "bullish"}, "daily": {"sma_20": 199.0314, "sma_200": 171.9575, "sma_200_slope_10d_pct": 1.744, "sma_spread_pct": 15.74, "atr_14": 4.7182, "atr_5_20_ratio": 0.791, "rsi_14": 51.94}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "EXPD", "tv_symbol": "EXPD", "company": "Expeditors International", "sector": "Industrials", "sub_industry": "Air Freight & Logistics", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 208.53, "wick_edge": 209.38, "range": [208.53, 209.38]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 200.205, "stop_loss": 196.7197, "risk_per_share": 3.4853, "risk_pct": 1.74, "rr_1_1_breakeven": 203.6903, "rr_1_5_1_partial": 205.4329, "rr_2_1_target": 207.1755, "rr_3_1_runner": 210.6608}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 209.38, "stop_loss": 196.7197, "risk_per_share": 12.6603, "risk_pct": 6.05, "rr_1_1_breakeven": 222.0403, "rr_1_5_1_partial": 228.3704, "rr_2_1_target": 234.7005, "rr_3_1_runner": 247.3608}}, "stop_loss": 196.7197, "dist_from_sma200_pct": 16.43, "overextended": true, "overextension_warning": "Price is +16.4% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 129.09, "daily_pct": 0.0, "avg_vol_20d": 4547549, "avg_dollar_vol_20d": 592696831, "weekly": {"weekly_bars": 261, "weekly_close": 129.09, "weekly_sma20": 122.59, "weekly_sma200": 103.87, "weekly_bias": "bullish"}, "daily": {"sma_20": 130.4695, "sma_200": 123.4799, "sma_200_slope_10d_pct": 0.27, "sma_spread_pct": 5.66, "atr_14": 1.811, "atr_5_20_ratio": 0.793, "rsi_14": 50.73}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "DUK", "tv_symbol": "DUK", "company": "Duke Energy", "sector": "Utilities", "sub_industry": "Electric Utilities", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 132.99, "wick_edge": 133.12, "range": [132.99, 133.12]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 129.09, "stop_loss": 128.4609, "risk_per_share": 0.6291, "risk_pct": 0.49, "rr_1_1_breakeven": 129.7191, "rr_1_5_1_partial": 130.0336, "rr_2_1_target": 130.3482, "rr_3_1_runner": 130.9773}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 133.12, "stop_loss": 128.4609, "risk_per_share": 4.6591, "risk_pct": 3.5, "rr_1_1_breakeven": 137.7791, "rr_1_5_1_partial": 140.1086, "rr_2_1_target": 142.4382, "rr_3_1_runner": 147.0973}}, "stop_loss": 128.4609, "dist_from_sma200_pct": 4.54, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 246.88, "daily_pct": 0.12, "avg_vol_20d": 1290322, "avg_dollar_vol_20d": 322893836, "weekly": {"weekly_bars": 261, "weekly_close": 246.88, "weekly_sma20": 229.61, "weekly_sma200": 195.49, "weekly_bias": "bullish"}, "daily": {"sma_20": 250.053, "sma_200": 220.3801, "sma_200_slope_10d_pct": 0.682, "sma_spread_pct": 13.46, "atr_14": 4.3442, "atr_5_20_ratio": 0.795, "rsi_14": 49.97}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "RSG", "tv_symbol": "RSG", "company": "Republic Services", "sector": "Industrials", "sub_industry": "Environmental & Facilities Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 254.76, "wick_edge": 255.05, "range": [254.76, 255.05]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 246.88, "stop_loss": 244.7831, "risk_per_share": 2.0969, "risk_pct": 0.85, "rr_1_1_breakeven": 248.9769, "rr_1_5_1_partial": 250.0253, "rr_2_1_target": 251.0738, "rr_3_1_runner": 253.1706}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 255.05, "stop_loss": 244.7831, "risk_per_share": 10.2669, "risk_pct": 4.03, "rr_1_1_breakeven": 265.3169, "rr_1_5_1_partial": 270.4503, "rr_2_1_target": 275.5838, "rr_3_1_runner": 285.8506}}, "stop_loss": 244.7831, "dist_from_sma200_pct": 12.02, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 37.56, "daily_pct": 1.76, "avg_vol_20d": 6073738, "avg_dollar_vol_20d": 232115838, "weekly": {"weekly_bars": 261, "weekly_close": 37.56, "weekly_sma20": 40.61, "weekly_sma200": 47.55, "weekly_bias": "bearish"}, "daily": {"sma_20": 38.353, "sma_200": 45.6822, "sma_200_slope_10d_pct": -1.999, "sma_spread_pct": 16.04, "atr_14": 1.1217, "atr_5_20_ratio": 0.795, "rsi_14": 46.98}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "LVS", "tv_symbol": "LVS", "company": "Las Vegas Sands", "sector": "Consumer Discretionary", "sub_industry": "Casinos & Gaming", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 35.59, "wick_edge": 34.82, "range": [34.82, 35.59]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 37.56, "stop_loss": 39.9761, "risk_per_share": 2.4161, "risk_pct": 6.43, "rr_1_1_breakeven": 35.1439, "rr_1_5_1_partial": 33.9359, "rr_2_1_target": 32.7278, "rr_3_1_runner": 30.3118}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 34.82, "stop_loss": 39.9761, "risk_per_share": 5.1561, "risk_pct": 14.81, "rr_1_1_breakeven": 29.6639, "rr_1_5_1_partial": 27.0859, "rr_2_1_target": 24.5078, "rr_3_1_runner": 19.3518}}, "stop_loss": 39.9761, "dist_from_sma200_pct": -17.78, "overextended": true, "overextension_warning": "Price is -17.8% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 32.44, "daily_pct": 1.66, "avg_vol_20d": 8517450, "avg_dollar_vol_20d": 290707258, "weekly": {"weekly_bars": 261, "weekly_close": 32.44, "weekly_sma20": 35.17, "weekly_sma200": 51.93, "weekly_bias": "bearish"}, "daily": {"sma_20": 34.1315, "sma_200": 34.9313, "sma_200_slope_10d_pct": -1.447, "sma_spread_pct": 2.29, "atr_14": 1.0877, "atr_5_20_ratio": 0.801, "rsi_14": 40.47}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.29% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "GIS", "tv_symbol": "GIS", "company": "General Mills", "sector": "Consumer Staples", "sub_industry": "Packaged Foods & Meats", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 31.8, "wick_edge": 31.2, "range": [31.2, 31.8]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 32.44, "stop_loss": 35.5544, "risk_per_share": 3.1144, "risk_pct": 9.6, "rr_1_1_breakeven": 29.3256, "rr_1_5_1_partial": 27.7684, "rr_2_1_target": 26.2112, "rr_3_1_runner": 23.0968}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 31.2, "stop_loss": 35.5544, "risk_per_share": 4.3544, "risk_pct": 13.96, "rr_1_1_breakeven": 26.8456, "rr_1_5_1_partial": 24.6684, "rr_2_1_target": 22.4912, "rr_3_1_runner": 18.1368}}, "stop_loss": 35.5544, "dist_from_sma200_pct": -7.13, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 686.98, "daily_pct": -0.69, "avg_vol_20d": 3566476, "avg_dollar_vol_20d": 2689534798, "weekly": {"weekly_bars": 142, "weekly_close": 686.98, "weekly_sma20": 888.7, "weekly_sma200": null, "weekly_bias": "bearish"}, "daily": {"sma_20": 755.9065, "sma_200": 946.0472, "sma_200_slope_10d_pct": -0.397, "sma_spread_pct": 20.1, "atr_14": 46.1626, "atr_5_20_ratio": 0.806, "rsi_14": 37.34}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "GEV", "tv_symbol": "GEV", "company": "GE Vernova", "sector": "Industrials", "sub_industry": "Heavy Electrical Equipment", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 686.98, "wick_edge": 681.8, "range": [681.8, 686.98]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 686.98, "stop_loss": 872.2381, "risk_per_share": 185.2581, "risk_pct": 26.97, "rr_1_1_breakeven": 501.7219, "rr_1_5_1_partial": 409.0928, "rr_2_1_target": 316.4638, "rr_3_1_runner": 131.2056}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 681.8, "stop_loss": 872.2381, "risk_per_share": 190.4381, "risk_pct": 27.93, "rr_1_1_breakeven": 491.3619, "rr_1_5_1_partial": 396.1428, "rr_2_1_target": 300.9238, "rr_3_1_runner": 110.4856}}, "stop_loss": 872.2381, "dist_from_sma200_pct": -27.38, "overextended": true, "overextension_warning": "Price is -27.4% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 176.75, "daily_pct": 0.07, "avg_vol_20d": 1837256, "avg_dollar_vol_20d": 328316607, "weekly": {"weekly_bars": 261, "weekly_close": 176.75, "weekly_sma20": 164.5, "weekly_sma200": 131.21, "weekly_bias": "bullish"}, "daily": {"sma_20": 178.8195, "sma_200": 142.5798, "sma_200_slope_10d_pct": 2.07, "sma_spread_pct": 25.42, "atr_14": 4.7716, "atr_5_20_ratio": 0.809, "rsi_14": 47.67}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "A", "tv_symbol": "A", "company": "Agilent Technologies", "sector": "Health Care", "sub_industry": "Life Sciences Tools & Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 185.33, "wick_edge": 186.33, "range": [185.33, 186.33]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 176.75, "stop_loss": 174.4215, "risk_per_share": 2.3285, "risk_pct": 1.32, "rr_1_1_breakeven": 179.0785, "rr_1_5_1_partial": 180.2427, "rr_2_1_target": 181.407, "rr_3_1_runner": 183.7355}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 186.33, "stop_loss": 174.4215, "risk_per_share": 11.9085, "risk_pct": 6.39, "rr_1_1_breakeven": 198.2385, "rr_1_5_1_partial": 204.1927, "rr_2_1_target": 210.147, "rr_3_1_runner": 222.0555}}, "stop_loss": 174.4215, "dist_from_sma200_pct": 23.97, "overextended": true, "overextension_warning": "Price is +24.0% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 241.86, "daily_pct": -0.24, "avg_vol_20d": 1799277, "avg_dollar_vol_20d": 436057732, "weekly": {"weekly_bars": 261, "weekly_close": 241.86, "weekly_sma20": 225.83, "weekly_sma200": 200.23, "weekly_bias": "bullish"}, "daily": {"sma_20": 242.5418, "sma_200": 225.2281, "sma_200_slope_10d_pct": 0.331, "sma_spread_pct": 7.69, "atr_14": 4.0982, "atr_5_20_ratio": 0.813, "rsi_14": 53.86}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "WM", "tv_symbol": "WM", "company": "Waste Management", "sector": "Industrials", "sub_industry": "Environmental & Facilities Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 248.18, "wick_edge": 248.27, "range": [248.18, 248.27]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 241.86, "stop_loss": 240.0765, "risk_per_share": 1.7835, "risk_pct": 0.74, "rr_1_1_breakeven": 243.6435, "rr_1_5_1_partial": 244.5353, "rr_2_1_target": 245.427, "rr_3_1_runner": 247.2105}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 248.27, "stop_loss": 240.0765, "risk_per_share": 8.1935, "risk_pct": 3.3, "rr_1_1_breakeven": 256.4635, "rr_1_5_1_partial": 260.5603, "rr_2_1_target": 264.657, "rr_3_1_runner": 272.8505}}, "stop_loss": 240.0765, "dist_from_sma200_pct": 7.38, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 1377.525, "daily_pct": 0.55, "avg_vol_20d": 2851851, "avg_dollar_vol_20d": 3980277488, "weekly": {"weekly_bars": 261, "weekly_close": 1377.53, "weekly_sma20": 1256.48, "weekly_sma200": 809.69, "weekly_bias": "bullish"}, "daily": {"sma_20": 1396.6577, "sma_200": 1140.8709, "sma_200_slope_10d_pct": 1.663, "sma_spread_pct": 22.42, "atr_14": 38.2795, "atr_5_20_ratio": 0.814, "rsi_14": 49.4}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "LLY", "tv_symbol": "LLY", "company": "Lilly (Eli)", "sector": "Health Care", "sub_industry": "Pharmaceuticals", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 1437.0, "wick_edge": 1451.26, "range": [1437.0, 1451.26]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 1377.525, "stop_loss": 1359.086, "risk_per_share": 18.439, "risk_pct": 1.34, "rr_1_1_breakeven": 1395.964, "rr_1_5_1_partial": 1405.1835, "rr_2_1_target": 1414.403, "rr_3_1_runner": 1432.8419}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 1451.26, "stop_loss": 1359.086, "risk_per_share": 92.174, "risk_pct": 6.35, "rr_1_1_breakeven": 1543.434, "rr_1_5_1_partial": 1589.521, "rr_2_1_target": 1635.6079, "rr_3_1_runner": 1727.7819}}, "stop_loss": 1359.086, "dist_from_sma200_pct": 20.74, "overextended": true, "overextension_warning": "Price is +20.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 141.7601, "daily_pct": 0.72, "avg_vol_20d": 2571557, "avg_dollar_vol_20d": 386233803, "weekly": {"weekly_bars": 261, "weekly_close": 141.76, "weekly_sma20": 185.77, "weekly_sma200": 195.32, "weekly_bias": "bearish"}, "daily": {"sma_20": 149.942, "sma_200": 205.5758, "sma_200_slope_10d_pct": -1.914, "sma_spread_pct": 27.06, "atr_14": 7.7675, "atr_5_20_ratio": 0.821, "rsi_14": 35.38}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "FSLR", "tv_symbol": "FSLR", "company": "First Solar", "sector": "Information Technology", "sub_industry": "Semiconductors", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 140.74, "wick_edge": 140.22, "range": [140.22, 140.74]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 141.7601, "stop_loss": 157.1084, "risk_per_share": 15.3483, "risk_pct": 10.83, "rr_1_1_breakeven": 126.4118, "rr_1_5_1_partial": 118.7377, "rr_2_1_target": 111.0635, "rr_3_1_runner": 95.7153}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 140.22, "stop_loss": 157.1084, "risk_per_share": 16.8884, "risk_pct": 12.04, "rr_1_1_breakeven": 123.3316, "rr_1_5_1_partial": 114.8874, "rr_2_1_target": 106.4432, "rr_3_1_runner": 89.5549}}, "stop_loss": 157.1084, "dist_from_sma200_pct": -31.04, "overextended": true, "overextension_warning": "Price is -31.0% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 227.17, "daily_pct": -0.07, "avg_vol_20d": 2233210, "avg_dollar_vol_20d": 516586912, "weekly": {"weekly_bars": 261, "weekly_close": 227.17, "weekly_sma20": 221.24, "weekly_sma200": 196.76, "weekly_bias": "bullish"}, "daily": {"sma_20": 231.64, "sma_200": 212.9628, "sma_200_slope_10d_pct": 0.57, "sma_spread_pct": 8.77, "atr_14": 4.8862, "atr_5_20_ratio": 0.822, "rsi_14": 45.72}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "PGR", "tv_symbol": "PGR", "company": "Progressive Corporation", "sector": "Financials", "sub_industry": "Property & Casualty Insurance", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 236.41, "wick_edge": 237.76, "range": [236.41, 237.76]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 227.17, "stop_loss": 225.0057, "risk_per_share": 2.1643, "risk_pct": 0.95, "rr_1_1_breakeven": 229.3343, "rr_1_5_1_partial": 230.4165, "rr_2_1_target": 231.4986, "rr_3_1_runner": 233.6629}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 237.76, "stop_loss": 225.0057, "risk_per_share": 12.7543, "risk_pct": 5.36, "rr_1_1_breakeven": 250.5143, "rr_1_5_1_partial": 256.8915, "rr_2_1_target": 263.2686, "rr_3_1_runner": 276.0229}}, "stop_loss": 225.0057, "dist_from_sma200_pct": 6.67, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 199.54, "daily_pct": -1.02, "avg_vol_20d": 1430843, "avg_dollar_vol_20d": 295701411, "weekly": {"weekly_bars": 261, "weekly_close": 199.54, "weekly_sma20": 225.07, "weekly_sma200": 142.46, "weekly_bias": "bullish"}, "daily": {"sma_20": 206.652, "sma_200": 187.3452, "sma_200_slope_10d_pct": 2.483, "sma_spread_pct": 10.31, "atr_14": 11.0317, "atr_5_20_ratio": 0.824, "rsi_14": 39.95}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ILMN", "tv_symbol": "ILMN", "company": "Illumina, Inc.", "sector": "Health Care", "sub_industry": "Life Sciences Tools & Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 217.69, "wick_edge": 223.47, "range": [217.69, 223.47]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 199.54, "stop_loss": 196.4484, "risk_per_share": 3.0916, "risk_pct": 1.55, "rr_1_1_breakeven": 202.6316, "rr_1_5_1_partial": 204.1774, "rr_2_1_target": 205.7232, "rr_3_1_runner": 208.8148}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 223.47, "stop_loss": 196.4484, "risk_per_share": 27.0216, "risk_pct": 12.09, "rr_1_1_breakeven": 250.4916, "rr_1_5_1_partial": 264.0024, "rr_2_1_target": 277.5132, "rr_3_1_runner": 304.5348}}, "stop_loss": 196.4484, "dist_from_sma200_pct": 6.51, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 316.27, "daily_pct": -1.3, "avg_vol_20d": 1854994, "avg_dollar_vol_20d": 584510888, "weekly": {"weekly_bars": 261, "weekly_close": 316.27, "weekly_sma20": 288.92, "weekly_sma200": 227.04, "weekly_bias": "bullish"}, "daily": {"sma_20": 315.5275, "sma_200": 281.0645, "sma_200_slope_10d_pct": 0.395, "sma_spread_pct": 12.26, "atr_14": 5.7384, "atr_5_20_ratio": 0.828, "rsi_14": 54.5}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "CME", "tv_symbol": "CME", "company": "CME Group", "sector": "Financials", "sub_industry": "Financial Exchanges & Data", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 323.63, "wick_edge": 324.49, "range": [323.63, 324.49]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 316.27, "stop_loss": 312.5037, "risk_per_share": 3.7663, "risk_pct": 1.19, "rr_1_1_breakeven": 320.0363, "rr_1_5_1_partial": 321.9194, "rr_2_1_target": 323.8025, "rr_3_1_runner": 327.5688}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 324.49, "stop_loss": 312.5037, "risk_per_share": 11.9863, "risk_pct": 3.69, "rr_1_1_breakeven": 336.4763, "rr_1_5_1_partial": 342.4694, "rr_2_1_target": 348.4625, "rr_3_1_runner": 360.4488}}, "stop_loss": 312.5037, "dist_from_sma200_pct": 12.53, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 25.23, "daily_pct": 0.92, "avg_vol_20d": 7093362, "avg_dollar_vol_20d": 179054685, "weekly": {"weekly_bars": 261, "weekly_close": 25.23, "weekly_sma20": 23.81, "weekly_sma200": 19.58, "weekly_bias": "bullish"}, "daily": {"sma_20": 25.2706, "sma_200": 23.5331, "sma_200_slope_10d_pct": 0.674, "sma_spread_pct": 7.38, "atr_14": 0.4063, "atr_5_20_ratio": 0.832, "rsi_14": 55.06}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "KIM", "tv_symbol": "KIM", "company": "Kimco Realty", "sector": "Real Estate", "sub_industry": "Retail REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 25.62, "wick_edge": 25.8716, "range": [25.62, 25.8716]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 25.23, "stop_loss": 24.6695, "risk_per_share": 0.5605, "risk_pct": 2.22, "rr_1_1_breakeven": 25.7905, "rr_1_5_1_partial": 26.0707, "rr_2_1_target": 26.351, "rr_3_1_runner": 26.9115}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 25.8716, "stop_loss": 24.6695, "risk_per_share": 1.2021, "risk_pct": 4.65, "rr_1_1_breakeven": 27.0737, "rr_1_5_1_partial": 27.6747, "rr_2_1_target": 28.2758, "rr_3_1_runner": 29.4779}}, "stop_loss": 24.6695, "dist_from_sma200_pct": 7.21, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 84.7504, "daily_pct": 1.55, "avg_vol_20d": 1572936, "avg_dollar_vol_20d": 131696056, "weekly": {"weekly_bars": 261, "weekly_close": 84.75, "weekly_sma20": 85.85, "weekly_sma200": 96.13, "weekly_bias": "bearish"}, "daily": {"sma_20": 83.7865, "sma_200": 93.7042, "sma_200_slope_10d_pct": -1.408, "sma_spread_pct": 10.58, "atr_14": 2.6923, "atr_5_20_ratio": 0.835, "rsi_14": 54.52}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "WYNN", "tv_symbol": "WYNN", "company": "Wynn Resorts", "sector": "Consumer Discretionary", "sub_industry": "Casinos & Gaming", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 81.29, "wick_edge": 80.15, "range": [80.15, 81.29]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 84.7504, "stop_loss": 88.5546, "risk_per_share": 3.8042, "risk_pct": 4.49, "rr_1_1_breakeven": 80.9462, "rr_1_5_1_partial": 79.0441, "rr_2_1_target": 77.142, "rr_3_1_runner": 73.3378}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 80.15, "stop_loss": 88.5546, "risk_per_share": 8.4046, "risk_pct": 10.49, "rr_1_1_breakeven": 71.7454, "rr_1_5_1_partial": 67.5431, "rr_2_1_target": 63.3408, "rr_3_1_runner": 54.9362}}, "stop_loss": 88.5546, "dist_from_sma200_pct": -9.56, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 14.05, "daily_pct": 0.36, "avg_vol_20d": 24085321, "avg_dollar_vol_20d": 340996161, "weekly": {"weekly_bars": 261, "weekly_close": 14.05, "weekly_sma20": 14.37, "weekly_sma200": 16.52, "weekly_bias": "bearish"}, "daily": {"sma_20": 14.1265, "sma_200": 15.7712, "sma_200_slope_10d_pct": -1.169, "sma_spread_pct": 10.43, "atr_14": 0.3183, "atr_5_20_ratio": 0.836, "rsi_14": 52.07}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "PCG", "tv_symbol": "PCG", "company": "PG&E Corporation", "sector": "Utilities", "sub_industry": "Multi-Utilities", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 14.0, "wick_edge": 13.97, "range": [13.97, 14.0]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 14.05, "stop_loss": 14.9359, "risk_per_share": 0.8859, "risk_pct": 6.31, "rr_1_1_breakeven": 13.1641, "rr_1_5_1_partial": 12.7211, "rr_2_1_target": 12.2782, "rr_3_1_runner": 11.3923}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 13.97, "stop_loss": 14.9359, "risk_per_share": 0.9659, "risk_pct": 6.91, "rr_1_1_breakeven": 13.0041, "rr_1_5_1_partial": 12.5211, "rr_2_1_target": 12.0382, "rr_3_1_runner": 11.0723}}, "stop_loss": 14.9359, "dist_from_sma200_pct": -10.91, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 174.5, "daily_pct": 0.44, "avg_vol_20d": 8603062, "avg_dollar_vol_20d": 1485790550, "weekly": {"weekly_bars": 261, "weekly_close": 174.5, "weekly_sma20": 155.1, "weekly_sma200": 148.83, "weekly_bias": "bullish"}, "daily": {"sma_20": 172.9575, "sma_200": 149.6337, "sma_200_slope_10d_pct": 0.567, "sma_spread_pct": 15.59, "atr_14": 2.6383, "atr_5_20_ratio": 0.837, "rsi_14": 60.92}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "PG", "tv_symbol": "PG", "company": "Procter & Gamble", "sector": "Consumer Staples", "sub_industry": "Personal Care Products", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 177.83, "wick_edge": 178.24, "range": [177.83, 178.24]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 174.5, "stop_loss": 170.7655, "risk_per_share": 3.7345, "risk_pct": 2.14, "rr_1_1_breakeven": 178.2345, "rr_1_5_1_partial": 180.1017, "rr_2_1_target": 181.969, "rr_3_1_runner": 185.7035}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 178.24, "stop_loss": 170.7655, "risk_per_share": 7.4745, "risk_pct": 4.19, "rr_1_1_breakeven": 185.7145, "rr_1_5_1_partial": 189.4517, "rr_2_1_target": 193.189, "rr_3_1_runner": 200.6635}}, "stop_loss": 170.7655, "dist_from_sma200_pct": 16.62, "overextended": true, "overextension_warning": "Price is +16.6% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 107.245, "daily_pct": 2.56, "avg_vol_20d": 2044377, "avg_dollar_vol_20d": 215357173, "weekly": {"weekly_bars": 261, "weekly_close": 107.25, "weekly_sma20": 98.55, "weekly_sma200": 105.78, "weekly_bias": "bullish"}, "daily": {"sma_20": 105.9263, "sma_200": 93.364, "sma_200_slope_10d_pct": 0.501, "sma_spread_pct": 13.46, "atr_14": 3.0359, "atr_5_20_ratio": 0.838, "rsi_14": 54.96}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "ZBH", "tv_symbol": "ZBH", "company": "Zimmer Biomet", "sector": "Health Care", "sub_industry": "Health Care Equipment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 110.87, "wick_edge": 111.2, "range": [110.87, 111.2]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 107.245, "stop_loss": 103.0082, "risk_per_share": 4.2368, "risk_pct": 3.95, "rr_1_1_breakeven": 111.4818, "rr_1_5_1_partial": 113.6002, "rr_2_1_target": 115.7186, "rr_3_1_runner": 119.9554}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 111.2, "stop_loss": 103.0082, "risk_per_share": 8.1918, "risk_pct": 7.37, "rr_1_1_breakeven": 119.3918, "rr_1_5_1_partial": 123.4877, "rr_2_1_target": 127.5836, "rr_3_1_runner": 135.7754}}, "stop_loss": 103.0082, "dist_from_sma200_pct": 14.87, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 135.02, "daily_pct": 0.63, "avg_vol_20d": 8299268, "avg_dollar_vol_20d": 1158598573, "weekly": {"weekly_bars": 261, "weekly_close": 135.02, "weekly_sma20": 135.22, "weekly_sma200": 146.41, "weekly_bias": "bearish"}, "daily": {"sma_20": 139.4259, "sma_200": 140.3065, "sma_200_slope_10d_pct": -0.779, "sma_spread_pct": 0.63, "atr_14": 2.8036, "atr_5_20_ratio": 0.839, "rsi_14": 41.71}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.63% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "PEP", "tv_symbol": "PEP", "company": "PepsiCo", "sector": "Consumer Staples", "sub_industry": "Soft Drinks & Non-alcoholic Beverages", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 134.17, "wick_edge": 132.44, "range": [132.44, 134.17]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 135.02, "stop_loss": 142.6719, "risk_per_share": 7.6519, "risk_pct": 5.67, "rr_1_1_breakeven": 127.3681, "rr_1_5_1_partial": 123.5421, "rr_2_1_target": 119.7162, "rr_3_1_runner": 112.0642}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 132.44, "stop_loss": 142.6719, "risk_per_share": 10.2319, "risk_pct": 7.73, "rr_1_1_breakeven": 122.2081, "rr_1_5_1_partial": 117.0921, "rr_2_1_target": 111.9762, "rr_3_1_runner": 101.7442}}, "stop_loss": 142.6719, "dist_from_sma200_pct": -3.77, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 134.3601, "daily_pct": 1.67, "avg_vol_20d": 1451534, "avg_dollar_vol_20d": 191970689, "weekly": {"weekly_bars": 261, "weekly_close": 134.36, "weekly_sma20": 125.46, "weekly_sma200": 110.17, "weekly_bias": "bullish"}, "daily": {"sma_20": 132.527, "sma_200": 113.1532, "sma_200_slope_10d_pct": 1.179, "sma_spread_pct": 17.12, "atr_14": 3.9688, "atr_5_20_ratio": 0.839, "rsi_14": 56.05}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "SJM", "tv_symbol": "SJM", "company": "J.M. Smucker Company (The)", "sector": "Consumer Staples", "sub_industry": "Packaged Foods & Meats", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 137.2, "wick_edge": 138.68, "range": [137.2, 138.68]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 134.3601, "stop_loss": 125.4716, "risk_per_share": 8.8885, "risk_pct": 6.62, "rr_1_1_breakeven": 143.2486, "rr_1_5_1_partial": 147.6929, "rr_2_1_target": 152.1372, "rr_3_1_runner": 161.0257}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 138.68, "stop_loss": 125.4716, "risk_per_share": 13.2084, "risk_pct": 9.52, "rr_1_1_breakeven": 151.8884, "rr_1_5_1_partial": 158.4927, "rr_2_1_target": 165.0969, "rr_3_1_runner": 178.3053}}, "stop_loss": 125.4716, "dist_from_sma200_pct": 18.74, "overextended": true, "overextension_warning": "Price is +18.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 262.81, "daily_pct": -0.93, "avg_vol_20d": 2114048, "avg_dollar_vol_20d": 577070113, "weekly": {"weekly_bars": 261, "weekly_close": 262.81, "weekly_sma20": 280.15, "weekly_sma200": 287.07, "weekly_bias": "bearish"}, "daily": {"sma_20": 273.6757, "sma_200": 278.607, "sma_200_slope_10d_pct": -0.214, "sma_spread_pct": 1.77, "atr_14": 6.8262, "atr_5_20_ratio": 0.849, "rsi_14": 34.58}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.77% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "CI", "tv_symbol": "CI", "company": "Cigna", "sector": "Health Care", "sub_industry": "Health Care Services", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 262.81, "wick_edge": 262.55, "range": [262.55, 262.81]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 262.81, "stop_loss": 278.1913, "risk_per_share": 15.3813, "risk_pct": 5.85, "rr_1_1_breakeven": 247.4287, "rr_1_5_1_partial": 239.738, "rr_2_1_target": 232.0474, "rr_3_1_runner": 216.6661}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 262.55, "stop_loss": 278.1913, "risk_per_share": 15.6413, "risk_pct": 5.96, "rr_1_1_breakeven": 246.9087, "rr_1_5_1_partial": 239.088, "rr_2_1_target": 231.2674, "rr_3_1_runner": 215.6261}}, "stop_loss": 278.1913, "dist_from_sma200_pct": -5.67, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 25.26, "daily_pct": -0.08, "avg_vol_20d": 6778984, "avg_dollar_vol_20d": 171360498, "weekly": {"weekly_bars": 261, "weekly_close": 25.26, "weekly_sma20": 23.65, "weekly_sma200": 16.55, "weekly_bias": "bullish"}, "daily": {"sma_20": 25.294, "sma_200": 22.3201, "sma_200_slope_10d_pct": 1.52, "sma_spread_pct": 13.32, "atr_14": 0.5363, "atr_5_20_ratio": 0.849, "rsi_14": 50.66}, "narrow_state": false, "narrow_state_reasons": [], "compression": true, "ticker": "HST", "tv_symbol": "HST", "company": "Host Hotels & Resorts", "sector": "Real Estate", "sub_industry": "Hotel & Resort REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 26.05, "wick_edge": 26.21, "range": [26.05, 26.21]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 25.26, "stop_loss": 24.8032, "risk_per_share": 0.4568, "risk_pct": 1.81, "rr_1_1_breakeven": 25.7168, "rr_1_5_1_partial": 25.9452, "rr_2_1_target": 26.1736, "rr_3_1_runner": 26.6304}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 26.21, "stop_loss": 24.8032, "risk_per_share": 1.4068, "risk_pct": 5.37, "rr_1_1_breakeven": 27.6168, "rr_1_5_1_partial": 28.3202, "rr_2_1_target": 29.0236, "rr_3_1_runner": 30.4304}}, "stop_loss": 24.8032, "dist_from_sma200_pct": 13.17, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 207.735, "daily_pct": 1.47, "avg_vol_20d": 3769004, "avg_dollar_vol_20d": 748726754, "weekly": {"weekly_bars": 261, "weekly_close": 207.74, "weekly_sma20": 199.86, "weekly_sma200": 131.76, "weekly_bias": "bullish"}, "daily": {"sma_20": 199.6579, "sma_200": 194.0156, "sma_200_slope_10d_pct": 0.133, "sma_spread_pct": 2.91, "atr_14": 4.1533, "atr_5_20_ratio": 0.876, "rsi_14": 63.93}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.91% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "RTX", "tv_symbol": "RTX", "company": "RTX Corporation", "sector": "Industrials", "sub_industry": "Aerospace & Defense", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 209.52, "wick_edge": 209.77, "range": [209.52, 209.77]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 207.735, "stop_loss": 196.9923, "risk_per_share": 10.7427, "risk_pct": 5.17, "rr_1_1_breakeven": 218.4777, "rr_1_5_1_partial": 223.8491, "rr_2_1_target": 229.2205, "rr_3_1_runner": 239.9632}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 209.77, "stop_loss": 196.9923, "risk_per_share": 12.7777, "risk_pct": 6.09, "rr_1_1_breakeven": 222.5477, "rr_1_5_1_partial": 228.9366, "rr_2_1_target": 235.3255, "rr_3_1_runner": 248.1032}}, "stop_loss": 196.9923, "dist_from_sma200_pct": 7.07, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 88.83, "daily_pct": 0.77, "avg_vol_20d": 3190096, "avg_dollar_vol_20d": 281090971, "weekly": {"weekly_bars": 261, "weekly_close": 88.83, "weekly_sma20": 88.39, "weekly_sma200": 60.93, "weekly_bias": "bullish"}, "daily": {"sma_20": 88.2775, "sma_200": 86.938, "sma_200_slope_10d_pct": 0.248, "sma_spread_pct": 1.54, "atr_14": 1.7171, "atr_5_20_ratio": 0.877, "rsi_14": 53.21}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.54% <= 4%"], "compression": false, "ticker": "VTR", "tv_symbol": "VTR", "company": "Ventas", "sector": "Real Estate", "sub_industry": "Health Care REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 91.79, "wick_edge": 92.17, "range": [91.79, 92.17]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 88.83, "stop_loss": 85.8412, "risk_per_share": 2.9888, "risk_pct": 3.36, "rr_1_1_breakeven": 91.8188, "rr_1_5_1_partial": 93.3132, "rr_2_1_target": 94.8077, "rr_3_1_runner": 97.7965}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 92.17, "stop_loss": 85.8412, "risk_per_share": 6.3288, "risk_pct": 6.87, "rr_1_1_breakeven": 98.4988, "rr_1_5_1_partial": 101.6632, "rr_2_1_target": 104.8277, "rr_3_1_runner": 111.1565}}, "stop_loss": 85.8412, "dist_from_sma200_pct": 2.18, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 66.415, "daily_pct": 1.0, "avg_vol_20d": 5165059, "avg_dollar_vol_20d": 334045709, "weekly": {"weekly_bars": 261, "weekly_close": 66.42, "weekly_sma20": 63.81, "weekly_sma200": 60.38, "weekly_bias": "bullish"}, "daily": {"sma_20": 64.8382, "sma_200": 63.3745, "sma_200_slope_10d_pct": 0.339, "sma_spread_pct": 2.31, "atr_14": 1.1925, "atr_5_20_ratio": 0.898, "rsi_14": 61.58}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.31% <= 4%"], "compression": false, "ticker": "VMRK", "tv_symbol": "VMRK", "company": "Vivmark Residential", "sector": "Real Estate", "sub_industry": "Multi-Family Residential REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 67.05, "wick_edge": 67.22, "range": [67.05, 67.22]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 66.415, "stop_loss": 63.7636, "risk_per_share": 2.6514, "risk_pct": 3.99, "rr_1_1_breakeven": 69.0664, "rr_1_5_1_partial": 70.3921, "rr_2_1_target": 71.7178, "rr_3_1_runner": 74.3692}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 67.22, "stop_loss": 63.7636, "risk_per_share": 3.4564, "risk_pct": 5.14, "rr_1_1_breakeven": 70.6764, "rr_1_5_1_partial": 72.4046, "rr_2_1_target": 74.1328, "rr_3_1_runner": 77.5892}}, "stop_loss": 63.7636, "dist_from_sma200_pct": 4.8, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 321.19, "daily_pct": -0.04, "avg_vol_20d": 1096430, "avg_dollar_vol_20d": 357701399, "weekly": {"weekly_bars": 261, "weekly_close": 321.19, "weekly_sma20": 327.07, "weekly_sma200": 250.67, "weekly_bias": "bullish"}, "daily": {"sma_20": 326.3655, "sma_200": 316.7611, "sma_200_slope_10d_pct": 0.317, "sma_spread_pct": 3.03, "atr_14": 7.0031, "atr_5_20_ratio": 0.921, "rsi_14": 43.14}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.03% <= 4%"], "compression": false, "ticker": "NSC", "tv_symbol": "NSC", "company": "Norfolk Southern", "sector": "Industrials", "sub_industry": "Rail Transportation", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 341.0, "wick_edge": 343.34, "range": [341.0, 343.34]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 321.19, "stop_loss": 319.4898, "risk_per_share": 1.7002, "risk_pct": 0.53, "rr_1_1_breakeven": 322.8902, "rr_1_5_1_partial": 323.7402, "rr_2_1_target": 324.5903, "rr_3_1_runner": 326.2905}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 343.34, "stop_loss": 319.4898, "risk_per_share": 23.8502, "risk_pct": 6.95, "rr_1_1_breakeven": 367.1902, "rr_1_5_1_partial": 379.1152, "rr_2_1_target": 391.0403, "rr_3_1_runner": 414.8905}}, "stop_loss": 319.4898, "dist_from_sma200_pct": 1.4, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 60.72, "daily_pct": -0.46, "avg_vol_20d": 11252570, "avg_dollar_vol_20d": 694767464, "weekly": {"weekly_bars": 261, "weekly_close": 60.72, "weekly_sma20": 62.65, "weekly_sma200": 50.71, "weekly_bias": "bullish"}, "daily": {"sma_20": 61.735, "sma_200": 59.7139, "sma_200_slope_10d_pct": 0.318, "sma_spread_pct": 3.38, "atr_14": 1.6255, "atr_5_20_ratio": 0.937, "rsi_14": 45.13}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.38% <= 4%"], "compression": false, "ticker": "BMY", "tv_symbol": "BMY", "company": "Bristol Myers Squibb", "sector": "Health Care", "sub_industry": "Pharmaceuticals", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 65.43, "wick_edge": 65.54, "range": [65.43, 65.54]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 60.72, "stop_loss": 60.5187, "risk_per_share": 0.2013, "risk_pct": 0.33, "rr_1_1_breakeven": 60.9213, "rr_1_5_1_partial": 61.0219, "rr_2_1_target": 61.1226, "rr_3_1_runner": 61.3238}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 65.54, "stop_loss": 60.5187, "risk_per_share": 5.0213, "risk_pct": 7.66, "rr_1_1_breakeven": 70.5613, "rr_1_5_1_partial": 73.0719, "rr_2_1_target": 75.5826, "rr_3_1_runner": 80.6038}}, "stop_loss": 60.5187, "dist_from_sma200_pct": 1.68, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 36.85, "daily_pct": 1.35, "avg_vol_20d": 3296261, "avg_dollar_vol_20d": 120050870, "weekly": {"weekly_bars": 261, "weekly_close": 36.85, "weekly_sma20": 35.78, "weekly_sma200": 36.03, "weekly_bias": "bullish"}, "daily": {"sma_20": 36.4052, "sma_200": 36.0684, "sma_200_slope_10d_pct": 0.016, "sma_spread_pct": 0.93, "atr_14": 0.6208, "atr_5_20_ratio": 0.942, "rsi_14": 56.69}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.93% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "UDR", "tv_symbol": "UDR", "company": "UDR, Inc.", "sector": "Real Estate", "sub_industry": "Multi-Family Residential REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 37.69, "wick_edge": 37.69, "range": [37.69, 37.69]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 36.85, "stop_loss": 35.6331, "risk_per_share": 1.2169, "risk_pct": 3.3, "rr_1_1_breakeven": 38.0669, "rr_1_5_1_partial": 38.6753, "rr_2_1_target": 39.2837, "rr_3_1_runner": 40.5006}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 37.69, "stop_loss": 35.6331, "risk_per_share": 2.0569, "risk_pct": 5.46, "rr_1_1_breakeven": 39.7469, "rr_1_5_1_partial": 40.7753, "rr_2_1_target": 41.8037, "rr_3_1_runner": 43.8606}}, "stop_loss": 35.6331, "dist_from_sma200_pct": 2.17, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 32.75, "daily_pct": 1.8, "avg_vol_20d": 4563509, "avg_dollar_vol_20d": 146498765, "weekly": {"weekly_bars": 261, "weekly_close": 32.75, "weekly_sma20": 31.0, "weekly_sma200": 68.78, "weekly_bias": "bearish"}, "daily": {"sma_20": 32.16, "sma_200": 33.305, "sma_200_slope_10d_pct": -2.059, "sma_spread_pct": 3.44, "atr_14": 1.4746, "atr_5_20_ratio": 0.95, "rsi_14": 52.4}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.44% <= 4%"], "compression": false, "ticker": "CSGP", "tv_symbol": "CSGP", "company": "CoStar Group", "sector": "Real Estate", "sub_industry": "Real Estate Services", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 31.78, "wick_edge": 31.3, "range": [31.3, 31.78]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 32.75, "stop_loss": 35.1737, "risk_per_share": 2.4237, "risk_pct": 7.4, "rr_1_1_breakeven": 30.3263, "rr_1_5_1_partial": 29.1144, "rr_2_1_target": 27.9025, "rr_3_1_runner": 25.4788}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 31.3, "stop_loss": 35.1737, "risk_per_share": 3.8737, "risk_pct": 12.38, "rr_1_1_breakeven": 27.4263, "rr_1_5_1_partial": 25.4894, "rr_2_1_target": 23.5525, "rr_3_1_runner": 19.6788}}, "stop_loss": 35.1737, "dist_from_sma200_pct": -1.67, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 302.85, "daily_pct": 2.67, "avg_vol_20d": 2477048, "avg_dollar_vol_20d": 779590334, "weekly": {"weekly_bars": 261, "weekly_close": 302.85, "weekly_sma20": 306.34, "weekly_sma200": 328.68, "weekly_bias": "bearish"}, "daily": {"sma_20": 314.9045, "sma_200": 315.5191, "sma_200_slope_10d_pct": -0.979, "sma_spread_pct": 0.19, "atr_14": 9.8982, "atr_5_20_ratio": 0.959, "rsi_14": 43.68}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.19% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "SYK", "tv_symbol": "SYK", "company": "Stryker Corporation", "sector": "Health Care", "sub_industry": "Health Care Equipment", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 294.97, "wick_edge": 294.52, "range": [294.52, 294.97]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 302.85, "stop_loss": 335.3549, "risk_per_share": 32.5049, "risk_pct": 10.73, "rr_1_1_breakeven": 270.3451, "rr_1_5_1_partial": 254.0927, "rr_2_1_target": 237.8402, "rr_3_1_runner": 205.3353}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 294.52, "stop_loss": 335.3549, "risk_per_share": 40.8349, "risk_pct": 13.86, "rr_1_1_breakeven": 253.6851, "rr_1_5_1_partial": 233.2677, "rr_2_1_target": 212.8502, "rr_3_1_runner": 172.0153}}, "stop_loss": 335.3549, "dist_from_sma200_pct": -4.02, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 69.255, "daily_pct": 1.53, "avg_vol_20d": 2037450, "avg_dollar_vol_20d": 142362261, "weekly": {"weekly_bars": 261, "weekly_close": 69.25, "weekly_sma20": 62.44, "weekly_sma200": 80.18, "weekly_bias": "bearish"}, "daily": {"sma_20": 69.9282, "sma_200": 70.9368, "sma_200_slope_10d_pct": -2.05, "sma_spread_pct": 1.42, "atr_14": 1.89, "atr_5_20_ratio": 0.984, "rsi_14": 52.75}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.42% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "PNR", "tv_symbol": "PNR", "company": "Pentair", "sector": "Industrials", "sub_industry": "Industrial Machinery & Supplies & Components", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 68.21, "wick_edge": 67.96, "range": [67.96, 68.21]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 69.255, "stop_loss": 74.2345, "risk_per_share": 4.9795, "risk_pct": 7.19, "rr_1_1_breakeven": 64.2755, "rr_1_5_1_partial": 61.7858, "rr_2_1_target": 59.296, "rr_3_1_runner": 54.3165}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 67.96, "stop_loss": 74.2345, "risk_per_share": 6.2745, "risk_pct": 9.23, "rr_1_1_breakeven": 61.6855, "rr_1_5_1_partial": 58.5483, "rr_2_1_target": 55.411, "rr_3_1_runner": 49.1365}}, "stop_loss": 74.2345, "dist_from_sma200_pct": -2.37, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 48.215, "daily_pct": 0.43, "avg_vol_20d": 19242388, "avg_dollar_vol_20d": 909367559, "weekly": {"weekly_bars": 261, "weekly_close": 48.22, "weekly_sma20": 46.75, "weekly_sma200": 37.15, "weekly_bias": "bullish"}, "daily": {"sma_20": 47.2768, "sma_200": 46.0725, "sma_200_slope_10d_pct": 0.128, "sma_spread_pct": 2.61, "atr_14": 1.0678, "atr_5_20_ratio": 1.052, "rsi_14": 59.28}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.61% <= 4%", "SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "VZ", "tv_symbol": "VZ", "company": "Verizon", "sector": "Communication Services", "sub_industry": "Integrated Telecommunication Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 49.5, "wick_edge": 49.56, "range": [49.5, 49.56]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 48.215, "stop_loss": 46.2766, "risk_per_share": 1.9384, "risk_pct": 4.02, "rr_1_1_breakeven": 50.1534, "rr_1_5_1_partial": 51.1226, "rr_2_1_target": 52.0918, "rr_3_1_runner": 54.0302}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 49.56, "stop_loss": 46.2766, "risk_per_share": 3.2834, "risk_pct": 6.63, "rr_1_1_breakeven": 52.8434, "rr_1_5_1_partial": 54.4851, "rr_2_1_target": 56.1268, "rr_3_1_runner": 59.4102}}, "stop_loss": 46.2766, "dist_from_sma200_pct": 4.65, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 670.48, "daily_pct": 3.26, "avg_vol_20d": 14348406, "avg_dollar_vol_20d": 8942942686, "weekly": {"weekly_bars": 261, "weekly_close": 670.48, "weekly_sma20": 634.83, "weekly_sma200": 524.18, "weekly_bias": "bullish"}, "daily": {"sma_20": 627.492, "sma_200": 626.7677, "sma_200_slope_10d_pct": 0.016, "sma_spread_pct": 0.12, "atr_14": 25.1524, "atr_5_20_ratio": 1.053, "rsi_14": 59.18}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.12% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "META", "tv_symbol": "META", "company": "Meta Platforms", "sector": "Communication Services", "sub_industry": "Interactive Media & Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 670.48, "wick_edge": 677.44, "range": [670.48, 677.44]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 670.48, "stop_loss": 620.5424, "risk_per_share": 49.9376, "risk_pct": 7.45, "rr_1_1_breakeven": 720.4176, "rr_1_5_1_partial": 745.3864, "rr_2_1_target": 770.3553, "rr_3_1_runner": 820.2929}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 677.44, "stop_loss": 620.5424, "risk_per_share": 56.8976, "risk_pct": 8.4, "rr_1_1_breakeven": 734.3376, "rr_1_5_1_partial": 762.7864, "rr_2_1_target": 791.2353, "rr_3_1_runner": 848.1329}}, "stop_loss": 620.5424, "dist_from_sma200_pct": 6.97, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 441.71, "daily_pct": 0.76, "avg_vol_20d": 4666091, "avg_dollar_vol_20d": 1887330316, "weekly": {"weekly_bars": 261, "weekly_close": 441.71, "weekly_sma20": 331.11, "weekly_sma200": 257.7, "weekly_bias": "bullish"}, "daily": {"sma_20": 403.079, "sma_200": 404.1237, "sma_200_slope_10d_pct": 0.22, "sma_spread_pct": 0.26, "atr_14": 25.1788, "atr_5_20_ratio": 1.056, "rsi_14": 65.72}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 0.26% <= 4%"], "compression": false, "ticker": "APP", "tv_symbol": "APP", "company": "AppLovin", "sector": "Communication Services", "sub_industry": "Advertising", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 452.42, "wick_edge": 455.9, "range": [452.42, 455.9]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 441.71, "stop_loss": 376.7411, "risk_per_share": 64.9689, "risk_pct": 14.71, "rr_1_1_breakeven": 506.6789, "rr_1_5_1_partial": 539.1634, "rr_2_1_target": 571.6479, "rr_3_1_runner": 636.6168}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 455.9, "stop_loss": 376.7411, "risk_per_share": 79.1589, "risk_pct": 17.36, "rr_1_1_breakeven": 535.0589, "rr_1_5_1_partial": 574.6384, "rr_2_1_target": 614.2179, "rr_3_1_runner": 693.3768}}, "stop_loss": 376.7411, "dist_from_sma200_pct": 9.3, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 62.955, "daily_pct": 1.2, "avg_vol_20d": 1086439, "avg_dollar_vol_20d": 68326002, "weekly": {"weekly_bars": 261, "weekly_close": 62.96, "weekly_sma20": 64.05, "weekly_sma200": 59.94, "weekly_bias": "bullish"}, "daily": {"sma_20": 62.9757, "sma_200": 61.2024, "sma_200_slope_10d_pct": 0.36, "sma_spread_pct": 2.9, "atr_14": 1.5941, "atr_5_20_ratio": 1.103, "rsi_14": 50.34}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 2.90% <= 4%"], "compression": false, "ticker": "BXP", "tv_symbol": "BXP", "company": "BXP, Inc.", "sector": "Real Estate", "sub_industry": "Office REITs", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 63.95, "wick_edge": 64.14, "range": [63.95, 64.14]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 62.955, "stop_loss": 61.1203, "risk_per_share": 1.8347, "risk_pct": 2.91, "rr_1_1_breakeven": 64.7897, "rr_1_5_1_partial": 65.7071, "rr_2_1_target": 66.6244, "rr_3_1_runner": 68.4591}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 64.14, "stop_loss": 61.1203, "risk_per_share": 3.0197, "risk_pct": 4.71, "rr_1_1_breakeven": 67.1597, "rr_1_5_1_partial": 68.6696, "rr_2_1_target": 70.1794, "rr_3_1_runner": 73.1991}}, "stop_loss": 61.1203, "dist_from_sma200_pct": 2.86, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 344.545, "daily_pct": 2.85, "avg_vol_20d": 3701390, "avg_dollar_vol_20d": 1215838255, "weekly": {"weekly_bars": 261, "weekly_close": 344.55, "weekly_sma20": 328.77, "weekly_sma200": 203.95, "weekly_bias": "bullish"}, "daily": {"sma_20": 329.8208, "sma_200": 323.958, "sma_200_slope_10d_pct": 0.091, "sma_spread_pct": 1.81, "atr_14": 9.7294, "atr_5_20_ratio": 1.117, "rsi_14": 59.53}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.81% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "GE", "tv_symbol": "GE", "company": "GE Aerospace", "sector": "Industrials", "sub_industry": "Aerospace & Defense", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 346.12, "wick_edge": 346.82, "range": [346.12, 346.82]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 344.545, "stop_loss": 323.9235, "risk_per_share": 20.6215, "risk_pct": 5.99, "rr_1_1_breakeven": 365.1665, "rr_1_5_1_partial": 375.4772, "rr_2_1_target": 385.7879, "rr_3_1_runner": 406.4094}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 346.82, "stop_loss": 323.9235, "risk_per_share": 22.8965, "risk_pct": 6.6, "rr_1_1_breakeven": 369.7165, "rr_1_5_1_partial": 381.1647, "rr_2_1_target": 392.6129, "rr_3_1_runner": 415.5094}}, "stop_loss": 323.9235, "dist_from_sma200_pct": 6.35, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Short", "last_close": 433.07, "daily_pct": -2.1, "avg_vol_20d": 1859858, "avg_dollar_vol_20d": 795884947, "weekly": {"weekly_bars": 261, "weekly_close": 433.07, "weekly_sma20": 429.12, "weekly_sma200": 481.02, "weekly_bias": "bearish"}, "daily": {"sma_20": 426.782, "sma_200": 440.2082, "sma_200_slope_10d_pct": -0.077, "sma_spread_pct": 3.05, "atr_14": 20.0452, "atr_5_20_ratio": 1.142, "rsi_14": 49.7}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 3.05% <= 4%", "SMA20/200 cross <=10d"], "compression": false, "ticker": "SNPS", "tv_symbol": "SNPS", "company": "Synopsys", "sector": "Information Technology", "sub_industry": "Application Software", "coiling_zone": {"type": "support", "lookback_bars": 10, "body_edge": 399.9, "wick_edge": 391.86, "range": [391.86, 399.9]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 433.07, "stop_loss": 468.2722, "risk_per_share": 35.2022, "risk_pct": 8.13, "rr_1_1_breakeven": 397.8678, "rr_1_5_1_partial": 380.2666, "rr_2_1_target": 362.6655, "rr_3_1_runner": 327.4633}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 391.86, "stop_loss": 468.2722, "risk_per_share": 76.4122, "risk_pct": 19.5, "rr_1_1_breakeven": 315.4478, "rr_1_5_1_partial": 277.2416, "rr_2_1_target": 239.0355, "rr_3_1_runner": 162.6233}}, "stop_loss": 468.2722, "dist_from_sma200_pct": -1.62, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 115.47, "daily_pct": -0.53, "avg_vol_20d": 23718495, "avg_dollar_vol_20d": 2436340738, "weekly": {"weekly_bars": 261, "weekly_close": 115.47, "weekly_sma20": 107.74, "weekly_sma200": 64.91, "weekly_bias": "bullish"}, "daily": {"sma_20": 102.468, "sma_200": 103.9748, "sma_200_slope_10d_pct": 1.622, "sma_spread_pct": 1.45, "atr_14": 4.2942, "atr_5_20_ratio": 1.167, "rsi_14": 63.56}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 spread 1.45% <= 4%"], "compression": false, "ticker": "CSCO", "tv_symbol": "CSCO", "company": "Cisco", "sector": "Information Technology", "sub_industry": "Communications Equipment", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 120.57, "wick_edge": 121.24, "range": [120.57, 121.24]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 115.47, "stop_loss": 96.7253, "risk_per_share": 18.7447, "risk_pct": 16.23, "rr_1_1_breakeven": 134.2147, "rr_1_5_1_partial": 143.5871, "rr_2_1_target": 152.9594, "rr_3_1_runner": 171.7041}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 121.24, "stop_loss": 96.7253, "risk_per_share": 24.5147, "risk_pct": 20.22, "rr_1_1_breakeven": 145.7547, "rr_1_5_1_partial": 158.0121, "rr_2_1_target": 170.2694, "rr_3_1_runner": 194.7841}}, "stop_loss": 96.7253, "dist_from_sma200_pct": 11.06, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 176.54, "daily_pct": 3.0, "avg_vol_20d": 5732213, "avg_dollar_vol_20d": 869954339, "weekly": {"weekly_bars": 261, "weekly_close": 176.54, "weekly_sma20": 159.13, "weekly_sma200": 89.11, "weekly_bias": "bullish"}, "daily": {"sma_20": 147.907, "sma_200": 137.14, "sma_200_slope_10d_pct": 3.222, "sma_spread_pct": 7.85, "atr_14": 9.701, "atr_5_20_ratio": 1.325, "rsi_14": 63.13}, "narrow_state": true, "narrow_state_reasons": ["SMA20/200 cross <=10d"], "compression": false, "ticker": "FTNT", "tv_symbol": "FTNT", "company": "Fortinet", "sector": "Information Technology", "sub_industry": "Systems Software", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 184.56, "wick_edge": 186.37, "range": [184.56, 186.37]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 176.54, "stop_loss": 139.9349, "risk_per_share": 36.6051, "risk_pct": 20.73, "rr_1_1_breakeven": 213.1451, "rr_1_5_1_partial": 231.4476, "rr_2_1_target": 249.7501, "rr_3_1_runner": 286.3552}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 186.37, "stop_loss": 139.9349, "risk_per_share": 46.4351, "risk_pct": 24.92, "rr_1_1_breakeven": 232.8051, "rr_1_5_1_partial": 256.0226, "rr_2_1_target": 279.2401, "rr_3_1_runner": 325.6752}}, "stop_loss": 139.9349, "dist_from_sma200_pct": 28.73, "overextended": true, "overextension_warning": "Price is +28.7% (>15%) from Daily SMA 200 — tighten SL."}, "earnings_warning": null, "catalyst_note": null}, {"as_of_date": "2026-12-11", "direction": "Long", "last_close": 276.16, "daily_pct": -0.8, "avg_vol_20d": 5751270, "avg_dollar_vol_20d": 1473657202, "weekly": {"weekly_bars": 261, "weekly_close": 276.16, "weekly_sma20": 238.85, "weekly_sma200": 204.58, "weekly_bias": "bullish"}, "daily": {"sma_20": 251.9935, "sma_200": 242.0552, "sma_200_slope_10d_pct": 0.515, "sma_spread_pct": 4.11, "atr_14": 9.9045, "atr_5_20_ratio": 1.367, "rsi_14": 64.5}, "narrow_state": true, "narrow_state_reasons": ["SMA20 lift off SMA200 <=10d"], "compression": false, "ticker": "IBM", "tv_symbol": "IBM", "company": "IBM", "sector": "Information Technology", "sub_industry": "IT Consulting & Other Services", "coiling_zone": {"type": "resistance", "lookback_bars": 10, "body_edge": 286.19, "wick_edge": 290.34, "range": [286.19, 290.34]}, "trade_plan": {"option_a_market": {"label": "Coiling Reference (Wait for Powerbar)", "plan": {"entry": 276.16, "stop_loss": 243.0748, "risk_per_share": 33.0852, "risk_pct": 11.98, "rr_1_1_breakeven": 309.2452, "rr_1_5_1_partial": 325.7878, "rr_2_1_target": 342.3304, "rr_3_1_runner": 375.4157}}, "option_b_retest": {"label": "Break & Retest Limit Entry", "expiry_note": "24-48h post-breakout", "plan": {"entry": 290.34, "stop_loss": 243.0748, "risk_per_share": 47.2652, "risk_pct": 16.28, "rr_1_1_breakeven": 337.6052, "rr_1_5_1_partial": 361.2378, "rr_2_1_target": 384.8704, "rr_3_1_runner": 432.1357}}, "stop_loss": 243.0748, "dist_from_sma200_pct": 14.09, "overextended": false, "overextension_warning": null}, "earnings_warning": null, "catalyst_note": null}], "catalysts": [{"headline": "SPY & QQQ Stabilize After ~3% Selloff as VIX Holds Near 26", "summary": "U.S. equities consolidated Friday morning following Thursday's sharp drop driven by AI data center financing jitters, sticky inflation, and hawkish Fed projections.", "tickers": ["SPY", "QQQ", "VIX"], "source": "Zacks / Unusual Whales", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoLvTCQgUcWsn6HJMCbE3d-Foo9bsPw--dprgXYO3_8ZuMYgA3OGSMJOVVfNC5fu0ci-0K5slfk5QcX4DWHn5u1wRTaQShRH4g_t0-ieQePZzHLfrwWBTrBBe6ts4t7c0_HwxuHP-vy1BrvnTH07r2OzwOAVUzj3BD5mo1Oau_QQ==", "timestamp": "2026-12-11T09:30:00-05:00"}, {"headline": "Alt-Asset Managers KKR & BX Slide on Tighter Yield Backdrop; Mizuho Backs BX", "summary": "KKR (-5.3% Dec 10) warned on concentrated AI capex in its 2027 outlook while BX (-3.5% to -5.5% Dec 10) saw exit-cycle pressure before Mizuho reiterated Outperform ($139 PT) Dec 11.", "tickers": ["KKR", "BX"], "source": "Morningstar / Investing.com", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH74axas2Na8vXn_0cS7mH6ltSwUt0xzKwe_bZUg_dzvLeXUHfqUplYz8TJ_ivClRDlPjPNt0I2VxO9pindKiiim6El33nlLLqEFUtK_Ji1G4WpCFzTGpBu64iJfrOF-5Mn8FAYiQdcr28qf3Gegr5WSqb2U1MQZIdAf2OqJs7ix72xQbHqCb-pnSxPrmgruZuxPyYd_w8a3AsoJPBIgvdhv_PmSWS8AwnEHWONV6CineRhM9oCyy4XClI=", "timestamp": "2026-12-11T08:00:00-05:00"}, {"headline": "ISRG Pulls Back Amid 2027 Instrument Price-Cut Margin Debate", "summary": "Intuitive Surgical dropped ~4.1% on Dec 10 as investors weighed 3%-5% 2027 surgical instrument price trims and 12-month insider selling against da Vinci 5 adoption.", "tickers": ["ISRG"], "source": "GuruFocus / Nasdaq", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH5uHNOZmBqYGa-EB7Fq91_XTWFd-uSGEBbUcxaNt0B3mLSNGLRlgTltWBrApwMcm3er7twN_eQx5Utr5W8AKLPdYQ4O0nQP3U2LCQ1395-nWUMCI-X17iDyn3M6Kn2yZs1yebZDdcxcyPQ6Im-sDWIwZd34ieZ3wnxjVXhEvXNoZkVk76fI_IWnF5XHga5U1U=", "timestamp": "2026-12-10T16:30:00-05:00"}, {"headline": "Trimble Highlights $90M 2027 Term-License Timing Headwind at Barclays Tech Conf", "summary": "TRMB CFO detailed a $90M term-license timing shift creating a 2027 reported revenue/EBIT headwind despite ~80% software and recurring revenue mix.", "tickers": ["TRMB"], "source": "TradingView / Investing.com", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEGXP-EYPdfK4KZm7V4yFoX1s14dxLrmw_B4MQpl-IgEPgulpgVTRX_HteGcK2khznSSAcZuFwvaIsVdXQxpNxuPRShah1mOvM84JcJ_RnamrvAtnEC4rIK4myFM5B2QqdAJMItkC_OiMQzsk3XDQR5R2UXwCZrJBj0DDtDnb711EysqLPn6_V7pXtRLDKllzN1JIyMaKyIFd6bNhyZDIMPGFNGWxy3C1SkfqklIg2a2BuuGUL8EgzZ--ERWJu86M39bYWSEr-neKXuXfGNEaqk58y1ozgQHCuBeQlQdOc2422wH2BDWXJQMTA=", "timestamp": "2026-12-10T15:00:00-05:00"}], "brief_loaded": true}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
+      const regime = DATA.market_regime || {};
+      const summary = DATA.universe_summary || {};
+      const powerbars = DATA.confirmed_powerbars || [];
+      const coiling = DATA.coiling_watchlist || [];
+      const catalysts = DATA.catalysts || [];
+
+      const esc = (v) => String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      const fmtPrice = (v) => {
+        if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+        const n = Number(v);
+        return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      const fmtPct = (v) => {
+        if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+        const n = Number(v);
+        return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+      };
+
+      const fmtDollarVol = (v) => {
+        if (!v) return "--";
+        const n = Number(v);
+        if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+        if (n >= 1e6) return "$" + (n / 1e6).toFixed(0) + "M";
+        return "$" + n.toLocaleString("en-US");
+      };
+
+      const chgClass = (v) => {
+        const n = Number(v);
+        if (Number.isNaN(n) || n === 0) return "flat";
+        return n > 0 ? "pos" : "neg";
+      };
+
+      const tvUrl = (tvSym) => "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(tvSym);
+
+      // Header pills
+      document.getElementById("last-updated-el").textContent = DATA.last_updated_et || "--";
+      const overallRegime = regime.overall_regime || "Unknown";
+      const regimePill = document.getElementById("regime-pill");
+      regimePill.innerHTML = "Regime: <strong>" + esc(overallRegime) + "</strong>";
+      if (/bull/i.test(overallRegime)) regimePill.classList.add("bull");
+      else if (/bear|risk-off/i.test(overallRegime)) regimePill.classList.add("bear");
+      else regimePill.classList.add("warn");
+
+      if (DATA.brief_loaded) {
+        document.getElementById("brief-src-note").textContent = " + data/latest_sp500_brief.json";
+      }
+
+      // Top KPI Strip
+      const spy = regime.SPY || {};
+      const qqq = regime.QQQ || {};
+      const vix = regime.VIX || {};
+      const longCount = powerbars.filter((x) => x.direction === "Long").length;
+      const shortCount = powerbars.filter((x) => x.direction === "Short").length;
+
+      const kpis = [
+        {
+          label: "S&P 500 (SPY)",
+          val: spy.close != null ? Number(spy.close).toFixed(2) : "--",
+          badge: spy.daily_pct,
+          sub: `W: ${spy.weekly_bias || "--"} · ${spy.above_sma200 ? "Above" : "Below"} 200 SMA`,
+          cls: "",
+        },
+        {
+          label: "QQQ",
+          val: qqq.close != null ? Number(qqq.close).toFixed(2) : "--",
+          badge: qqq.daily_pct,
+          sub: `W: ${qqq.weekly_bias || "--"} · ${qqq.above_sma200 ? "Above" : "Below"} 200 SMA`,
+          cls: "",
+        },
+        {
+          label: "VIX",
+          val: vix.close != null ? Number(vix.close).toFixed(2) : "--",
+          badge: vix.daily_pct,
+          sub: vix.regime_label || "--",
+          cls: vix.close >= 25 ? "red" : vix.close >= 20 ? "amber" : "",
+        },
+        {
+          label: "Liquid S&P 500",
+          val: String(summary.pass1_eligible ?? "--"),
+          badge: null,
+          sub: `of ${summary.universe_count ?? "--"} scanned · ${summary.pass2_shortlisted ?? "--"} shortlisted`,
+          cls: "accent",
+        },
+        {
+          label: "Confirmed Longs",
+          val: String(longCount),
+          badge: null,
+          sub: "Actionable Long Powerbars",
+          cls: "green",
+        },
+        {
+          label: "Confirmed Shorts",
+          val: String(shortCount),
+          badge: null,
+          sub: "Actionable Short Powerbars",
+          cls: "red",
+        },
+        {
+          label: "Narrow-State Coiling",
+          val: String(coiling.length),
+          badge: null,
+          sub: `${coiling.filter((x) => x.narrow_state && x.compression).length} both Narrow + Compressed`,
+          cls: "amber",
+        },
+      ];
+
+      document.getElementById("kpi-strip").innerHTML = kpis.map((k) => {
+        const badgeHtml = k.badge != null
+          ? `<span class="chg-badge ${chgClass(k.badge)}">${fmtPct(k.badge)}</span>`
+          : "";
+        return `
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${esc(k.label)}</span></div>
+            <div class="kpi-main">
+              <span class="kpi-value ${k.cls}">${esc(k.val)}</span>
+              ${badgeHtml}
+            </div>
+            <div class="kpi-sub" title="${esc(k.sub)}">${esc(k.sub)}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Optional brief / regime note strip
+      const briefStrip = document.getElementById("brief-strip");
+      const noteText = regime.brief_regime_note || regime.regime_note;
+      if (noteText || catalysts.length) {
+        let html = "";
+        if (noteText) {
+          html += `<div><strong>Desk Context:</strong> ${esc(noteText)}</div>`;
+        }
+        if (catalysts.length) {
+          html += `<div class="catalyst-list">` + catalysts.slice(0, 4).map((c) => {
+            const tStr = Array.isArray(c.tickers) && c.tickers.length ? ` [${c.tickers.join(", ")}]` : "";
+            const title = c.url
+              ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.headline)}</a>`
+              : `<strong>${esc(c.headline)}</strong>`;
+            return `<span class="catalyst-item">${title}${esc(tStr)}</span>`;
+          }).join("") + `</div>`;
+        }
+        briefStrip.innerHTML = html;
+        briefStrip.style.display = "flex";
+      }
+
+      // Clipboard helper (works on HTTPS & file://)
+      async function copyTickers(tickers, btnEl) {
+        const unique = Array.from(new Set(tickers.filter(Boolean)));
+        if (!unique.length) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "No Tickers in View";
+          setTimeout(() => { btnEl.textContent = orig; }, 1400);
+          return;
+        }
+        const text = unique.join("\n");
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch (_) { ok = false; }
+        }
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+          document.body.removeChild(ta);
+        }
+        const orig = btnEl.dataset.origLabel || btnEl.textContent;
+        btnEl.dataset.origLabel = orig;
+        btnEl.classList.toggle("copied", ok);
+        btnEl.textContent = ok ? `Copied ${unique.length} Ticker${unique.length === 1 ? "" : "s"}!` : "Copy Failed";
+        setTimeout(() => {
+          btnEl.classList.remove("copied");
+          btnEl.textContent = orig;
+        }, 1800);
+      }
+
+      // Section 1 state & rendering
+      const pbState = {
+        dir: longCount > 0 ? "Long" : (shortCount > 0 ? "Short" : "Long"),
+        tf: "All",
+        basis: "A",
+      };
+
+      document.getElementById("cnt-long").textContent = String(longCount);
+      document.getElementById("cnt-short").textContent = String(shortCount);
+      document.getElementById("cnt-all").textContent = String(powerbars.length);
+
+      function syncDirButtons() {
+        document.querySelectorAll("#dir-tabs .seg-btn").forEach((btn) => {
+          const d = btn.dataset.dir;
+          btn.classList.remove("active", "long", "short");
+          if (d === pbState.dir) {
+            btn.classList.add("active");
+            if (d === "Long") btn.classList.add("long");
+            if (d === "Short") btn.classList.add("short");
+          }
+        });
+      }
+
+      function getFilteredPowerbars() {
+        return powerbars
+          .filter((item) => pbState.dir === "All" || item.direction === pbState.dir)
+          .map((item) => {
+            const sigs = Array.isArray(item.all_powerbar_signals) ? item.all_powerbar_signals : [];
+            if (pbState.tf === "All") {
+              return { item, sig: item.primary_powerbar, plan: item.trade_plan };
+            }
+            const matchedSig = sigs.find((s) => s.timeframe === pbState.tf);
+            if (!matchedSig) return null;
+            const tfPlan = (item.signal_trade_plans && item.signal_trade_plans[pbState.tf]) || item.trade_plan;
+            return { item, sig: matchedSig, plan: tfPlan };
+          })
+          .filter(Boolean);
+      }
+
+      function renderEarningsCell(item) {
+        const ew = item.earnings_warning;
+        if (ew && ew.within_5d) {
+          const title = ew.note ? ` title="${esc(ew.note)}"` : "";
+          return `<span class="chip amber"${title}>&#9888; ${esc(ew.label || "Earnings <=5d")}</span>`;
+        }
+        return `<span class="chip muted">Clear</span>`;
+      }
+
+      function renderPowerbars() {
+        syncDirButtons();
+        const rows = getFilteredPowerbars();
+        const tbody = document.getElementById("powerbars-tbody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="10" class="empty-state">No confirmed ${esc(pbState.dir)} Powerbars match the ${esc(pbState.tf)} timeframe filter.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(({ item, sig, plan }) => {
+          const tvSym = item.tv_symbol || item.ticker;
+          const isLong = item.direction === "Long";
+          const dirChip = `<span class="chip ${isLong ? "green" : "red"}">D: ${esc(item.direction)}</span>`;
+          const wBias = (item.weekly && item.weekly.weekly_bias) || "--";
+          const wChipCls = wBias === "bullish" ? "green" : wBias === "bearish" ? "red" : "muted";
+          const wChip = `<span class="chip ${wChipCls}">W: ${esc(wBias.charAt(0).toUpperCase() + wBias.slice(1))}</span>`;
+
+          const allTfs = (item.all_powerbar_signals || []).map((s) => s.timeframe);
+          const otherTfs = allTfs.filter((t) => t !== sig.timeframe);
+          const tfBadge = `<span class="chip accent">${esc(sig.timeframe)}</span>` +
+            (sig.bars_ago > 0 ? `<span class="sub-text">${sig.bars_ago} bar ago</span>` : "") +
+            (otherTfs.length ? `<span class="sub-text">+ ${esc(otherTfs.join(", "))}</span>` : "");
+
+          const pbTypeShort = sig.candle_count === 1 ? "Single Bar" : `${sig.candle_count}-Bar Comp`;
+          const confluences = [...(sig.confluences || [])];
+          if (item.narrow_state) confluences.push("Narrow State");
+          if (item.compression) confluences.push("Compression");
+          const confHtml = confluences.length
+            ? confluences.map((c) => {
+                const cls = c === "Liquidity Sweep" ? "purple" : c === "Narrow State" ? "accent" : c === "Compression" ? "amber" : "";
+                return `<span class="chip ${cls}">${esc(c)}</span>`;
+              }).join("")
+            : `<span class="chip muted">Clean Break</span>`;
+
+          const optA = (plan.option_a_market && plan.option_a_market.plan) || {};
+          const optB = (plan.option_b_retest && plan.option_b_retest.plan) || {};
+          const expiryB = (plan.option_b_retest && plan.option_b_retest.expiry_note) || "24-48h";
+          const activePlan = pbState.basis === "B" ? optB : optA;
+
+          const extHtml = plan.overextended
+            ? `<span class="chip red" title="${esc(plan.overextension_warning || "")}">&gt;15% SMA200</span>`
+            : "";
+
+          const rsiVal = item.daily && item.daily.rsi_14 != null ? item.daily.rsi_14.toFixed(1) : "--";
+
+          return `
+            <tr>
+              <td>
+                <a class="ticker-link" href="${tvUrl(tvSym)}" target="_blank" rel="noopener">${esc(tvSym)}</a>
+                ${extHtml}
+                <span class="sub-text" title="${esc(item.company + " · " + item.sector)}">${esc(item.sector || item.company)}</span>
+              </td>
+              <td>${tfBadge}</td>
+              <td>
+                <div class="chip-wrap">${wChip}${dirChip}</div>
+                <span class="sub-text">RSI ${rsiVal} · ${fmtPrice(item.last_close)}</span>
+              </td>
+              <td>
+                <strong>${esc(pbTypeShort)}</strong>
+                <span class="sub-text">Wick ${sig.rejection_wick_pct ?? "--"}% · Cut ${sig.sma20_cut_pct ?? "--"}%</span>
+              </td>
+              <td class="num mono"><strong>${sig.rel_vol != null ? Number(sig.rel_vol).toFixed(2) + "x" : "--"}</strong></td>
+              <td><div class="chip-wrap">${confHtml}</div></td>
+              <td>${renderEarningsCell(item)}</td>
+              <td>
+                <div class="entry-stack">
+                  <div><span class="opt-label">A (Mkt):</span> <strong>${fmtPrice(optA.entry)}</strong></div>
+                  <div><span class="opt-label">B (Lim):</span> <strong>${fmtPrice(optB.entry)}</strong> <span class="opt-label">(${esc(expiryB)})</span></div>
+                </div>
+              </td>
+              <td>
+                <span class="sl-val">${fmtPrice(plan.stop_loss)}</span>
+                <span class="sub-text mono">A ${optA.risk_pct != null ? optA.risk_pct.toFixed(2) + "%" : "--"} · B ${optB.risk_pct != null ? optB.risk_pct.toFixed(2) + "%" : "--"}</span>
+              </td>
+              <td>
+                <div class="target-stack">
+                  <div class="target-line">
+                    <span class="t-be">1:1 ${fmtPrice(activePlan.rr_1_1_breakeven)}</span>
+                    <span class="t-pt">1.5:1 ${fmtPrice(activePlan.rr_1_5_1_partial)}</span>
+                    <span class="t-fn">2:1 ${fmtPrice(activePlan.rr_2_1_target)}</span>
+                  </div>
+                  <div class="t-run">3:1 Runner ${fmtPrice(activePlan.rr_3_1_runner)} (Opt ${pbState.basis})</div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("#dir-tabs .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pbState.dir = btn.dataset.dir;
+          renderPowerbars();
+        });
+      });
+
+      document.querySelectorAll("#tf-filters .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#tf-filters .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          pbState.tf = btn.dataset.tf;
+          renderPowerbars();
+        });
+      });
+
+      document.querySelectorAll("#basis-toggle .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#basis-toggle .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          pbState.basis = btn.dataset.basis;
+          renderPowerbars();
+        });
+      });
+
+      document.getElementById("copy-powerbars-btn").addEventListener("click", (e) => {
+        const tickers = getFilteredPowerbars().map(({ item }) => item.tv_symbol || item.ticker);
+        copyTickers(tickers, e.currentTarget);
+      });
+
+      // Section 2 state & rendering
+      const coilState = {
+        dir: "All",
+        setup: "All",
+        query: "",
+        sortKey: "default",
+        sortAsc: true,
+      };
+
+      function getFilteredCoiling() {
+        const q = coilState.query.trim().toLowerCase();
+        const list = coiling.filter((item) => {
+          if (coilState.dir !== "All" && item.direction !== coilState.dir) return false;
+          if (coilState.setup === "Both" && !(item.narrow_state && item.compression)) return false;
+          if (coilState.setup === "Narrow" && !item.narrow_state) return false;
+          if (coilState.setup === "Comp" && !item.compression) return false;
+          if (q) {
+            const hay = `${item.ticker} ${item.tv_symbol} ${item.company} ${item.sector}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (coilState.sortKey === "default") return list;
+
+        const dirMult = coilState.sortAsc ? 1 : -1;
+        return [...list].sort((a, b) => {
+          const valOf = (x) => {
+            const d = x.daily || {};
+            switch (coilState.sortKey) {
+              case "ticker": return x.tv_symbol || x.ticker || "";
+              case "direction": return x.direction || "";
+              case "last_close": return x.last_close ?? 0;
+              case "coil_rank": return (x.narrow_state && x.compression) ? 0 : (x.narrow_state ? 1 : 2);
+              case "sma_spread_pct": return d.sma_spread_pct ?? 999;
+              case "avg_dollar_vol_20d": return x.avg_dollar_vol_20d ?? 0;
+              default: return 0;
+            }
+          };
+          const va = valOf(a);
+          const vb = valOf(b);
+          if (typeof va === "string" && typeof vb === "string") {
+            return va.localeCompare(vb) * dirMult;
+          }
+          return (Number(va) - Number(vb)) * dirMult;
+        });
+      }
+
+      function renderCoiling() {
+        const rows = getFilteredCoiling();
+        const tbody = document.getElementById("coiling-tbody");
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No coiling setups match the current filters.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map((item) => {
+          const tvSym = item.tv_symbol || item.ticker;
+          const isLong = item.direction === "Long";
+          const d = item.daily || {};
+          const wBias = (item.weekly && item.weekly.weekly_bias) || "--";
+          const wChipCls = wBias === "bullish" ? "green" : wBias === "bearish" ? "red" : "muted";
+          const zone = item.coiling_zone || {};
+          const zr = Array.isArray(zone.range) ? zone.range : [null, null];
+          const tp = item.trade_plan || {};
+          const optB = (tp.option_b_retest && tp.option_b_retest.plan) || {};
+
+          const stateChips = [];
+          if (item.narrow_state) stateChips.push(`<span class="chip accent">Narrow State</span>`);
+          if (item.compression) stateChips.push(`<span class="chip amber">Compression</span>`);
+          const reasonTitle = (item.narrow_state_reasons || []).join("; ");
+          const extHtml = tp.overextended ? `<span class="chip red">&gt;15% SMA200</span>` : "";
+
+          return `
+            <tr>
+              <td>
+                <a class="ticker-link" href="${tvUrl(tvSym)}" target="_blank" rel="noopener">${esc(tvSym)}</a>
+                ${extHtml}
+                <span class="sub-text" title="${esc(item.company + " · " + item.sector)}">${esc(item.sector || item.company)}</span>
+              </td>
+              <td>
+                <div class="chip-wrap">
+                  <span class="chip ${isLong ? "green" : "red"}">D: ${esc(item.direction)}</span>
+                  <span class="chip ${wChipCls}">W: ${esc(wBias.charAt(0).toUpperCase() + wBias.slice(1))}</span>
+                </div>
+              </td>
+              <td class="num mono">
+                <strong>${fmtPrice(item.last_close)}</strong>
+                <span class="sub-text ${chgClass(item.daily_pct)}" style="max-width:none;">
+                  <span class="chg-badge ${chgClass(item.daily_pct)}">${fmtPct(item.daily_pct)}</span>
+                </span>
+              </td>
+              <td title="${esc(reasonTitle)}"><div class="chip-wrap">${stateChips.join("")}</div></td>
+              <td class="num mono">
+                <div>Spread <strong>${d.sma_spread_pct != null ? d.sma_spread_pct.toFixed(2) + "%" : "--"}</strong></div>
+                <span class="sub-text" style="max-width:none;">ATR 5/20: ${d.atr_5_20_ratio != null ? d.atr_5_20_ratio.toFixed(3) : "--"}</span>
+              </td>
+              <td class="num mono">
+                <div>RSI <strong>${d.rsi_14 != null ? d.rsi_14.toFixed(1) : "--"}</strong></div>
+                <span class="sub-text" style="max-width:none;">${fmtDollarVol(item.avg_dollar_vol_20d)}/d</span>
+              </td>
+              <td class="mono">
+                <div>${zone.type === "resistance" ? "Res" : "Sup"}: <strong>${fmtPrice(zr[0])} – ${fmtPrice(zr[1])}</strong></div>
+                <span class="sub-text" style="max-width:none;">${zone.lookback_bars || 10}d zone</span>
+              </td>
+              <td class="mono">
+                <div>SL <span class="sl-val">${fmtPrice(tp.stop_loss)}</span> · B <strong>${fmtPrice(optB.entry)}</strong></div>
+                <span class="sub-text t-fn" style="max-width:none;">2:1 Target ${fmtPrice(optB.rr_2_1_target)}</span>
+              </td>
+              <td>${renderEarningsCell(item)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("#coil-dir-filters .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#coil-dir-filters .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          coilState.dir = btn.dataset.cdir;
+          renderCoiling();
+        });
+      });
+
+      document.querySelectorAll("#coil-state-filters .seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#coil-state-filters .seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          coilState.setup = btn.dataset.cstate;
+          renderCoiling();
+        });
+      });
+
+      document.getElementById("coil-search").addEventListener("input", (e) => {
+        coilState.query = e.target.value;
+        renderCoiling();
+      });
+
+      document.querySelectorAll("th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (coilState.sortKey === key) {
+            coilState.sortAsc = !coilState.sortAsc;
+          } else {
+            coilState.sortKey = key;
+            coilState.sortAsc = key === "ticker" || key === "direction" || key === "coil_rank" || key === "sma_spread_pct";
+          }
+          renderCoiling();
+        });
+      });
+
+      document.getElementById("copy-coiling-btn").addEventListener("click", (e) => {
+        const tickers = getFilteredCoiling().map((item) => item.tv_symbol || item.ticker);
+        copyTickers(tickers, e.currentTarget);
+      });
+
+      renderPowerbars();
+      renderCoiling();
+    })();
+  </script>
+</body>
+</html>
