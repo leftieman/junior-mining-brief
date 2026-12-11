@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian Junior Mining Brief Dashboard — 2026-12-10</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #161f31;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.35);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --purple: #c084fc;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --purple-border: rgba(168, 85, 247, 0.38);
+      --slate-bg: rgba(148, 163, 184, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 24px;
+      background: radial-gradient(circle at top right, #131c2e 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header.top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .meta-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 650;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-symbol {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .kpi-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.24rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .kpi-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metal-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 1280px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .metal-matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .metal-matrix-grid { grid-template-columns: 1fr; }
+    }
+
+    .metal-card.tailwind { border-color: var(--green-border); }
+    .metal-card.mixed { border-color: var(--amber-border); }
+    .metal-card.headwind { border-color: var(--red-border); }
+
+    .metal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metal-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .metal-ratings-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metal-price-meta {
+      margin-left: auto;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .metal-thesis {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-green {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .badge-red {
+      color: var(--red);
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .badge-amber {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .badge-purple {
+      color: var(--purple);
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+    }
+
+    .badge-blue {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-neutral {
+      color: var(--muted);
+      background: var(--slate-bg);
+      border-color: var(--border);
+    }
+
+    .badge-financing {
+      color: #fb923c;
+      background: rgba(249, 115, 22, 0.18);
+      border-color: rgba(249, 115, 22, 0.50);
+    }
+
+    .badge-squeeze {
+      color: #f0abfc;
+      background: rgba(232, 121, 249, 0.18);
+      border-color: rgba(232, 121, 249, 0.52);
+    }
+
+    .mode-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+      border-color: #334155;
+    }
+
+    .mode-btn.active.long-mode {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .mode-btn.active.short-mode {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .mode-view {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .mode-view.hidden {
+      display: none;
+    }
+
+    .short-alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+
+    .short-alert-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .short-alert-panel.hc-short {
+      border-color: var(--red-border);
+    }
+
+    .short-alert-panel.wo-short {
+      border-color: var(--amber-border);
+    }
+
+    .short-alert-panel h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: flex-start;
+    }
+
+    .cell-stack.num {
+      align-items: flex-end;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .filter-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      min-width: 112px;
+      font-size: 0.76rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #334155;
+    }
+
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .conviction-btn.active {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .search-input {
+      min-width: 260px;
+      flex: 1;
+      max-width: 440px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .reset-btn {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: #334155;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-align: left;
+      padding: 8px 7px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th.num { text-align: right; }
+
+    thead th:hover { color: var(--text); }
+
+    tbody td {
+      padding: 7px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table .badge {
+      padding: 2px 7px;
+      font-size: 0.72rem;
+    }
+
+    .val-text {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .val-green { color: var(--green); }
+    .val-blue { color: var(--accent); }
+    .val-amber { color: var(--amber); }
+    .val-purple { color: var(--purple); }
+    .val-red { color: var(--red); }
+    .val-muted { color: var(--muted); }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .ticker-main {
+      font-weight: 650;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .ticker-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 650;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #334155;
+    }
+
+    .tab-btn.active.hc-tab {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .tab-btn.active.wo-tab {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .tab-panel.hidden {
+      display: none;
+    }
+
+    .featured-setups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .featured-card {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--green-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .featured-card.weak {
+      border-color: var(--amber-border);
+    }
+
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .alert-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alert-card h3 {
+      margin: 0;
+      font-size: 0.93rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .alert-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .alert-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .alert-levels {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .alert-note {
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .catalyst-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .catalyst-item.dilution-warn {
+      border-color: var(--amber-border);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, var(--surface-alt) 35%);
+    }
+
+    .catalyst-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .catalyst-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    a.catalyst-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .catalyst-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .catalyst-summary {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .sort-arrow {
+      margin-left: 4px;
+      color: var(--accent);
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="title-group">
+        <h1>Canadian Junior Mining Brief Dashboard</h1>
+        <p class="subtitle">Read-only metal confluence verification, NI 43-101 fundamentals, Lassonde Curve staging, technicals, and filings</p>
+      </div>
+      <div class="meta-pills">
+        <span class="meta-pill">Report Date: <strong id="report-date"></strong></span>
+        <span class="meta-pill">Last Updated: <strong id="last-updated"></strong></span>
+        <span class="meta-pill">Watchlist: <strong id="symbol-count"></strong></span>
+        <span class="meta-pill">Vol Spikes (&ge;2x): <strong id="spike-pill-count"></strong></span>
+      </div>
+    </header>
+
+    <section aria-label="Commodity and Mining Macro Snapshot">
+      <h2 class="section-title">Commodity &amp; Mining Macro Snapshot</h2>
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </section>
+
+    <section aria-label="Metal Health Matrix">
+      <h2 class="section-title">
+        <span>Metal Health Matrix</span>
+        <span id="metal-matrix-summary" class="ticker-sub"></span>
+      </h2>
+      <div id="metal-matrix-grid" class="metal-matrix-grid"></div>
+    </section>
+
+    <nav class="mode-switch-bar" aria-label="Long and Short Mode Switch">
+      <div class="mode-tabs" role="tablist" aria-label="Setup Mode">
+        <button type="button" role="tab" aria-selected="true" class="mode-btn long-mode active" data-mode="long">
+          <span>Long Setups</span>
+          <span id="mode-long-count" class="badge badge-green">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="mode-btn short-mode" data-mode="short">
+          <span>Short Setups</span>
+          <span id="mode-short-count" class="badge badge-red">0</span>
+        </button>
+      </div>
+      <span id="mode-hint" class="ticker-sub">Toggle between NI 43-101 Long Watchlist and Bearish / Model-Disconnect Short Watchlist</span>
+    </nav>
+
+    <div id="mode-long-view" class="mode-view" role="tabpanel">
+    <section class="panel" aria-label="Junior Watchlist Fundamentals and Technicals">
+      <h2 class="section-title">
+        <span>Junior Mining Watchlist (Fundamentals + Technicals)</span>
+        <span id="visible-count" class="ticker-sub"></span>
+      </h2>
+
+      <div class="filter-stack">
+        <div class="filter-row">
+          <span class="filter-label">Commodity</span>
+          <div id="commodity-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-commodity="all">All</button>
+            <button type="button" class="filter-btn" data-commodity="Gold">Gold</button>
+            <button type="button" class="filter-btn" data-commodity="Silver">Silver</button>
+            <button type="button" class="filter-btn" data-commodity="Copper">Copper</button>
+            <button type="button" class="filter-btn" data-commodity="Phosphate/Critical Minerals">Phosphate / Critical Minerals</button>
+            <button type="button" class="filter-btn" data-commodity="Uranium">Uranium</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">Lassonde Stage</span>
+          <div id="stage-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-stage="all">All</button>
+            <button type="button" class="filter-btn" data-stage="discovery">Discovery / Drill-Stage</button>
+            <button type="button" class="filter-btn" data-stage="orphan">Orphan Period</button>
+            <button type="button" class="filter-btn" data-stage="development">Development / Permitting / Bulk Sample</button>
+            <button type="button" class="filter-btn" data-stage="producer">Near-Term Producer</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">Tech Setup</span>
+          <div id="setup-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-setup="all">All</button>
+            <button type="button" class="filter-btn" data-setup="oversold">Oversold RSI &le; 35</button>
+            <button type="button" class="filter-btn" data-setup="near_fib618">Near 61.8% Fib (&le;5%)</button>
+            <button type="button" class="filter-btn" data-setup="vol_spike">Volume Spike &ge; 2x</button>
+            <button type="button" class="filter-btn" data-setup="deep_value">Deep Value P/NAV &le; 0.35x</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input id="search-input" class="search-input" type="search" placeholder="Search ticker, commodity, metal confluence, jurisdiction, or catalyst..." aria-label="Search junior watchlist" />
+          <button type="button" id="high-conviction-toggle" class="filter-btn conviction-btn" aria-pressed="false">High-Conviction Only (Strong Metal Tailwind)</button>
+          <button type="button" id="reset-filters" class="reset-btn">Reset Filters</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="long-watchlist-table">
+          <thead>
+            <tr>
+              <th data-col="ticker">Ticker <span class="sort-arrow"></span></th>
+              <th data-col="commodity">Commodity <span class="sort-arrow"></span></th>
+              <th data-col="metal_confluence_rank">Metal Confluence <span class="sort-arrow"></span></th>
+              <th data-col="jurisdiction">Jurisdiction <span class="sort-arrow"></span></th>
+              <th data-col="lassonde_stage">Lassonde Stage <span class="sort-arrow"></span></th>
+              <th data-col="p_nav" class="num">P/NAV <span class="sort-arrow"></span></th>
+              <th data-col="irr_pct" class="num">IRR % <span class="sort-arrow"></span></th>
+              <th data-col="last_close" class="num">Close <span class="sort-arrow"></span></th>
+              <th data-col="daily_pct_change" class="num">Daily % <span class="sort-arrow"></span></th>
+              <th data-col="relative_volume" class="num">RelVol <span class="sort-arrow"></span></th>
+              <th data-col="rsi_14" class="num">14-day RSI <span class="sort-arrow"></span></th>
+              <th data-col="sma_20_50_label">20/50 SMA <span class="sort-arrow"></span></th>
+              <th data-col="distance_from_61_8_pct" class="num">38.2% / 61.8% Fib <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="watchlist-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Swing and Catalyst Alerts">
+      <h2 class="section-title">Swing &amp; Catalyst Alerts</h2>
+
+      <div class="tab-bar" role="tablist" aria-label="Setup Conviction Tabs">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn hc-tab active" data-tab="high-conviction">
+          <span>High-Conviction Setups (Stock + Metal Aligned)</span>
+          <span id="hc-tab-count" class="badge badge-green">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn wo-tab" data-tab="watch-only">
+          <span>Watch Only (Metal Mixed / Headwind)</span>
+          <span id="wo-tab-count" class="badge badge-amber">0</span>
+        </button>
+      </div>
+
+      <div id="tab-high-conviction" class="tab-panel" role="tabpanel">
+        <div id="hc-featured-list" class="featured-setups"></div>
+        <div class="alerts-grid">
+          <div class="alert-card">
+            <h3>
+              <span>Oversold Pullbacks (RSI &lt; 35) — Orphan / Dev</span>
+              <span id="hc-pullback-count" class="badge badge-green">0</span>
+            </h3>
+            <div id="hc-pullbacks-list"></div>
+          </div>
+          <div class="alert-card">
+            <h3>
+              <span>Unusual Volume Spikes (RelVol &ge; 2.0x)</span>
+              <span id="hc-spike-count" class="badge badge-purple">0</span>
+            </h3>
+            <div id="hc-spikes-list"></div>
+          </div>
+          <div class="alert-card">
+            <h3>
+              <span>Overbought Extensions (RSI &gt; 70) — Trim</span>
+              <span id="hc-extension-count" class="badge badge-red">0</span>
+            </h3>
+            <div id="hc-extensions-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-watch-only" class="tab-panel hidden" role="tabpanel">
+        <div id="wo-featured-list" class="featured-setups"></div>
+        <div class="alerts-grid">
+          <div class="alert-card">
+            <h3>
+              <span>Oversold Pullbacks (Weak Metal Backdrop)</span>
+              <span id="wo-pullback-count" class="badge badge-amber">0</span>
+            </h3>
+            <div id="wo-pullbacks-list"></div>
+          </div>
+          <div class="alert-card">
+            <h3>
+              <span>Volume Spikes (Weak Metal Backdrop)</span>
+              <span id="wo-spike-count" class="badge badge-purple">0</span>
+            </h3>
+            <div id="wo-spikes-list"></div>
+          </div>
+          <div class="alert-card">
+            <h3>
+              <span>Overbought Extensions (RSI &gt; 70)</span>
+              <span id="wo-extension-count" class="badge badge-red">0</span>
+            </h3>
+            <div id="wo-extensions-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div id="mode-short-view" class="mode-view hidden" role="tabpanel">
+      <section class="panel" aria-label="Short Setup Alerts">
+        <h2 class="section-title">
+          <span>Short Setup Alerts</span>
+          <span id="short-alert-summary" class="ticker-sub"></span>
+        </h2>
+        <div class="short-alerts-grid">
+          <div class="short-alert-panel hc-short">
+            <h3>
+              <span>High-Conviction Short Setups (Weak Stock + Bearish Metal)</span>
+              <span id="short-hc-count" class="badge badge-red">0</span>
+            </h3>
+            <div id="short-hc-list"></div>
+          </div>
+          <div class="short-alert-panel wo-short">
+            <h3>
+              <span>Short Watch Only (Metal Not Bearish)</span>
+              <span id="short-wo-count" class="badge badge-amber">0</span>
+            </h3>
+            <div id="short-wo-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Short Watchlist Fundamentals and Technicals">
+        <h2 class="section-title">
+          <span>Short Watchlist (Model Disconnect, Financing Risk &amp; Squeeze Gates)</span>
+          <span id="short-visible-count" class="ticker-sub"></span>
+        </h2>
+
+        <div class="filter-stack">
+          <div class="filter-row">
+            <span class="filter-label">Short Filter</span>
+            <div id="short-filters" class="filter-group">
+              <button type="button" class="filter-btn active" data-short-filter="all">All</button>
+              <button type="button" class="filter-btn" data-short-filter="headwind">Metal Headwind Only</button>
+              <button type="button" class="filter-btn" data-short-filter="disconnect">NI 43-101 Disconnect</button>
+              <button type="button" class="filter-btn" data-short-filter="financing">Imminent Financing (&lt; 9m)</button>
+              <button type="button" class="filter-btn" data-short-filter="no_squeeze">Exclude Squeeze Traps</button>
+            </div>
+          </div>
+          <div class="search-row">
+            <input id="short-search-input" class="search-input" type="search" placeholder="Search short ticker, commodity, metal confluence, dilution risk, or CSPR note..." aria-label="Search short watchlist" />
+            <button type="button" id="short-reset-filters" class="reset-btn">Reset Short Filters</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="short-watchlist-table">
+            <thead>
+              <tr>
+                <th data-short-col="ticker">Ticker <span class="sort-arrow"></span></th>
+                <th data-short-col="commodity">Commodity <span class="sort-arrow"></span></th>
+                <th data-short-col="metal_confluence_rank">Metal Confluence <span class="sort-arrow"></span></th>
+                <th data-short-col="disconnect_score">Spot vs. NI 43-101 Disconnect <span class="sort-arrow"></span></th>
+                <th data-short-col="runway_sort">Cash Runway / Dilution Flag <span class="sort-arrow"></span></th>
+                <th data-short-col="shortability_sort">Shortability / Margin Warning <span class="sort-arrow"></span></th>
+                <th data-short-col="squeeze_sort">CIRO Short Interest / Squeeze Flag <span class="sort-arrow"></span></th>
+                <th data-short-col="last_close" class="num">Close <span class="sort-arrow"></span></th>
+                <th data-short-col="daily_pct_change" class="num">Daily % <span class="sort-arrow"></span></th>
+                <th data-short-col="relative_volume" class="num">RelVol <span class="sort-arrow"></span></th>
+                <th data-short-col="rsi_14" class="num">14-day RSI <span class="sort-arrow"></span></th>
+                <th data-short-col="dist_fib_61_8_res_pct" class="num">50/200 SMA &amp; 61.8% Fib Resistance <span class="sort-arrow"></span></th>
+              </tr>
+            </thead>
+            <tbody id="short-watchlist-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-label="Mining Press Releases and Filings Feed">
+      <h2 class="section-title">
+        <span>Mining Press Releases &amp; Filings Feed</span>
+        <span id="news-count" class="ticker-sub"></span>
+      </h2>
+      <div class="filter-row" style="margin-bottom: 14px;">
+        <div id="news-filters" class="filter-group">
+          <button type="button" class="filter-btn active" data-news-cat="all">All</button>
+          <button type="button" class="filter-btn" data-news-cat="Drill Intercepts">Drill Intercepts</button>
+          <button type="button" class="filter-btn" data-news-cat="NI 43-101">NI 43-101</button>
+          <button type="button" class="filter-btn" data-news-cat="Permitting / Bulk Sample">Permitting / Bulk Sample</button>
+          <button type="button" class="filter-btn" data-news-cat="Financing / Dilution">Financing / Dilution</button>
+        </div>
+      </div>
+      <div id="press-releases-list" class="catalyst-list"></div>
+    </section>
+  </div>
+
+  <script id="dashboard-data" type="application/json">{"report_date": "2026-12-10", "last_updated": "2026-12-10T22:08:00-05:00", "brief_loaded": true, "summary": {"total_watchlist": 19, "succeeded": 19, "skipped": 0, "volume_spike_count": 1, "volume_spike_tickers": ["NEXG.V"], "macro_succeeded": 6, "macro_skipped": 0}, "short_summary": {"total_watchlist": 13, "succeeded": 13, "skipped": 0, "volume_spike_count": 0, "volume_spike_tickers": [], "macro_succeeded": 6, "macro_skipped": 0, "overbought_rsi68_count": 0, "rsi70_extension_count": 0, "breakdown_volume_count": 0}, "short_status": "ok", "macro_snapshot": [{"name": "Gold", "symbol": "GC=F", "value": 3669.8999, "daily_pct_change": -3.47, "five_day_pct_change": -2.68, "rsi_14": 40.69, "note": "Post-Fed hawkish hike (+25 bps to 4.00%-4.25%, 2027 hike signals) drove USD surge and gold breakdown below 20/50/200 SMAs.", "as_of": "2026-12-10", "source": "latest_junior_brief.json"}, {"name": "Silver", "symbol": "SI=F", "value": 42.595, "daily_pct_change": -6.32, "five_day_pct_change": -7.25, "rsi_14": 38.02, "note": "Sharp high-beta liquidation (-6.32%) on stronger USD; trading -16.69% below 50 SMA and -34.55% below 200 SMA.", "as_of": "2026-12-10", "source": "latest_junior_brief.json"}, {"name": "Copper", "symbol": "HG=F", "value": 5.4695, "daily_pct_change": -1.95, "five_day_pct_change": -2.64, "rsi_14": 36.83, "note": "Pressured by Fed-driven USD strength and technical SMA weakness despite tight concentrate supply.", "as_of": "2026-12-10", "source": "latest_junior_brief.json"}, {"name": "Uranium", "symbol": "URNM", "value": 36.01, "daily_pct_change": -4.63, "five_day_pct_change": -7.45, "rsi_14": 38.76, "note": "Spot U3O8 holds near US$89.70/lb on long-term reactor demand while URNM slides -4.63% in broad risk-off tape.", "as_of": "2026-12-10", "source": "latest_junior_brief.json"}, {"name": "TSX-V Mining Index", "symbol": "^GSPTSE", "value": 34845.6484, "daily_pct_change": -2.34, "five_day_pct_change": -1.76, "rsi_14": 45.52, "note": "Canadian resource benchmark (^GSPTSE proxy) slipped below 20/50/200 SMAs amid broad metals sell-off.", "as_of": "2026-12-10", "source": "latest_junior_brief.json"}, {"name": "USD/CAD", "symbol": "CAD=X", "value": 1.4406, "daily_pct_change": 0.82, "five_day_pct_change": 0.93, "rsi_14": 67.47, "note": "Greenback broke to 60d highs (1.4406) on Fed/BoC rate divergence; FX tailwind offsets part of CAD gold/silver drop for domestic operators.", "as_of": "2026-12-11", "source": "latest_junior_brief.json"}], "metal_health_matrix": [{"metal": "Gold", "proxy_symbol": "GC=F", "last_price": 3669.8999, "daily_pct_change": -3.47, "one_month_pct_change": -8.96, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,670/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs."}, {"metal": "Silver", "proxy_symbol": "SI=F", "last_price": 42.595, "daily_pct_change": -6.32, "one_month_pct_change": -16.62, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Sixth straight annual structural deficit (~35 Moz in 2026) and COMEX vault drawdowns keep US$42.60/oz spot above incentive decks despite sharp macro unwinding below SMAs."}, {"metal": "Copper", "proxy_symbol": "HG=F", "last_price": 5.4695, "daily_pct_change": -1.95, "one_month_pct_change": -11.99, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and firm Asian cathode premiums keep US$5.47/lb spot well above US$3.60-4.20/lb FS assumptions despite Bearish SMA alignment."}, {"metal": "Uranium", "proxy_symbol": "URNM", "last_price": 36.01, "daily_pct_change": -4.63, "one_month_pct_change": -13.81, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Record US$98/lb term prices and ~50 Mlb/yr structural reactor deficit with 70+ reactors under construction collide with sharp equity selloff (-13.8% 1m) below 50/200 SMAs."}, {"metal": "Lithium", "proxy_symbol": "LIT", "last_price": 53.98, "daily_pct_change": -2.28, "one_month_pct_change": -10.0, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bearish", "metal_confluence": "Headwind", "metal_thesis": "SC6 spodumene (~US$1,100-1,130/t) sits far below Western greenfield FS incentive decks (~US$1,400-1,788/t SC5.5) while LIT trends below 50/200 SMAs (-25.4% vs 200 SMA)."}, {"metal": "Graphite", "proxy_symbol": "REMX", "last_price": 44.37, "daily_pct_change": -3.44, "one_month_pct_change": -14.41, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bearish", "metal_confluence": "Headwind", "metal_thesis": "Global natural flake and anode oversupply keeps 94-95% flake muted near US$450/t FOB China with >90% Chinese anode dominance squeezing ex-China developer economics."}, {"metal": "Phosphate", "proxy_symbol": "NTR", "last_price": 66.19, "daily_pct_change": -1.34, "one_month_pct_change": -8.29, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Rapid LFP battery demand and scarcity of low-impurity igneous purified phosphoric acid underpin specialty projects while NTR consolidates -5.65% below its 200 SMA."}, {"metal": "Rare Earths", "proxy_symbol": "REMX", "last_price": 44.37, "daily_pct_change": -3.44, "one_month_pct_change": -14.41, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_thesis": "Structural NdPr deficit and tight Chinese export quotas clash with deep technical weakness (-42.8% below REMX 200 SMA)."}], "watchlist": [{"ticker": "CSE:PHOS", "yf_symbol": "PHOS.CN", "commodity": "Phosphate", "commodity_bucket": "Phosphate/Critical Minerals", "jurisdiction": "Qu\u00e9bec", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 1590.0, "npv_assumptions": "After-tax NPV8% C$1,590M (B\u00e9gin-Lamarche PEA; Aug 2026 MRE expanded Indicated +378%)", "irr_pct": 33.0, "p_nav": 0.17, "cash_status": "Closed C$15.42M private placement (Jun 2026); Dec 2026 KfW IPEX-Bank US$570M & UKEF C$220M ECA letters; US$50M/C$25M ATMs", "key_catalyst": "B\u00e9gin-Lamarche Feasibility Study targeted Q1 2027 & fast-track Qu\u00e9bec permitting", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Rapid ~22% CAGR LFP battery demand and ex-China scarcity of low-impurity igneous purified phosphoric acid underpin specialty projects while fertilizer rock holds US$88-100/t.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.39, "daily_pct_change": -3.47, "five_day_pct_change": -10.32, "rsi_14": 44.44, "sma_20": 1.41, "sma_50": 1.6434, "sma_200": 1.6223, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 1.9705, "fib_61_8": 1.6495, "distance_from_61_8_pct": -15.73, "swing_high": 2.49, "swing_low": 1.13, "last_volume": 167216.0, "avg_volume_20d": 410051.45, "relative_volume": 0.41, "volume_spike": false}, {"ticker": "TSXV:TDG", "yf_symbol": "TDG.V", "commodity": "Gold / Silver", "commodity_bucket": "Gold", "jurisdiction": "BC", "is_higher_risk": false, "lassonde_stage": "[Orphan Period]", "lassonde_key": "orphan", "npv_m": 1180.0, "npv_assumptions": "After-tax NPV5% C$1,180M (Nov 2026 Shasta & Mets Inaugural PEA)", "irr_pct": 38.8, "p_nav": 0.18, "cash_status": ">C$20M treasury + Nov 2026 Freeport-McMoRan deal for C$110M non-dilutive cash proceeds on Aurora West (Shasta/Baker 100% retained)", "key_catalyst": "Freeport C$110M cash closing & Shasta/Mets follow-up engineering", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 0.75, "daily_pct_change": -2.6, "five_day_pct_change": -1.32, "rsi_14": 66.13, "sma_20": 0.7072, "sma_50": 0.5811, "sma_200": 0.5494, "sma_20_50_label": "Above 20 & 50", "sma_200_status": "above_200_sma", "fib_38_2": 0.6506, "fib_61_8": 0.5644, "distance_from_61_8_pct": 32.88, "swing_high": 0.79, "swing_low": 0.425, "last_volume": 124316.0, "avg_volume_20d": 806785.25, "relative_volume": 0.15, "volume_spike": false}, {"ticker": "TSXV:BYN", "yf_symbol": "BYN.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Yukon", "is_higher_risk": false, "lassonde_stage": "[Orphan Period]", "lassonde_key": "orphan", "npv_m": 3306.0, "npv_assumptions": "After-tax NPV5% C$3,306M @ US$3,600/oz Au & 0.72 USD/CAD (2026 AurMac Maiden PEA)", "irr_pct": 27.0, "p_nav": 0.19, "cash_status": "~C$95M treasury backed by Franco-Nevada C$20M strategic placement", "key_catalyst": "40,000m winter drill program (Jan 2027) targeting 10Moz+ MRE update in late 2027 ahead of 2028 PFS", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.31, "daily_pct_change": -6.43, "five_day_pct_change": -9.03, "rsi_14": 44.11, "sma_20": 1.364, "sma_50": 1.5478, "sma_200": 1.5121, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 1.8027, "fib_61_8": 1.5573, "distance_from_61_8_pct": -15.88, "swing_high": 2.2, "swing_low": 1.16, "last_volume": 176266.0, "avg_volume_20d": 654723.3, "relative_volume": 0.27, "volume_spike": false}, {"ticker": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Nova Scotia / Ontario", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 797.0, "npv_assumptions": "After-tax NPV5% C$797M @ US$3,500/oz Au (Dec 2026 Goldboro Updated FS; excludes Goliath PFS C$336M)", "irr_pct": 26.0, "p_nav": 0.19, "cash_status": ">C$85M cash cushion (C$101M mid-2026); debt-free after Appian US$24M NSR; Appian US$175M senior credit LOI", "key_catalyst": "Goldboro construction financing close & Q1 2027 targeted build start", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 0.59, "daily_pct_change": -47.79, "five_day_pct_change": -46.36, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "sma_200": 1.3748, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 1.2289, "fib_61_8": 0.9811, "distance_from_61_8_pct": -39.86, "swing_high": 1.63, "swing_low": 0.58, "last_volume": 8321650.0, "avg_volume_20d": 764492.5, "relative_volume": 10.89, "volume_spike": true}, {"ticker": "TSX:WRN", "yf_symbol": "WRN.TO", "commodity": "Copper / Gold", "commodity_bucket": "Gold", "jurisdiction": "Yukon", "is_higher_risk": false, "lassonde_stage": "[Orphan Period]", "lassonde_key": "orphan", "npv_m": 2300.0, "npv_assumptions": "After-tax NPV8% C$2,300M @ US$3.60/lb Cu & US$1,700/oz Au (2022 Casino FS; updated FS targeted Q1 2028)", "irr_pct": 18.1, "p_nav": 0.18, "cash_status": "~C$120M cash & investments (Sep 30, 2026); strategic stakes by Rio Tinto (~7.84%) & Mitsubishi Materials (~5%)", "key_catalyst": "YESAB Panel Review sufficiency determination targeted H1 2027 for Casino", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and US$420-500/t Yangshan premiums sustain US$5.49/lb spot well above US$3.60-4.20/lb FS assumptions.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.82, "daily_pct_change": -7.61, "five_day_pct_change": -3.19, "rsi_14": 38.65, "sma_20": 1.8715, "sma_50": 2.261, "sma_200": 3.2168, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 2.8075, "fib_61_8": 2.3425, "distance_from_61_8_pct": -22.31, "swing_high": 3.56, "swing_low": 1.59, "last_volume": 472057.0, "avg_volume_20d": 542072.85, "relative_volume": 0.87, "volume_spike": false}, {"ticker": "TSXV:AUXX", "yf_symbol": "AUXX.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Ontario", "is_higher_risk": false, "lassonde_stage": "[Orphan Period]", "lassonde_key": "orphan", "npv_m": 2232.0, "npv_assumptions": "After-tax NPV5% C$2,232M @ US$2,750/oz Au & US$35/oz Ag (Moss Gold PEA; C$3,152M @ US$3,137/oz consensus)", "irr_pct": 22.1, "p_nav": 0.22, "cash_status": "Institutional backing from SAF Group, AngloGold Ashanti & Hess Capital; funded for up to 160,000m drill campaign", "key_catalyst": "Moss infill/expansion drilling toward PFS & planned royalty spin-out", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 4.82, "daily_pct_change": -6.23, "five_day_pct_change": 4.78, "rsi_14": 50.95, "sma_20": 4.274, "sma_50": 5.2988, "sma_200": 7.8025, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 6.4726, "fib_61_8": 5.1274, "distance_from_61_8_pct": -6.0, "swing_high": 8.65, "swing_low": 2.95, "last_volume": 22319.0, "avg_volume_20d": 124679.2, "relative_volume": 0.18, "volume_spike": false}, {"ticker": "TSXV:ITR", "yf_symbol": "ITR.V", "commodity": "Gold / Silver", "commodity_bucket": "Gold", "jurisdiction": "USA (Idaho / Nevada)", "is_higher_risk": false, "lassonde_stage": "[Near-Term Producer]", "lassonde_key": "producer", "npv_m": 1979.0, "npv_assumptions": "Combined after-tax NPV5% US$1,375M = C$1,979M @ 1.4393 FX (DeLamar Dec 2025 FS US$774M @ $3,000/oz Au + Florida Canyon Jun 2026 FS US$601M); DeLamar IRR 46.0%", "irr_pct": 46.0, "p_nav": 0.23, "cash_status": "US$119.5M cash (Sep 30, 2026) supported by Florida Canyon operating cash flow (~82koz/yr Au)", "key_catalyst": "DeLamar BLM NEPA/EIS permitting progress & Florida Canyon leach optimization", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 2.28, "daily_pct_change": -4.2, "five_day_pct_change": 1.79, "rsi_14": 42.07, "sma_20": 2.2615, "sma_50": 2.8722, "sma_200": 3.5519, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 3.2611, "fib_61_8": 2.7489, "distance_from_61_8_pct": -17.06, "swing_high": 4.09, "swing_low": 1.92, "last_volume": 426507.0, "avg_volume_20d": 423960.35, "relative_volume": 1.01, "volume_spike": false}, {"ticker": "TSXV:TAU", "yf_symbol": "TAU.V", "commodity": "Gold / Silver", "commodity_bucket": "Gold", "jurisdiction": "BC", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 2370.0, "npv_assumptions": "After-tax NPV5% C$2,370M @ US$2,900/oz Au & US$35/oz Ag (Dec 2025/Jan 2026 Lawyers-Ranch PFS)", "irr_pct": 54.4, "p_nav": 0.25, "cash_status": "~C$76M-C$120M treasury after Aug 2026 C$58.46M placement (AngloGold Ashanti raised stake to 9.7%)", "key_catalyst": "BC Environmental Assessment & Feasibility Study engineering through 2027", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 2.03, "daily_pct_change": -4.25, "five_day_pct_change": -0.49, "rsi_14": 45.31, "sma_20": 1.977, "sma_50": 2.3632, "sma_200": 3.0348, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 3.0514, "fib_61_8": 2.5086, "distance_from_61_8_pct": -19.08, "swing_high": 3.93, "swing_low": 1.63, "last_volume": 249015.0, "avg_volume_20d": 385940.75, "relative_volume": 0.65, "volume_spike": false}, {"ticker": "TSX:NFGC", "yf_symbol": "NFGC.TO", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Newfoundland & Labrador", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 1728.0, "npv_assumptions": "After-tax NPV5% C$1,728M @ US$3,600/oz Au (Dec 2026 Revised Queensway PEA)", "irr_pct": 126.0, "p_nav": 0.42, "cash_status": "~C$167M cash (Sep 30, 2026) + US$35M debt facility + Hammerdown cash flow; fully funded for C$149.8M Phase 1 capex", "key_catalyst": "Queensway Phase 1 Environmental Preview Report permitting & H2 2027 targeted first gold pour at Pine Cove Mill", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.89, "daily_pct_change": -8.25, "five_day_pct_change": -9.57, "rsi_14": 42.5, "sma_20": 1.9235, "sma_50": 2.1282, "sma_200": 2.4596, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 2.2404, "fib_61_8": 1.9996, "distance_from_61_8_pct": -5.48, "swing_high": 2.63, "swing_low": 1.61, "last_volume": 335066.0, "avg_volume_20d": 506568.3, "relative_volume": 0.66, "volume_spike": false}, {"ticker": "TSX:TMQ", "yf_symbol": "TMQ.TO", "commodity": "Copper / Zinc / Gold", "commodity_bucket": "Gold", "jurisdiction": "USA (Alaska)", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 1075.1, "npv_assumptions": "50% JV attributable after-tax NPV8% US$747.0M = C$1,075.1M @ 1.4393 FX (Arctic 2023 FS US$1,100M + Bornite 2025 PEA US$393.9M); Arctic IRR 22.8%", "irr_pct": 22.8, "p_nav": 0.32, "cash_status": "Well-capitalized 50/50 Ambler Metals LLC joint venture with South32", "key_catalyst": "BLM Draft EIS & Ambler Access Project permitting milestones", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and US$420-500/t Yangshan premiums sustain US$5.49/lb spot well above US$3.60-4.20/lb FS assumptions.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.87, "daily_pct_change": -8.33, "five_day_pct_change": -22.41, "rsi_14": 28.85, "sma_20": 2.2665, "sma_50": 2.9402, "sma_200": 4.6448, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 3.7064, "fib_61_8": 2.9936, "distance_from_61_8_pct": -37.53, "swing_high": 4.86, "swing_low": 1.84, "last_volume": 130426.0, "avg_volume_20d": 248376.3, "relative_volume": 0.53, "volume_spike": false}, {"ticker": "TSX:MNO", "yf_symbol": "MNO.TO", "commodity": "Gold / Copper", "commodity_bucket": "Gold", "jurisdiction": "Brazil [HIGHER RISK]", "is_higher_risk": true, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 3008.1, "npv_assumptions": "After-tax NPV5% US$2,090M = C$3,008.1M @ 1.4393 FX (Sep/Nov 2026 Caba\u00e7al DFS @ US$3,570/oz Au, US$5.03/lb Cu)", "irr_pct": 107.6, "p_nav": 0.24, "cash_status": "US$95.98M cash (H1 2026) via bought deal & LSE listing; evaluating US$400M+ project debt/equity package", "key_catalyst": "Caba\u00e7al EPCM execution (AFRY), SAG mill ordering & project finance close; [HIGHER RISK] Brazil permitting & FX exposure", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.5, "daily_pct_change": -4.46, "five_day_pct_change": -0.66, "rsi_14": 45.61, "sma_20": 1.4505, "sma_50": 1.767, "sma_200": 1.7631, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 2.0149, "fib_61_8": 1.7151, "distance_from_61_8_pct": -12.54, "swing_high": 2.5, "swing_low": 1.23, "last_volume": 359267.0, "avg_volume_20d": 523928.35, "relative_volume": 0.69, "volume_spike": false}, {"ticker": "TSX:SLVR", "yf_symbol": "SLVR.TO", "commodity": "Silver / Gold", "commodity_bucket": "Gold", "jurisdiction": "Mexico (Sonora) [HIGHER RISK]", "is_higher_risk": true, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 1093.9, "npv_assumptions": "Combined after-tax NPV5% US$760M = C$1,093.9M @ 1.4393 FX (Jan 2026 El Tigre Stockwork PFS US$456M + Underground PEA US$304M @ US$38/oz Ag, US$3,200/oz Au); Underground IRR 42.8%", "irr_pct": 42.8, "p_nav": 0.41, "cash_status": "Closed C$57.5M (Feb 2026) & C$100.05M (Oct 2026) bought-deal unit financings (C$1.35 warrants)", "key_catalyst": "El Tigre EPCM construction execution & vein drilling; [HIGHER RISK] Mexico open-pit permitting & warrant overhang", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Sixth straight annual structural deficit (~35 Moz in 2026) and COMEX registered vault drawdowns keep US$42.58/oz spot above incentive decks despite sharp macro unwinding.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 0.68, "daily_pct_change": -6.85, "five_day_pct_change": -1.45, "rsi_14": 50.44, "sma_20": 0.635, "sma_50": 0.709, "sma_200": 0.8294, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 0.9326, "fib_61_8": 0.7674, "distance_from_61_8_pct": -11.39, "swing_high": 1.2, "swing_low": 0.5, "last_volume": 354605.0, "avg_volume_20d": 1073910.25, "relative_volume": 0.33, "volume_spike": false}, {"ticker": "TSXV:AMX", "yf_symbol": "AMX.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Qu\u00e9bec", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": 1130.0, "npv_assumptions": "Post-tax NPV5% C$1,130M @ US$3,500/oz Au (May 2026 Perron Phase 1 FS)", "irr_pct": 114.6, "p_nav": 0.53, "cash_status": "C$75.7M cash (Q2 2026) after C$79.7M oversubscribed placement at C$4.50; debt-free", "key_catalyst": "40,000t underground bulk sample execution & Phase 1 regional toll-milling advancement", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 3.66, "daily_pct_change": -4.69, "five_day_pct_change": -1.35, "rsi_14": 55.04, "sma_20": 3.299, "sma_50": 3.5762, "sma_200": 4.1643, "sma_20_50_label": "Above 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 3.8151, "fib_61_8": 3.3549, "distance_from_61_8_pct": 9.09, "swing_high": 4.56, "swing_low": 2.61, "last_volume": 93294.0, "avg_volume_20d": 171839.7, "relative_volume": 0.54, "volume_spike": false}, {"ticker": "TSX:NICU", "yf_symbol": "NICU.TO", "commodity": "Copper / Nickel / PGM", "commodity_bucket": "Copper", "jurisdiction": "Ontario", "is_higher_risk": false, "lassonde_stage": "[Near-Term Producer]", "lassonde_key": "producer", "npv_m": 478.0, "npv_assumptions": "Combined base after-tax NPV7% C$478.0M (Oct/Nov 2026 Crean Hill PFS C$251M + Levack PEA C$227M; C$719.7M @ Sep 2026 spot); excludes producing McCreedy West mine; Crean Hill IRR 43.4% / Levack IRR 92.4%", "irr_pct": 43.4, "p_nav": 0.87, "cash_status": "C$168.4M cash (Q3 2026) after Alpayana C$140.3M strategic placement at C$2.25/sh + McCreedy West cash flow", "key_catalyst": "Crean Hill H1 2027 construction start & Levack restart toward mid-2028 production", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and US$420-500/t Yangshan premiums sustain US$5.49/lb spot well above US$3.60-4.20/lb FS assumptions.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.33, "daily_pct_change": -8.28, "five_day_pct_change": -13.64, "rsi_14": 36.29, "sma_20": 1.444, "sma_50": 1.8608, "sma_200": 2.2868, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 2.3006, "fib_61_8": 1.8994, "distance_from_61_8_pct": -29.98, "swing_high": 2.95, "swing_low": 1.25, "last_volume": 165525.0, "avg_volume_20d": 753726.25, "relative_volume": 0.22, "volume_spike": false}, {"ticker": "TSX:ISO", "yf_symbol": "ISO.TO", "commodity": "Uranium", "commodity_bucket": "Uranium", "jurisdiction": "Saskatchewan", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": null, "npv_assumptions": "Pre-PEA on Hurricane (48.6 Mlb Indicated @ 34.5% U3O8 NI 43-101 MRE); Tony M Utah restart engineering underway", "irr_pct": null, "p_nav": null, "cash_status": ">C$130M cash & securities (early-mid 2026); C$15M+ flow-through financing in 2025", "key_catalyst": "Hurricane formal PEA / engineering milestones & Tony M Utah restart execution", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Record US$98/lb term prices and US$89-90/lb spot reflect a ~50 Mlb/yr structural reactor deficit with 70+ reactors under construction while uranium equities consolidate below SMAs.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 8.8, "daily_pct_change": -7.27, "five_day_pct_change": -8.62, "rsi_14": 39.61, "sma_20": 9.1555, "sma_50": 10.9676, "sma_200": 13.966, "sma_20_50_label": "Below 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 12.3453, "fib_61_8": 10.5447, "distance_from_61_8_pct": -16.55, "swing_high": 15.26, "swing_low": 7.63, "last_volume": 180019.0, "avg_volume_20d": 280320.95, "relative_volume": 0.64, "volume_spike": false}, {"ticker": "TSX:FWZ", "yf_symbol": "FWZ.TO", "commodity": "Tungsten / Zinc / Lead / Silver", "commodity_bucket": "Silver", "jurisdiction": "Yukon", "is_higher_risk": false, "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_key": "development", "npv_m": null, "npv_assumptions": "Updated Mactung Tungsten FS in progress (due early 2027); Macpass historical PEA excluded pending updated studies", "irr_pct": null, "p_nav": null, "cash_status": "C$47.5M cash (Sep 30, 2026) after C$61.5M Lundin/JX placement (Apr 2026) + US$15.8M DoD & C$26.9M NRCan grants", "key_catalyst": "Mactung Feasibility Study completion (early 2027) & North Canol infrastructure progress", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Western critical-minerals bottlenecks and defense-backed demand support non-Chinese tungsten/critical metal supply despite weak sector equity technicals.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 2.11, "daily_pct_change": -1.4, "five_day_pct_change": 0.0, "rsi_14": 46.84, "sma_20": 2.046, "sma_50": 2.3268, "sma_200": 3.4088, "sma_20_50_label": "Above 20 / Below 50", "sma_200_status": "below_200_sma", "fib_38_2": 2.7394, "fib_61_8": 2.3806, "distance_from_61_8_pct": -11.37, "swing_high": 3.32, "swing_low": 1.8, "last_volume": 227592.0, "avg_volume_20d": 255064.6, "relative_volume": 0.89, "volume_spike": false}, {"ticker": "TSXV:SIG", "yf_symbol": "SIG.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Yukon", "is_higher_risk": false, "lassonde_stage": "[Discovery / Drill-Stage]", "lassonde_key": "discovery", "npv_m": null, "npv_assumptions": "Pre-PEA (Early 2026 RC Gold MRE: 1.29 Moz Indicated + 3.83 Moz Inferred)", "irr_pct": null, "p_nav": null, "cash_status": "Closed C$83.3M financing (Dec 2026) with AngloGold Ashanti taking 15.0% strategic stake", "key_catalyst": "60,000m RC Gold diamond drill results across Blackjack & Rhosgobel", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 0.96, "daily_pct_change": -6.8, "five_day_pct_change": 2.13, "rsi_14": 55.76, "sma_20": 0.8715, "sma_50": 0.8877, "sma_200": 0.9692, "sma_20_50_label": "Above 20 & 50", "sma_200_status": "below_200_sma", "fib_38_2": 0.9528, "fib_61_8": 0.8372, "distance_from_61_8_pct": 14.67, "swing_high": 1.14, "swing_low": 0.65, "last_volume": 367393.0, "avg_volume_20d": 672018.75, "relative_volume": 0.55, "volume_spike": false}, {"ticker": "TSXV:RDS", "yf_symbol": "RDS.V", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Qu\u00e9bec", "is_higher_risk": false, "lassonde_stage": "[Discovery / Drill-Stage]", "lassonde_key": "discovery", "npv_m": null, "npv_assumptions": "Pre-PEA (140,000m O'Brien deep step-out drill campaign targeting 3-4 Moz exploration target)", "irr_pct": null, "p_nav": null, "cash_status": ">C$100M pro-forma cash after Agnico Eagle C$57.16M strategic placement (10.45% stake) & C$20M+ FT raise", "key_catalyst": "Deep Trend #1 step-out drill assays & 300m underground exploration ramp permitting", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,671/oz) well above AISC and study decks despite post-Fed technical weakness.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 0.98, "daily_pct_change": -2.0, "five_day_pct_change": 3.16, "rsi_14": 58.61, "sma_20": 0.8605, "sma_50": 0.9474, "sma_200": 0.9449, "sma_20_50_label": "Above 20 & 50", "sma_200_status": "above_200_sma", "fib_38_2": 1.0608, "fib_61_8": 0.9192, "distance_from_61_8_pct": 6.61, "swing_high": 1.29, "swing_low": 0.69, "last_volume": 772704.0, "avg_volume_20d": 570045.2, "relative_volume": 1.36, "volume_spike": false}, {"ticker": "TSXV:BIG", "yf_symbol": "BIG.V", "commodity": "Copper / Molybdenum / Silver", "commodity_bucket": "Silver", "jurisdiction": "USA (Idaho)", "is_higher_risk": false, "lassonde_stage": "[Discovery / Drill-Stage]", "lassonde_key": "discovery", "npv_m": null, "npv_assumptions": "Pre-PEA (Leviathan porphyry copper discovery; 73km belt consolidated via Barrick option)", "irr_pct": null, "p_nav": null, "cash_status": ">C$55M late-2026 bought-deal & Barrick anti-dilution placements (Nov 2026)", "key_catalyst": "Multi-rig Leviathan porphyry copper step-out & regional drill results with Barrick", "last_verified": "2026-12-10", "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_strong_tailwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and US$420-500/t Yangshan premiums sustain US$5.49/lb spot well above US$3.60-4.20/lb FS assumptions.", "recommended_tier": false, "as_of_date": "2026-12-10", "last_close": 1.18, "daily_pct_change": -5.6, "five_day_pct_change": 0.0, "rsi_14": 59.85, "sma_20": 1.043, "sma_50": 1.0372, "sma_200": 0.8793, "sma_20_50_label": "Above 20 & 50", "sma_200_status": "above_200_sma", "fib_38_2": 1.2526, "fib_61_8": 1.0874, "distance_from_61_8_pct": 8.52, "swing_high": 1.52, "swing_low": 0.82, "last_volume": 393103.0, "avg_volume_20d": 481964.35, "relative_volume": 0.82, "volume_spike": false}], "short_watchlist": [{"ticker": "TSX:PMET", "yf_symbol": "PMET.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Lithium", "commodity_bucket": "Phosphate/Critical Minerals", "jurisdiction": "Qu\u00e9bec", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_risk": "C$1,391M Phase 1 CAPEX FID overhang (C$1,080M net of tax credits) plus Orphan Period financing hurdle ahead of 2.2 Mtpa construction", "short_thesis": "Nov 2026 FS base case assumes US$1,788/t SC5.5 (~42% above current ~US$1,100/t SC6 spot) with C$1.39B Phase 1 CAPEX funding gap into Lithium Headwind.", "npv_m": 5100.0, "npv_assumptions": "After-tax NPV8% C$5,100M @ US$1,788/t SC5.5 spodumene & US$120/lb Ta2O5 (Nov 2026 Optimized FS)", "irr_pct": 40.4, "p_nav": 0.08, "model_disconnect": true, "disconnect_score": 1000.08, "cash_status": "C$168.9M cash (Sep 30, 2026) post-C$138M Feb 2026 equity/FT raises; debt C$0.4M; well-funded pre-FID", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 4.16, "short_interest_note": "1.66M shares short (4.16d DTC on TSX); ~1.77% ASX CDI short interest", "squeeze_trap": false, "squeeze_sort": 4.16, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bearish", "metal_confluence": "Headwind", "metal_confluence_rank": 3, "is_headwind": true, "metal_thesis": "SC6 spodumene (~US$1,100-1,130/t) sits far below Western greenfield FS incentive decks (~US$1,400-1,788/t SC5.5) while LIT trends below 50/200 SMAs (-25.4% vs 200 SMA).", "recommended_short_tier": true, "short_watchlist_tier": "Recommended Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 2.14, "daily_pct_change": -8.55, "five_day_pct_change": -17.69, "relative_volume": 0.93, "volume_spike": false, "rsi_14": 29.72, "sma_50": 3.0706, "sma_200": 4.7203, "pct_vs_sma_50": -30.31, "pct_vs_sma_200": -54.66, "fib_38_2_res": 3.1179, "fib_61_8_res": 3.7221, "dist_fib_61_8_res_pct": -42.51, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:ERO", "yf_symbol": "ERO.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "ERO", "commodity": "Copper", "commodity_bucket": "Copper", "jurisdiction": "Brazil [HIGHER RISK]", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Tucuma temporarily suspended late Nov 2026 by Para environmental regulator (SEMAS) after heavy rain overflow; remediation plan under review", "short_thesis": "Active SEMAS regulatory suspension at growth mine Tucuma creates near-term production/cost downside; watch-only until Copper shifts from Mixed to Headwind.", "npv_m": null, "npv_assumptions": "Operating producer (Caraiba + Tucuma); C$3.15B MCap amid Tucuma SEMAS suspension", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$114.1M cash vs US$488.2M total debt (~US$374M net debt)", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 3.49, "short_interest_note": "2.08M-5.00M shares short (~4.8% float, 3.1-3.49d DTC across TSX/NYSE)", "squeeze_trap": false, "squeeze_sort": 3.49, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and firm Asian cathode premiums keep US$5.47/lb spot well above US$3.60-4.20/lb FS assumptions despite Bearish SMA alignment.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 30.17, "daily_pct_change": -5.87, "five_day_pct_change": -7.14, "relative_volume": 0.69, "volume_spike": false, "rsi_14": 33.73, "sma_50": 41.0594, "sma_200": 41.3323, "pct_vs_sma_50": -26.52, "pct_vs_sma_200": -27.01, "fib_38_2_res": 39.1261, "fib_61_8_res": 45.4439, "dist_fib_61_8_res_pct": -33.61, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:FM", "yf_symbol": "FM.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Copper", "commodity_bucket": "Copper", "jurisdiction": "Panama / Zambia [HIGHER RISK]", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Cobre Panama standard mining remains suspended since 2023 pending Panama framework decision; heavy sovereign & leverage sensitivity", "short_thesis": "Heavy US$5.3B net debt overhang and unresolved Cobre Panama restart politics, though Copper fundamentals keep confluence Mixed.", "npv_m": null, "npv_assumptions": "Multi-mine producer (Zambia S3/Sentinel); Cobre Panama remains in P&SM stockpile processing only", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$796M cash vs US$7.61B total debt (~US$5.3B net debt, ~2.6x EBITDA)", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 3.38, "short_interest_note": "9.11M shares short on TSX (3.38d DTC); headline sensitivity around Panama negotiations", "squeeze_trap": false, "squeeze_sort": 3.38, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and firm Asian cathode premiums keep US$5.47/lb spot well above US$3.60-4.20/lb FS assumptions despite Bearish SMA alignment.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 27.26, "daily_pct_change": -5.51, "five_day_pct_change": -2.12, "relative_volume": 0.59, "volume_spike": false, "rsi_14": 40.55, "sma_50": 32.6052, "sma_200": 37.5973, "pct_vs_sma_50": -16.39, "pct_vs_sma_200": -27.49, "fib_38_2_res": 31.9134, "fib_61_8_res": 37.7166, "dist_fib_61_8_res_pct": -27.72, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:ELD", "yf_symbol": "ELD.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "EGO", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Greece / Canada", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_risk": "Slow initial Skouries ramp trimmed 2026 guidance (10-35koz Au) while Q3 2026 FCF hit -US$191.1M on peak capex", "short_thesis": "Negative FCF (-US$191M Q3) and US$1.84B+ debt during Skouries commercial ramp, gated by Mixed Gold confluence.", "npv_m": null, "npv_assumptions": "Operating producer + Skouries/McIlvenna buildout; YTD Q3 2026 CAPEX US$1.21B", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$396.8M unrestricted + US$71.9M restricted cash vs US$1.84B-$2.00B total debt", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 4.02, "short_interest_note": "4.00M-10.9M shares short (~4.2% float, 4.02-4.3d DTC)", "squeeze_trap": false, "squeeze_sort": 4.02, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,669/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 42.34, "daily_pct_change": -6.29, "five_day_pct_change": -5.07, "relative_volume": 0.91, "volume_spike": false, "rsi_14": 45.43, "sma_50": 46.2264, "sma_200": 48.5354, "pct_vs_sma_50": -8.41, "pct_vs_sma_200": -12.76, "fib_38_2_res": 46.054, "fib_61_8_res": 52.7278, "dist_fib_61_8_res_pct": -19.7, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:DSV", "yf_symbol": "DSV.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Silver", "commodity_bucket": "Silver", "jurisdiction": "Ontario / Mexico", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "C$8.61B market cap prices full execution on Porcupine/Kidd turnaround (US$315-400M 2026 capex) plus US$606M Cordero build", "short_thesis": "Rich multi-billion valuation relative to Cordero base NPV and US$315-400M Porcupine reinvestment cycle; Watch Short while Silver is Mixed.", "npv_m": 1727.2, "npv_assumptions": "Cordero 2024 FS after-tax NPV5% US$1,200M (=C$1,727.2M @ 1.4393 FX; excludes Porcupine acquisition value)", "irr_pct": 22.0, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$450.7M cash (late 2026) vs C$7.9M debt; Porcupine generating operating cash flow", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 4.72, "short_interest_note": "11.23M shares short on TSX (~1.7% float, 4.72d DTC)", "squeeze_trap": false, "squeeze_sort": 4.72, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Sixth straight annual structural deficit (~35 Moz in 2026) and COMEX vault drawdowns keep US$42.61/oz spot above incentive decks despite sharp macro unwinding below SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 10.49, "daily_pct_change": -4.98, "five_day_pct_change": -0.38, "relative_volume": 0.89, "volume_spike": false, "rsi_14": 53.75, "sma_50": 10.4752, "sma_200": 9.9288, "pct_vs_sma_50": 0.14, "pct_vs_sma_200": 5.65, "fib_38_2_res": 9.8702, "fib_61_8_res": 11.0998, "dist_fib_61_8_res_pct": -5.49, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:CCO", "yf_symbol": "CCO.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Uranium", "commodity_bucket": "Uranium", "jurisdiction": "Saskatchewan", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Key Lake mill extended maintenance trimmed 2026 output guidance to 19.5-20.5M lbs while mines remain 30% below licensed capacity", "short_thesis": "Rich valuation (~1.4x implied producer NAV) after Key Lake maintenance guidance trim and 33% drawdown below 200 SMA; Watch Short while Uranium is Mixed.", "npv_m": null, "npv_assumptions": "Senior uranium producer/fuel services; C$39.3B market cap (~premium NAV multiple)", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$859.8M cash vs C$1.01B debt + C$1.0B undrawn revolver (Sep 30, 2026)", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 3.27, "short_interest_note": "4.65M TSX shares short (3.27d DTC; NYSE CCJ ~2.1d DTC)", "squeeze_trap": false, "squeeze_sort": 3.27, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Record US$98/lb term prices and ~50 Mlb/yr structural reactor deficit with 70+ reactors under construction collide with sharp equity selloff (-13.8% 1m) below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 90.27, "daily_pct_change": -4.23, "five_day_pct_change": -7.12, "relative_volume": 0.71, "volume_spike": false, "rsi_14": 40.58, "sma_50": 104.4524, "sma_200": 134.6335, "pct_vs_sma_50": -13.58, "pct_vs_sma_200": -32.95, "fib_38_2_res": 101.0386, "fib_61_8_res": 113.6549, "dist_fib_61_8_res_pct": -20.58, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:AG", "yf_symbol": "AG.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "AG", "commodity": "Silver", "commodity_bucket": "Silver", "jurisdiction": "Mexico [HIGHER RISK]", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "High AISC (US$30.45/oz AgEq in Q3 2026) and Mexican mining/tax risk squeeze operating leverage if silver slides further", "short_thesis": "High US$30.45/oz AgEq AISC leaves high beta to silver drawdowns despite big cash pile; Watch Short while Silver is Mixed.", "npv_m": null, "npv_assumptions": "Operating producer (Mexico); Q3 2026 AISC jumped to US$30.45/oz AgEq vs C$8.59B MCap", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$1.23B-$1.25B total treasury vs US$307.8M-$335.4M debt", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 3.44, "short_interest_note": "5.92M shares short (~5-6% float, 2.7-3.44d DTC)", "squeeze_trap": false, "squeeze_sort": 3.44, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Sixth straight annual structural deficit (~35 Moz in 2026) and COMEX vault drawdowns keep US$42.61/oz spot above incentive decks despite sharp macro unwinding below SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 17.42, "daily_pct_change": -6.44, "five_day_pct_change": -3.06, "relative_volume": 0.9, "volume_spike": false, "rsi_14": 42.3, "sma_50": 20.2633, "sma_200": 25.7153, "pct_vs_sma_50": -14.03, "pct_vs_sma_200": -32.26, "fib_38_2_res": 19.8148, "fib_61_8_res": 23.2157, "dist_fib_61_8_res_pct": -24.96, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:BTO", "yf_symbol": "BTO.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "BTG", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Mali / Nunavut [HIGHER RISK]", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Mali mining code/fiscal uncertainty combined with Goose Arctic ramp & ~US$70M/qtr Phase 2 crushing capex", "short_thesis": "Mali sovereign exposure and Arctic Goose capex execution risk, gated by Mixed Gold confluence.", "npv_m": null, "npv_assumptions": "Multi-asset gold producer (Fekola Mali, Goose Nunavut Phase 2 upgrades to 4,000 tpd mid-2027)", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$297.1M cash (Q3 2026) vs US$456M-$546M debt + >US$700M undrawn revolver", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 3.89, "short_interest_note": "19.59M shares short (3.89d DTC TSX; <1.8% float)", "squeeze_trap": false, "squeeze_sort": 3.89, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,669/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 7.01, "daily_pct_change": -4.5, "five_day_pct_change": -1.82, "relative_volume": 0.89, "volume_spike": false, "rsi_14": 51.7, "sma_50": 6.9888, "sma_200": 6.6066, "pct_vs_sma_50": 0.3, "pct_vs_sma_200": 6.11, "fib_38_2_res": 6.6447, "fib_61_8_res": 7.1758, "dist_fib_61_8_res_pct": -2.31, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:NXE", "yf_symbol": "NXE.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Uranium", "commodity_bucket": "Uranium", "jurisdiction": "Saskatchewan", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_risk": "C$2.2B 4-year Rook I underground construction started Aug 2026; exposed to shaft-sinking CAPEX inflation & pre-cash-flow burn", "short_thesis": "Multi-year C$2.2B construction cycle and ~1.1x NAV valuation, but 11.77 days to cover creates severe squeeze_trap risk.", "npv_m": null, "npv_assumptions": "Rook I 4-yr underground construction (C$2.2B initial CAPEX; C$7.18B current MCap)", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$821.6M cash & ST investments (C$970M mid-2026 liquidity) vs C$514.9M debt", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 11.77, "short_interest_note": "25.84M shares short (11.77d DTC \u2014 crowded short!)", "squeeze_trap": true, "squeeze_sort": 1011.77, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Record US$98/lb term prices and ~50 Mlb/yr structural reactor deficit with 70+ reactors under construction collide with sharp equity selloff (-13.8% 1m) below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 10.43, "daily_pct_change": -2.34, "five_day_pct_change": -4.49, "relative_volume": 0.83, "volume_spike": false, "rsi_14": 44.82, "sma_50": 11.3292, "sma_200": 14.0831, "pct_vs_sma_50": -7.94, "pct_vs_sma_200": -25.94, "fib_38_2_res": 11.0415, "fib_61_8_res": 12.2285, "dist_fib_61_8_res_pct": -14.71, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:SKE", "yf_symbol": "SKE.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "SKE", "commodity": "Gold / Silver", "commodity_bucket": "Gold", "jurisdiction": "BC", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "S&P flags tight unrestricted liquidity (US$71M unrestricted vs US$1.13B debt) ahead of Q2 2027 Eskay Creek startup", "short_thesis": "Tight unrestricted liquidity and US$1.13B debt load pre-startup, but 11.34 days to cover plus Gold Mixed backdrop block short entry.", "npv_m": null, "npv_assumptions": "Eskay Creek buildout >80% complete (Q2/Q3 2027 commercial start); C$450M 2026 CAPEX; C$5.21B MCap", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$84.8M unrestricted cash (US$71M) + US$397.8M restricted project cash vs US$1.13B total debt", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 11.34, "short_interest_note": "3.35M shares short (11.34d DTC \u2014 heavy squeeze trap!)", "squeeze_trap": true, "squeeze_sort": 1011.34, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,669/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 41.49, "daily_pct_change": -7.8, "five_day_pct_change": -6.43, "relative_volume": 0.72, "volume_spike": false, "rsi_14": 49.52, "sma_50": 41.6856, "sma_200": 42.0071, "pct_vs_sma_50": -0.47, "pct_vs_sma_200": -1.23, "fib_38_2_res": 38.6471, "fib_61_8_res": 41.9629, "dist_fib_61_8_res_pct": -1.13, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:IVN", "yf_symbol": "IVN.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Copper", "commodity_bucket": "Copper", "jurisdiction": "DRC [HIGHER RISK]", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Kamoa-Kakula guidance tightened downward with elevated C1 costs (US$2.60-3.00/lb) and US$797M net debt in DRC", "short_thesis": "Guided production trim and C1 cost inflation, but 5.40 days to cover and Mixed Copper confluence make it Watch Short only.", "npv_m": null, "npv_assumptions": "Kamoa-Kakula + Platreef; tightened 2026 Cu guidance 290-310kt @ C1 US$2.60-3.00/lb", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "US$642.7M cash/ST investments vs US$1,451.6M debt (~US$797M net debt, Sep 30, 2026)", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 5.4, "short_interest_note": "29.96M shares short on TSX (5.40d DTC > 5.0 threshold -> squeeze_trap)", "squeeze_trap": true, "squeeze_sort": 1005.4, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Mine-level concentrate shortages (Grasberg, Kamoa-Kakula, El Teniente) and firm Asian cathode premiums keep US$5.47/lb spot well above US$3.60-4.20/lb FS assumptions despite Bearish SMA alignment.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 6.54, "daily_pct_change": -3.4, "five_day_pct_change": 0.31, "relative_volume": 0.91, "volume_spike": false, "rsi_14": 37.39, "sma_50": 8.5714, "sma_200": 10.9308, "pct_vs_sma_50": -23.7, "pct_vs_sma_200": -40.17, "fib_38_2_res": 8.5013, "fib_61_8_res": 10.1887, "dist_fib_61_8_res_pct": -35.81, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:GMIN", "yf_symbol": "GMIN.TO", "exchange": "TSX", "us_dual_listed": false, "us_symbol": "", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Brazil / Guyana [HIGHER RISK]", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "lassonde_risk": "Rich C$14.45B valuation while funding US$973M Oko West buildout in Guyana alongside TZ in Brazil", "short_thesis": "Peak Oko West capex cycle at ~1.2x implied NAV, but 6.35 days to cover and Mixed Gold backdrop block short recommendation.", "npv_m": null, "npv_assumptions": "TZ mine producing + Oko West US$973M initial build (US$514-568M 2026 capex); C$14.45B MCap", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$137.0M cash + TZ operating FCF vs US$514-568M 2026 Oko West capex commitment", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX Marginable", "shortability_sort": 1, "days_to_cover": 6.35, "short_interest_note": "5.31M shares short (~2.47% float, 6.2-6.35d DTC > 5.0 -> squeeze_trap)", "squeeze_trap": true, "squeeze_sort": 1006.35, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,669/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 48.79, "daily_pct_change": -2.24, "five_day_pct_change": 0.99, "relative_volume": 0.87, "volume_spike": false, "rsi_14": 56.45, "sma_50": 44.992, "sma_200": 46.4057, "pct_vs_sma_50": 8.44, "pct_vs_sma_200": 5.14, "fib_38_2_res": 43.1911, "fib_61_8_res": 47.0839, "dist_fib_61_8_res_pct": 3.62, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}, {"ticker": "TSX:EQX", "yf_symbol": "EQX.TO", "exchange": "TSX", "us_dual_listed": true, "us_symbol": "EQX", "commodity": "Gold", "commodity_bucket": "Gold", "jurisdiction": "Ontario / Newfoundland / Americas", "lassonde_stage": "[Near-Term Producer]", "lassonde_risk": "Greenstone mill throughput/availability ramp optimization and post-Orla integration execution", "short_thesis": "Greenstone ramp execution risk, but strong US$1.2B liquidity, 5.15d DTC squeeze flag, and Mixed Gold limit to Watch Short.", "npv_m": null, "npv_assumptions": "Post-Orla merger 870-920koz 2026 Au guidance; Greenstone ramp ongoing", "irr_pct": null, "p_nav": null, "model_disconnect": false, "disconnect_score": 0.0, "cash_status": "C$577.5M cash (US$1.2B total liquidity) vs C$767.4M debt post-US$1.2B+ debt paydown", "cash_runway_months": null, "imminent_financing_risk": false, "runway_sort": 999.0, "high_margin_htb_warning": false, "shortability_label": "TSX + US Dual", "shortability_sort": 0, "days_to_cover": 5.15, "short_interest_note": "17.58M TSX shares short (5.15d DTC > 5.0; ~1.4% float NYSE)", "squeeze_trap": true, "squeeze_sort": 1005.15, "metal_tech_rating": "Bearish", "metal_fundamental_rating": "Bullish", "metal_confluence": "Mixed", "metal_confluence_rank": 2, "is_headwind": false, "metal_thesis": "Q3 2026 central bank buying of 321t (+42% YoY) and subdued recycling hold spot (~US$3,669/oz) well above AISC and study decks despite technical breakdown below 50/200 SMAs.", "recommended_short_tier": false, "short_watchlist_tier": "Watch Short", "last_verified": "2026-12-10", "as_of_date": "2026-12-10", "last_close": 13.67, "daily_pct_change": -6.69, "five_day_pct_change": -3.39, "relative_volume": 1.03, "volume_spike": false, "rsi_14": 45.85, "sma_50": 14.5959, "sma_200": 16.5858, "pct_vs_sma_50": -6.34, "pct_vs_sma_200": -17.58, "fib_38_2_res": 14.1138, "fib_61_8_res": 15.605, "dist_fib_61_8_res_pct": -12.4, "overbought_extension": false, "rsi_70_extension": false, "breakdown_volume": false}], "swing_alerts": {"pullbacks": [{"kind": "pullback", "symbol": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 0.59, "daily_pct_change": -47.79, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "fib_61_8": 0.9811, "relative_volume": 10.89, "p_nav": 0.19, "note": "Oversold RSI 26.78 (-47.79% on 10.89x volume) after Goldboro FS capex reset to C$676M; below 50 SMA & 61.8% Fib with Mixed Gold backdrop."}, {"kind": "pullback", "symbol": "TSX:TMQ", "yf_symbol": "TMQ.TO", "commodity": "Copper / Zinc / Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 1.87, "daily_pct_change": -8.33, "rsi_14": 28.85, "sma_20": 2.2665, "sma_50": 2.9402, "fib_61_8": 2.9936, "relative_volume": 0.53, "p_nav": 0.32, "note": "Oversold RSI 28.85 (-8.33% daily) below 50 SMA & 61.8% Fib despite high-grade Dec 9 Arctic drill results; Mixed Copper backdrop."}], "volume_spikes": [{"kind": "volume_spike", "symbol": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 0.59, "daily_pct_change": -47.79, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "fib_61_8": 0.9811, "relative_volume": 10.89, "p_nav": 0.19, "note": "10.89x 20d avg volume capitulation (-47.79%) following Dec 10 updated Goldboro Feasibility Study & MRE release."}], "extensions": []}, "high_conviction_alerts": {"recommended_setups": [], "pullbacks": [], "volume_spikes": [], "extensions": [], "total_count": 0}, "watch_only_alerts": {"weak_metal_setups": [{"kind": "watch_only", "symbol": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "Capex Reset Capitulation / Volume Spike (Weak Metal Backdrop)", "close": 0.59, "daily_pct_change": -47.79, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "fib_61_8": 0.9811, "relative_volume": 10.89, "p_nav": 0.19, "note": "Plunged -47.79% on 10.89x volume (RSI 26.78) after Dec 10 updated Goldboro FS raised initial capex to C$676M (C$797M NPV5% @ US$3,500/oz Au, 26% IRR); Gold confluence is Mixed \u2014 Watchlist Only."}, {"kind": "watch_only", "symbol": "TSX:TMQ", "yf_symbol": "TMQ.TO", "commodity": "Copper / Zinc / Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "Oversold Pullback (Weak Metal Backdrop)", "close": 1.87, "daily_pct_change": -8.33, "rsi_14": 28.85, "sma_20": 2.2665, "sma_50": 2.9402, "fib_61_8": 2.9936, "relative_volume": 0.53, "p_nav": 0.32, "note": "Oversold at RSI 28.85 (-8.33% daily) despite Dec 9 Arctic drill assays (4.13m @ 8.17% CuEq) and Dec 8 Ambler Access SPE news; Copper confluence is Mixed \u2014 Watchlist Only."}, {"kind": "watch_only", "symbol": "TSX:NFGC", "yf_symbol": "NFGC.TO", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "61.8% Fib Pullback Test (Weak Metal Backdrop)", "close": 1.89, "daily_pct_change": -8.25, "rsi_14": 42.5, "sma_20": 1.9235, "sma_50": 2.1282, "fib_61_8": 1.9996, "relative_volume": 0.66, "p_nav": 0.42, "note": "Pulled back -8.25% just below C$2.00 61.8% Fib at 0.42x P/NAV following Dec 4 Queensway NI 43-101 filing; Gold confluence is Mixed \u2014 Watchlist Only."}, {"kind": "watch_only", "symbol": "TSXV:TDG", "yf_symbol": "TDG.V", "commodity": "Gold / Silver", "lassonde_stage": "[Orphan Period]", "metal_confluence": "Mixed", "setup_type": "Relative Strength Consolidation (Weak Metal Backdrop)", "close": 0.75, "daily_pct_change": -2.6, "rsi_14": 66.13, "sma_20": 0.7072, "sma_50": 0.5811, "fib_61_8": 0.5644, "relative_volume": 0.15, "p_nav": 0.18, "note": "Holding +29.1% above 50 SMA (RSI 66.13) ahead of Freeport C$110M cash closing at 0.18x P/NAV, but Gold confluence is Mixed \u2014 Watchlist Only."}, {"kind": "watch_only", "symbol": "TSX:NICU", "yf_symbol": "NICU.TO", "commodity": "Copper / Nickel / PGM", "lassonde_stage": "[Near-Term Producer]", "metal_confluence": "Mixed", "setup_type": "Low-Volume Pullback (Weak Metal Backdrop)", "close": 1.33, "daily_pct_change": -8.28, "rsi_14": 36.29, "sma_20": 1.444, "sma_50": 1.8608, "fib_61_8": 1.8994, "relative_volume": 0.22, "p_nav": 0.87, "note": "Retreated -8.28% on light 0.22x volume following Dec 1 Crean Hill NI 43-101 PFS filing; Copper confluence is Mixed \u2014 Watchlist Only."}], "pullbacks": [{"kind": "pullback", "symbol": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 0.59, "daily_pct_change": -47.79, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "fib_61_8": 0.9811, "relative_volume": 10.89, "p_nav": 0.19, "note": "Oversold RSI 26.78 (-47.79% on 10.89x volume) after Goldboro FS capex reset to C$676M; below 50 SMA & 61.8% Fib with Mixed Gold backdrop."}, {"kind": "pullback", "symbol": "TSX:TMQ", "yf_symbol": "TMQ.TO", "commodity": "Copper / Zinc / Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 1.87, "daily_pct_change": -8.33, "rsi_14": 28.85, "sma_20": 2.2665, "sma_50": 2.9402, "fib_61_8": 2.9936, "relative_volume": 0.53, "p_nav": 0.32, "note": "Oversold RSI 28.85 (-8.33% daily) below 50 SMA & 61.8% Fib despite high-grade Dec 9 Arctic drill results; Mixed Copper backdrop."}], "volume_spikes": [{"kind": "volume_spike", "symbol": "TSXV:NEXG", "yf_symbol": "NEXG.V", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "", "close": 0.59, "daily_pct_change": -47.79, "rsi_14": 26.78, "sma_20": 1.005, "sma_50": 1.1712, "fib_61_8": 0.9811, "relative_volume": 10.89, "p_nav": 0.19, "note": "10.89x 20d avg volume capitulation (-47.79%) following Dec 10 updated Goldboro Feasibility Study & MRE release."}], "extensions": [], "total_count": 8}, "short_alerts": {"high_conviction": [], "watch_only": [{"symbol": "TSX:PMET", "yf_symbol": "PMET.TO", "commodity": "Lithium", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Headwind", "setup_type": "Oversold in Headwind Metal (Wait for Bounce to Resistance)", "close": 2.14, "daily_pct_change": -8.55, "rsi_14": 29.72, "relative_volume": 0.93, "p_nav": 0.08, "sma_50": 3.0706, "sma_200": 4.7203, "fib_61_8_res": 3.7221, "model_disconnect": true, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": false, "days_to_cover": 4.16, "high_margin_htb_warning": false, "note": "Lithium is Headwind with Nov 2026 FS model disconnect (US$1,788/t SC5.5 vs ~US$1,100/t spot), but already oversold at RSI 29.72 (-30.3% below 50 SMA) with no RSI >= 70 bounce or >= 2x volume breakdown."}, {"symbol": "TSX:ERO", "yf_symbol": "ERO.TO", "commodity": "Copper", "lassonde_stage": "[Near-Term Producer]", "metal_confluence": "Mixed", "setup_type": "Event-Driven Weak Chart (Metal Not Bearish / Oversold)", "close": 30.17, "daily_pct_change": -5.87, "rsi_14": 33.73, "relative_volume": 0.69, "p_nav": null, "sma_50": 41.0594, "sma_200": 41.3323, "fib_61_8_res": 45.4439, "model_disconnect": false, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": false, "days_to_cover": 3.49, "high_margin_htb_warning": false, "note": "Down -5.87% to RSI 33.73 amid SEMAS Tucuma suspension and inquiry (Fitch affirmed B+ Stable Dec 9), but Copper is Mixed and stock is already near oversold \u2014 Watch Only."}, {"symbol": "TSX:SKE", "yf_symbol": "SKE.TO", "commodity": "Gold / Silver", "lassonde_stage": "[Near-Term Producer]", "metal_confluence": "Mixed", "setup_type": "Squeeze Trap Blocked", "close": 41.49, "daily_pct_change": -7.8, "rsi_14": 49.52, "relative_volume": 0.72, "p_nav": null, "sma_50": 41.6856, "sma_200": 42.0071, "fib_61_8_res": 41.9629, "model_disconnect": false, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": true, "days_to_cover": 11.34, "high_margin_htb_warning": false, "note": "Dropped -7.80% right onto 50 SMA / 61.8% Fib (C$41.69-41.96), but crowded 11.34d DTC (squeeze_trap=true) and Mixed Gold/Silver gate short promotion."}, {"symbol": "TSX:DSV", "yf_symbol": "DSV.TO", "commodity": "Silver", "lassonde_stage": "[Near-Term Producer]", "metal_confluence": "Mixed", "setup_type": "Testing 50 SMA (Metal Not Bearish)", "close": 10.49, "daily_pct_change": -4.98, "rsi_14": 53.75, "relative_volume": 0.89, "p_nav": null, "sma_50": 10.4752, "sma_200": 9.9288, "fib_61_8_res": 11.0998, "model_disconnect": false, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": false, "days_to_cover": 4.72, "high_margin_htb_warning": false, "note": "Slipped -4.98% to 50 SMA (C$10.48) on 0.89x vol after Galleon Gold 18% stake deal; Silver confluence is Mixed and no >= 2x breakdown trigger."}, {"symbol": "TSX:BTO", "yf_symbol": "BTO.TO", "commodity": "Gold", "lassonde_stage": "[Near-Term Producer]", "metal_confluence": "Mixed", "setup_type": "Testing 50 SMA (Metal Not Bearish)", "close": 7.01, "daily_pct_change": -4.5, "rsi_14": 51.7, "relative_volume": 0.89, "p_nav": null, "sma_50": 6.9888, "sma_200": 6.6066, "fib_61_8_res": 7.1758, "model_disconnect": false, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": false, "days_to_cover": 3.89, "high_margin_htb_warning": false, "note": "Pulled back -4.50% to 50 SMA (C$6.99) following early-Dec senior succession news; Gold confluence is Mixed \u2014 Short Watch Only."}, {"symbol": "TSX:GMIN", "yf_symbol": "GMIN.TO", "commodity": "Gold", "lassonde_stage": "[Development / Permitting / Bulk Sample]", "metal_confluence": "Mixed", "setup_type": "Squeeze Trap Blocked", "close": 48.79, "daily_pct_change": -2.24, "rsi_14": 56.45, "relative_volume": 0.87, "p_nav": null, "sma_50": 44.992, "sma_200": 46.4057, "fib_61_8_res": 47.0839, "model_disconnect": false, "imminent_financing_risk": false, "cash_runway_months": null, "squeeze_trap": true, "days_to_cover": 6.35, "high_margin_htb_warning": false, "note": "Holding +8.44% above 50 SMA (RSI 56.45), but 6.35d DTC (squeeze_trap=true) and Mixed Gold confluence block short entries."}], "high_conviction_count": 0, "watch_only_count": 6}, "press_releases": [{"category": "NI 43-101", "headline": "NexGold Releases Updated Goldboro Feasibility Study & MRE Showing C$797M Base-Case NPV5% and C$676M Initial Capex", "summary": "NexGold's Ausenco-led updated Goldboro FS outlines a 16.5-year open-pit mine life, 26.0% after-tax IRR at US$3,500/oz Au (37.5% / C$1.33B NPV at US$4,372/oz trailing 1y avg), and C$676M net initial capex; shares fell 47.79% on 10.89x volume on capex inflation.", "tickers": ["TSXV:NEXG"], "source": "NexGold Mining / The Deep Dive / Northern Miner", "url": "", "timestamp": "2026-12-10T08:00:00-05:00"}, {"category": "Permitting / Bulk Sample", "headline": "Western Copper and Gold Outlines Casino Project Development Roadmap & 2027 Work Plan", "summary": "Western Copper released a detailed development roadmap mapping Casino through the YESAB Panel Review and subsequent licensing toward major permits targeted by 2030.", "tickers": ["TSX:WRN"], "source": "Newsfile", "url": "", "timestamp": "2026-12-10T07:30:00-05:00"}, {"category": "NI 43-101", "headline": "Eldorado Gold Reports 12.7 Moz P&P Gold Reserves and Inaugural 42.5 Mt Inferred Resource at Tesla & Bridge Zones", "summary": "Eldorado's Sept 30, 2026 reserve/resource update lifted M&I gold resources 11% to 19.3 Moz and added 42.5 Mt of inaugural Inferred resources near McIlvenna Bay alongside first Skouries concentrate shipments.", "tickers": ["TSX:ELD"], "source": "GlobeNewswire / Junior Mining Network", "url": "", "timestamp": "2026-12-10T07:00:00-05:00"}, {"category": "Drill Intercepts", "headline": "Banyan Gold Reports 1.02 g/t Au Over 48.2m at Powerline and Announces Dec 10 AGM Results", "summary": "Banyan intersected 1.02 g/t Au over 48.2m (incl. 2.68 g/t over 9.2m) in hole AX-26-905 at AurMac's Powerline deposit on Dec 9, followed by shareholder approval of all directors and equity incentives at its Dec 10 AGM.", "tickers": ["TSXV:BYN"], "source": "Big News Network / Junior Mining Network", "url": "", "timestamp": "2026-12-10T10:00:00-05:00"}, {"category": "Drill Intercepts", "headline": "Trilogy Metals Intersects 8.17% CuEq Over 4.13m at Arctic and Welcomes NANA-AIDEA Ambler Road SPE", "summary": "Trilogy reported 4.13m of 8.17% CuEq (AR26-0248) and 2.17m of 6.33% CuEq (AR26-0245) from 2026 hydrogeological drilling at Arctic on Dec 9, following NANA and AIDEA's Dec 8 agreement to form a joint SPE for the 211-mile Ambler Access Road.", "tickers": ["TSX:TMQ"], "source": "Trilogy Metals / Junior Mining Network", "url": "", "timestamp": "2026-12-09T08:00:00-05:00"}, {"category": "Drill Intercepts", "headline": "Sitka Gold Drills 141.0m of 1.00 g/t Au From Surface Including 44.2m of 2.09 g/t Au at Rhosgobel", "summary": "Hole DDRCRG-26-080 at Sitka's RC Gold Project intersected 141.0m @ 1.00 g/t Au (incl. 2.0m @ 17.75 g/t Au) plus tungsten mineralization, extending Rhosgobel's strike length by ~200m.", "tickers": ["TSXV:SIG"], "source": "Newsfile", "url": "", "timestamp": "2026-12-09T07:30:00-05:00"}, {"category": "Drill Intercepts", "headline": "Thesis Gold Completes 7,911m Lawyers-Ranch Feasibility Drill Program and Hits 25.23m @ 6.37 g/t AuEq at Dukes Ridge", "summary": "Thesis completed its 7,911m geotechnical, hydrogeological, and metallurgical campaign at Lawyers-Ranch, reporting 25.23m grading 6.37 g/t AuEq outside the current underground mine design ahead of its 2027 Feasibility Study.", "tickers": ["TSXV:TAU"], "source": "Newswire", "url": "", "timestamp": "2026-12-09T07:00:00-05:00"}, {"category": "Corporate Update", "headline": "Discovery Silver Files Early Warning Report on ~18% Galleon Gold Stake Acquisition", "summary": "Discovery Silver disclosed an agreement to acquire >33.7M common shares (~18%) of Galleon Gold from Eric Sprott's holding company in exchange for ~C$33.8M in Discovery shares.", "tickers": ["TSX:DSV"], "source": "GlobeNewswire", "url": "", "timestamp": "2026-12-08T16:30:00-05:00"}]}</script>
+  <script>
+    (function () {
+      const data = JSON.parse(document.getElementById("dashboard-data").textContent);
+
+      const fmtNum = (val, decimals = 2) => {
+        if (val === null || val === undefined || Number.isNaN(val)) return "N/A";
+        const abs = Math.abs(val);
+        const d = abs >= 1000 ? 2 : abs < 1 ? Math.max(decimals, 3) : decimals;
+        return Number(val).toLocaleString(undefined, {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d,
+        });
+      };
+
+      const fmtPct = (val) => {
+        if (val === null || val === undefined || Number.isNaN(val)) return "N/A";
+        const sign = val > 0 ? "+" : "";
+        return sign + Number(val).toFixed(2) + "%";
+      };
+
+      const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      const fmtTimestamp = (raw) => {
+        if (raw === null || raw === undefined) return "N/A";
+        const s = String(raw).trim();
+        if (!s) return "N/A";
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+        if (m) {
+          const mon = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+          const day = Number(m[3]);
+          const h24 = Number(m[4]);
+          const ampm = h24 >= 12 ? "PM" : "AM";
+          const h12 = h24 % 12 || 12;
+          return mon + " " + day + ", " + h12 + ":" + m[5] + " " + ampm;
+        }
+        const dOnly = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (dOnly) {
+          const mon = MONTHS_SHORT[Number(dOnly[2]) - 1] || dOnly[2];
+          return mon + " " + Number(dOnly[3]) + ", " + dOnly[1];
+        }
+        return s;
+      };
+
+      const shortStageLabel = (stageKey, rawStage) => {
+        if (stageKey === "development") return "Dev / Permitting";
+        if (stageKey === "orphan") return "Orphan Period";
+        if (stageKey === "discovery") return "Discovery";
+        if (stageKey === "producer") return "Near-Term";
+        return String(rawStage || "").replace(/^\[|\]$/g, "");
+      };
+
+      const makeEl = (tag, className, text) => {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = String(text);
+        return el;
+      };
+
+      const ratingBadgeCls = (rating) => {
+        const lower = String(rating || "").toLowerCase();
+        if (lower.includes("bull")) return "badge badge-green";
+        if (lower.includes("bear")) return "badge badge-red";
+        if (lower.includes("neutral") || lower.includes("basing")) return "badge badge-amber";
+        return "badge badge-neutral";
+      };
+
+      const confluenceBadgeCls = (conf) => {
+        if (conf === "Strong Tailwind") return "badge badge-green";
+        if (conf === "Mixed") return "badge badge-amber";
+        if (conf === "Headwind") return "badge badge-red";
+        return "badge badge-neutral";
+      };
+
+      const rows = data.watchlist || [];
+      const shortRows = data.short_watchlist || [];
+      const shortAlerts = data.short_alerts || {};
+      const metalMatrix = data.metal_health_matrix || [];
+      const hcAlerts = data.high_conviction_alerts || {};
+      const woAlerts = data.watch_only_alerts || {};
+      const legacyAlerts = data.swing_alerts || {};
+      const releases = data.press_releases || [];
+
+      // Header metadata & mode switch counts
+      document.getElementById("report-date").textContent = data.report_date || "N/A";
+      const lastUpdatedEl = document.getElementById("last-updated");
+      lastUpdatedEl.textContent = fmtTimestamp(data.last_updated);
+      if (data.last_updated) lastUpdatedEl.title = data.last_updated;
+      document.getElementById("symbol-count").textContent =
+        String(rows.length) + " Long · " + String(shortRows.length) + " Short";
+      document.getElementById("spike-pill-count").textContent = String((legacyAlerts.volume_spikes || []).length);
+      document.getElementById("mode-long-count").textContent = String(rows.length);
+      document.getElementById("mode-short-count").textContent = String(shortRows.length);
+
+      // Top-level Long Setups | Short Setups mode switch
+      const modeButtons = document.querySelectorAll(".mode-btn[data-mode]");
+      const longModeView = document.getElementById("mode-long-view");
+      const shortModeView = document.getElementById("mode-short-view");
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          modeButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          longModeView.classList.toggle("hidden", mode !== "long");
+          shortModeView.classList.toggle("hidden", mode !== "short");
+        });
+      });
+
+      // Macro KPI strip
+      const kpiGrid = document.getElementById("kpi-grid");
+      (data.macro_snapshot || []).forEach((kpi) => {
+        const card = makeEl("div", "kpi-card");
+        const head = makeEl("div", "kpi-head");
+        head.appendChild(makeEl("span", "kpi-name", kpi.name));
+        head.appendChild(makeEl("span", "kpi-symbol", kpi.symbol));
+
+        const body = makeEl("div", "kpi-body");
+        body.appendChild(makeEl("span", "kpi-value", fmtNum(kpi.value, 2)));
+
+        const pct = kpi.daily_pct_change;
+        const pctClass = pct === null || pct === undefined
+          ? "badge badge-neutral"
+          : pct >= 0 ? "badge badge-green" : "badge badge-red";
+        body.appendChild(makeEl("span", pctClass, fmtPct(pct)));
+
+        const noteParts = [];
+        if (kpi.five_day_pct_change !== null && kpi.five_day_pct_change !== undefined) {
+          noteParts.push("5d: " + fmtPct(kpi.five_day_pct_change));
+        }
+        if (kpi.rsi_14 !== null && kpi.rsi_14 !== undefined) {
+          noteParts.push("RSI: " + Number(kpi.rsi_14).toFixed(1));
+        }
+
+        card.appendChild(head);
+        card.appendChild(body);
+        card.appendChild(makeEl("div", "kpi-note", noteParts.join(" · ") || "—"));
+        kpiGrid.appendChild(card);
+      });
+
+      // Metal Health Matrix
+      const matrixGrid = document.getElementById("metal-matrix-grid");
+      const matrixSummaryEl = document.getElementById("metal-matrix-summary");
+      if (!metalMatrix.length) {
+        matrixSummaryEl.textContent = "Run scripts/fetch_metals.py & junior-screener";
+        matrixGrid.appendChild(
+          makeEl(
+            "div",
+            "empty-state",
+            "No metal alignment data found yet. Run scripts/fetch_metals.py and the junior-screener / junior-brief workflows."
+          )
+        );
+      } else {
+        const twCount = metalMatrix.filter((m) => m.metal_confluence === "Strong Tailwind").length;
+        const mxCount = metalMatrix.filter((m) => m.metal_confluence === "Mixed").length;
+        const hwCount = metalMatrix.filter((m) => m.metal_confluence === "Headwind").length;
+        matrixSummaryEl.textContent =
+          twCount + " Strong Tailwind · " + mxCount + " Mixed · " + hwCount + " Headwind";
+
+        metalMatrix.forEach((m) => {
+          const cardCls = m.metal_confluence === "Strong Tailwind"
+            ? "metal-card tailwind"
+            : m.metal_confluence === "Mixed"
+              ? "metal-card mixed"
+              : m.metal_confluence === "Headwind"
+                ? "metal-card headwind"
+                : "metal-card";
+          const card = makeEl("div", cardCls);
+
+          const head = makeEl("div", "metal-head");
+          const titleWrap = makeEl("div", "metal-title-wrap");
+          titleWrap.appendChild(makeEl("span", "kpi-name", m.metal));
+          if (m.proxy_symbol) titleWrap.appendChild(makeEl("span", "kpi-symbol", m.proxy_symbol));
+          head.appendChild(titleWrap);
+          head.appendChild(makeEl("span", confluenceBadgeCls(m.metal_confluence), m.metal_confluence));
+          card.appendChild(head);
+
+          const ratingsRow = makeEl("div", "metal-ratings-row");
+          ratingsRow.appendChild(
+            makeEl("span", ratingBadgeCls(m.metal_tech_rating), "Tech: " + m.metal_tech_rating)
+          );
+          ratingsRow.appendChild(
+            makeEl("span", ratingBadgeCls(m.metal_fundamental_rating), "Fund: " + m.metal_fundamental_rating)
+          );
+          if (m.last_price !== null && m.last_price !== undefined) {
+            const pxMeta = [
+              fmtNum(m.last_price, 2),
+              m.daily_pct_change !== null && m.daily_pct_change !== undefined
+                ? ("1d " + fmtPct(m.daily_pct_change))
+                : "",
+              m.one_month_pct_change !== null && m.one_month_pct_change !== undefined
+                ? ("1m " + fmtPct(m.one_month_pct_change))
+                : "",
+            ].filter(Boolean).join(" · ");
+            ratingsRow.appendChild(makeEl("span", "metal-price-meta", pxMeta));
+          }
+          card.appendChild(ratingsRow);
+
+          const thesisText = m.metal_thesis || "Fundamental thesis pending verification in data/metal_fundamentals.json.";
+          card.appendChild(makeEl("p", "metal-thesis", thesisText));
+          matrixGrid.appendChild(card);
+        });
+      }
+
+      // Filter state
+      let activeCommodity = "all";
+      let activeStage = "all";
+      let activeSetup = "all";
+      let highConvictionOnly = false;
+      let searchQuery = "";
+      let sortCol = null;
+      let sortDir = "asc";
+
+      function wireFilterGroup(containerId, attr, onSelect) {
+        const buttons = document.querySelectorAll("#" + containerId + " .filter-btn");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            onSelect(btn.getAttribute(attr));
+            renderTable();
+          });
+        });
+      }
+
+      document.querySelectorAll("#commodity-filters .filter-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-commodity");
+        const count = val === "all"
+          ? rows.length
+          : rows.filter((r) => r.commodity_bucket === val).length;
+        btn.textContent = btn.textContent + " (" + count + ")";
+      });
+
+      document.querySelectorAll("#stage-filters .filter-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-stage");
+        const count = val === "all"
+          ? rows.length
+          : rows.filter((r) => r.lassonde_key === val).length;
+        btn.textContent = btn.textContent + " (" + count + ")";
+      });
+
+      function matchesSetup(r, setup) {
+        if (setup === "all") return true;
+        if (setup === "oversold") return r.rsi_14 !== null && r.rsi_14 <= 35;
+        if (setup === "near_fib618") {
+          return r.distance_from_61_8_pct !== null && Math.abs(r.distance_from_61_8_pct) <= 5.0;
+        }
+        if (setup === "vol_spike") return Boolean(r.volume_spike);
+        if (setup === "deep_value") return r.p_nav !== null && r.p_nav <= 0.35;
+        return true;
+      }
+
+      document.querySelectorAll("#setup-filters .filter-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-setup");
+        const count = rows.filter((r) => matchesSetup(r, val)).length;
+        btn.textContent = btn.textContent + " (" + count + ")";
+      });
+
+      const hcToggle = document.getElementById("high-conviction-toggle");
+      const tailwindCount = rows.filter((r) => Boolean(r.is_strong_tailwind)).length;
+      hcToggle.textContent = "High-Conviction Only (Strong Metal Tailwind) (" + tailwindCount + ")";
+      hcToggle.addEventListener("click", () => {
+        highConvictionOnly = !highConvictionOnly;
+        hcToggle.classList.toggle("active", highConvictionOnly);
+        hcToggle.setAttribute("aria-pressed", String(highConvictionOnly));
+        renderTable();
+      });
+
+      wireFilterGroup("commodity-filters", "data-commodity", (val) => { activeCommodity = val; });
+      wireFilterGroup("stage-filters", "data-stage", (val) => { activeStage = val; });
+      wireFilterGroup("setup-filters", "data-setup", (val) => { activeSetup = val; });
+
+      const searchInput = document.getElementById("search-input");
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderTable();
+      });
+
+      document.getElementById("reset-filters").addEventListener("click", () => {
+        activeCommodity = "all";
+        activeStage = "all";
+        activeSetup = "all";
+        highConvictionOnly = false;
+        hcToggle.classList.remove("active");
+        hcToggle.setAttribute("aria-pressed", "false");
+        searchQuery = "";
+        searchInput.value = "";
+        ["commodity-filters", "stage-filters", "setup-filters"].forEach((id) => {
+          const btns = document.querySelectorAll("#" + id + " .filter-btn");
+          btns.forEach((b, idx) => b.classList.toggle("active", idx === 0));
+        });
+        renderTable();
+      });
+
+      const textCols = new Set(["ticker", "commodity", "jurisdiction", "lassonde_stage", "sma_20_50_label"]);
+      const ascNumCols = new Set(["metal_confluence_rank", "p_nav", "rsi_14", "distance_from_61_8_pct"]);
+
+      document.querySelectorAll("#long-watchlist-table thead th[data-col]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const col = th.getAttribute("data-col");
+          if (sortCol === col) {
+            sortDir = sortDir === "asc" ? "desc" : "asc";
+          } else {
+            sortCol = col;
+            sortDir = (textCols.has(col) || ascNumCols.has(col)) ? "asc" : "desc";
+          }
+          document.querySelectorAll("#long-watchlist-table thead th .sort-arrow").forEach((s) => { s.textContent = ""; });
+          th.querySelector(".sort-arrow").textContent = sortDir === "asc" ? "▲" : "▼";
+          renderTable();
+        });
+      });
+
+      function renderTable() {
+        const tbody = document.getElementById("watchlist-tbody");
+        tbody.innerHTML = "";
+
+        let filtered = rows.filter((r) => {
+          if (activeCommodity !== "all" && r.commodity_bucket !== activeCommodity) return false;
+          if (activeStage !== "all" && r.lassonde_key !== activeStage) return false;
+          if (!matchesSetup(r, activeSetup)) return false;
+          if (highConvictionOnly && !r.is_strong_tailwind) return false;
+          if (searchQuery) {
+            const hay = [
+              r.ticker, r.yf_symbol, r.commodity, r.metal_confluence, r.metal_tech_rating,
+              r.metal_fundamental_rating, r.jurisdiction, r.lassonde_stage,
+              r.key_catalyst, r.cash_status, r.sma_20_50_label,
+            ].join(" ").toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (sortCol) {
+          filtered = filtered.slice().sort((a, b) => {
+            const va = a[sortCol];
+            const vb = b[sortCol];
+            if (va === null || va === undefined) return 1;
+            if (vb === null || vb === undefined) return -1;
+            if (typeof va === "number" && typeof vb === "number") {
+              return sortDir === "asc" ? va - vb : vb - va;
+            }
+            return sortDir === "asc"
+              ? String(va).localeCompare(String(vb))
+              : String(vb).localeCompare(String(va));
+          });
+        }
+
+        document.getElementById("visible-count").textContent =
+          "Showing " + filtered.length + " of " + rows.length;
+
+        if (!filtered.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 13;
+          td.className = "empty-state";
+          td.textContent = "No junior mining tickers match the active filters.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach((r) => {
+          const tr = document.createElement("tr");
+
+          // Ticker
+          const tdTicker = document.createElement("td");
+          tdTicker.title = [r.key_catalyst, r.cash_status].filter(Boolean).join(" | ");
+          tdTicker.appendChild(makeEl("div", "ticker-main", r.ticker));
+          tdTicker.appendChild(makeEl("div", "ticker-sub", r.yf_symbol));
+          tr.appendChild(tdTicker);
+
+          // Commodity
+          const tdComm = document.createElement("td");
+          tdComm.appendChild(makeEl("span", "val-text val-blue", r.commodity));
+          tr.appendChild(tdComm);
+
+          // Metal Confluence
+          const tdConf = document.createElement("td");
+          const confBadge = makeEl("span", confluenceBadgeCls(r.metal_confluence), r.metal_confluence);
+          confBadge.title = [
+            "Tech: " + r.metal_tech_rating,
+            "Fund: " + r.metal_fundamental_rating,
+            r.metal_thesis,
+          ].filter(Boolean).join(" | ");
+          tdConf.appendChild(confBadge);
+          tr.appendChild(tdConf);
+
+          // Jurisdiction
+          const tdJur = document.createElement("td");
+          if (r.is_higher_risk) {
+            tdJur.appendChild(makeEl("span", "badge badge-red", r.jurisdiction));
+          } else {
+            tdJur.textContent = r.jurisdiction;
+          }
+          tr.appendChild(tdJur);
+
+          // Lassonde Stage
+          const tdStage = document.createElement("td");
+          const stageColorCls = r.lassonde_key === "discovery"
+            ? "val-text val-blue"
+            : r.lassonde_key === "orphan"
+              ? "val-text val-amber"
+              : r.lassonde_key === "development"
+                ? "val-text val-purple"
+                : r.lassonde_key === "producer"
+                  ? "val-text val-green"
+                  : "val-text val-muted";
+          const stageSpan = makeEl("span", stageColorCls, shortStageLabel(r.lassonde_key, r.lassonde_stage));
+          if (r.lassonde_stage) stageSpan.title = r.lassonde_stage;
+          tdStage.appendChild(stageSpan);
+          tr.appendChild(tdStage);
+
+          // P/NAV
+          const tdPnav = makeEl("td", "num");
+          if (r.p_nav !== null) {
+            const pnavCls = r.p_nav <= 0.35
+              ? "val-text val-green"
+              : r.p_nav <= 0.50
+                ? "val-text val-blue"
+                : "val-text val-muted";
+            const pnavSpan = makeEl("span", pnavCls, Number(r.p_nav).toFixed(2) + "x");
+            if (r.npv_m !== null) {
+              pnavSpan.title = "NPV: " + r.npv_m + "M" + (r.npv_assumptions ? (" (" + r.npv_assumptions + ")") : "");
+            }
+            tdPnav.appendChild(pnavSpan);
+          } else {
+            tdPnav.appendChild(makeEl("span", "ticker-sub", "Pre-PEA"));
+          }
+          tr.appendChild(tdPnav);
+
+          // IRR %
+          const tdIrr = makeEl("td", "num");
+          if (r.irr_pct !== null) {
+            const irrCls = r.irr_pct >= 20 ? "val-text val-green" : "val-text val-muted";
+            const irrSpan = makeEl("span", irrCls, Number(r.irr_pct).toFixed(1) + "%");
+            if (r.npv_assumptions) irrSpan.title = r.npv_assumptions;
+            tdIrr.appendChild(irrSpan);
+          } else {
+            tdIrr.appendChild(makeEl("span", "ticker-sub", "—"));
+          }
+          tr.appendChild(tdIrr);
+
+          // Close
+          const tdClose = makeEl("td", "num", fmtNum(r.last_close, 3));
+          if (r.five_day_pct_change !== null) {
+            tdClose.title = "5-day change: " + fmtPct(r.five_day_pct_change);
+          }
+          tr.appendChild(tdClose);
+
+          // Daily %
+          const tdPct = makeEl("td", "num");
+          const pctCls = r.daily_pct_change === null
+            ? "badge badge-neutral"
+            : r.daily_pct_change >= 0 ? "badge badge-green" : "badge badge-red";
+          tdPct.appendChild(makeEl("span", pctCls, fmtPct(r.daily_pct_change)));
+          tr.appendChild(tdPct);
+
+          // RelVol
+          const tdRvol = makeEl("td", "num");
+          if (r.relative_volume !== null) {
+            const rvText = Number(r.relative_volume).toFixed(2) + "x";
+            const rvEl = r.relative_volume >= 2.0
+              ? makeEl("span", "badge badge-purple", rvText)
+              : makeEl("span", "val-text val-muted", rvText);
+            if (r.avg_volume_20d !== null) {
+              rvEl.title = "20d avg vol: " + Math.round(r.avg_volume_20d).toLocaleString();
+            }
+            tdRvol.appendChild(rvEl);
+          } else {
+            tdRvol.appendChild(makeEl("span", "ticker-sub", "N/A"));
+          }
+          tr.appendChild(tdRvol);
+
+          // 14-day RSI
+          const tdRsi = makeEl("td", "num");
+          if (r.rsi_14 !== null) {
+            const rsiText = r.rsi_14.toFixed(1);
+            if (r.rsi_14 <= 35) {
+              tdRsi.appendChild(makeEl("span", "badge badge-green", rsiText));
+            } else if (r.rsi_14 >= 68) {
+              tdRsi.appendChild(makeEl("span", "badge badge-red", rsiText));
+            } else {
+              tdRsi.appendChild(makeEl("span", "val-text", rsiText));
+            }
+          } else {
+            tdRsi.appendChild(makeEl("span", "ticker-sub", "N/A"));
+          }
+          tr.appendChild(tdRsi);
+
+          // 20/50 SMA
+          const tdSma = document.createElement("td");
+          const smaCls = r.sma_20_50_label === "Above 20 & 50"
+            ? "badge badge-green"
+            : r.sma_20_50_label === "Below 20 & 50"
+              ? "badge badge-red"
+              : r.sma_20_50_label === "N/A"
+                ? "badge badge-neutral"
+                : "badge badge-amber";
+          const smaBadge = makeEl("span", smaCls, r.sma_20_50_label);
+          smaBadge.title = [
+            "20 SMA: " + fmtNum(r.sma_20, 3),
+            "50 SMA: " + fmtNum(r.sma_50, 3),
+            "200 SMA: " + fmtNum(r.sma_200, 3) + (r.sma_200_status ? (" (" + r.sma_200_status + ")") : ""),
+          ].join(" | ");
+          tdSma.appendChild(smaBadge);
+          tr.appendChild(tdSma);
+
+          // 38.2% / 61.8% Fib levels
+          const tdFib = makeEl("td", "num");
+          tdFib.appendChild(
+            makeEl("div", "", fmtNum(r.fib_38_2, 3) + " / " + fmtNum(r.fib_61_8, 3))
+          );
+          if (r.distance_from_61_8_pct !== null) {
+            tdFib.appendChild(makeEl("div", "ticker-sub", fmtPct(r.distance_from_61_8_pct) + " vs 61.8%"));
+          }
+          tr.appendChild(tdFib);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderTable();
+
+      // Short Alert Panels & Sortable Short Watchlist Table
+      function renderShortAlertList(containerId, countId, items, emptyMsg) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        document.getElementById(countId).textContent = String((items || []).length);
+        if (!items || !items.length) {
+          container.appendChild(makeEl("div", "empty-state", emptyMsg));
+          return;
+        }
+        items.forEach((it) => {
+          const card = makeEl("div", "alert-item");
+          const top = makeEl("div", "alert-top");
+          const symLabel = it.yf_symbol && it.yf_symbol !== it.symbol
+            ? (it.symbol + " (" + it.yf_symbol + ")")
+            : it.symbol;
+          top.appendChild(makeEl("span", "ticker-main", symLabel));
+
+          const badges = makeEl("div", "alert-badges");
+          if (it.metal_confluence) {
+            badges.appendChild(makeEl("span", confluenceBadgeCls(it.metal_confluence), it.metal_confluence));
+          }
+          if (it.setup_type) {
+            badges.appendChild(makeEl("span", "badge badge-blue", it.setup_type));
+          }
+          if (it.imminent_financing_risk) {
+            badges.appendChild(makeEl("span", "badge badge-financing", "Imminent Financing"));
+          }
+          if (it.squeeze_trap) {
+            badges.appendChild(makeEl("span", "badge badge-squeeze", "Squeeze Trap"));
+          }
+          top.appendChild(badges);
+          card.appendChild(top);
+
+          const levels = [
+            it.commodity || "",
+            it.close !== null && it.close !== undefined ? ("Close: " + fmtNum(it.close, 2)) : "",
+            it.rsi_14 !== null && it.rsi_14 !== undefined ? ("RSI: " + Number(it.rsi_14).toFixed(1)) : "",
+            it.relative_volume !== null && it.relative_volume !== undefined ? ("RelVol: " + Number(it.relative_volume).toFixed(2) + "x") : "",
+            it.p_nav !== null && it.p_nav !== undefined ? ("P/NAV: " + Number(it.p_nav).toFixed(2) + "x") : "",
+            it.sma_50 !== null && it.sma_50 !== undefined ? ("50 SMA: " + fmtNum(it.sma_50, 2)) : "",
+            it.fib_61_8_res !== null && it.fib_61_8_res !== undefined ? ("61.8% Fib Res: " + fmtNum(it.fib_61_8_res, 2)) : "",
+          ].filter(Boolean).join(" · ");
+
+          if (levels) card.appendChild(makeEl("div", "alert-levels", levels));
+          if (it.note) card.appendChild(makeEl("div", "alert-note", it.note));
+          container.appendChild(card);
+        });
+      }
+
+      const shortHcItems = shortAlerts.high_conviction || [];
+      const shortWoItems = shortAlerts.watch_only || [];
+      const shortSummaryEl = document.getElementById("short-alert-summary");
+      shortSummaryEl.textContent = shortRows.length
+        ? (shortHcItems.length + " High-Conviction · " + shortWoItems.length + " Watch Only")
+        : "Run junior-screener to populate data/junior_short_watchlist.json";
+
+      renderShortAlertList(
+        "short-hc-list",
+        "short-hc-count",
+        shortHcItems,
+        shortRows.length
+          ? "No Headwind + Squeeze-Clear short setups triggered today."
+          : "No short watchlist loaded yet. Run junior-screener to build data/junior_short_watchlist.json."
+      );
+      renderShortAlertList(
+        "short-wo-list",
+        "short-wo-count",
+        shortWoItems,
+        "No non-bearish metal or squeeze-gated short candidates on watch today."
+      );
+
+      let activeShortFilter = "all";
+      let shortSearchQuery = "";
+      let shortSortCol = null;
+      let shortSortDir = "asc";
+
+      function matchesShortFilter(r, filterKey) {
+        if (filterKey === "all") return true;
+        if (filterKey === "headwind") return Boolean(r.is_headwind);
+        if (filterKey === "disconnect") return Boolean(r.model_disconnect);
+        if (filterKey === "financing") return Boolean(r.imminent_financing_risk);
+        if (filterKey === "no_squeeze") return !Boolean(r.squeeze_trap);
+        return true;
+      }
+
+      document.querySelectorAll("#short-filters .filter-btn").forEach((btn) => {
+        const fk = btn.getAttribute("data-short-filter");
+        const cnt = shortRows.filter((r) => matchesShortFilter(r, fk)).length;
+        btn.textContent = btn.textContent + " (" + cnt + ")";
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#short-filters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeShortFilter = fk;
+          renderShortTable();
+        });
+      });
+
+      const shortSearchInput = document.getElementById("short-search-input");
+      shortSearchInput.addEventListener("input", (e) => {
+        shortSearchQuery = e.target.value.trim().toLowerCase();
+        renderShortTable();
+      });
+
+      document.getElementById("short-reset-filters").addEventListener("click", () => {
+        activeShortFilter = "all";
+        shortSearchQuery = "";
+        shortSearchInput.value = "";
+        const btns = document.querySelectorAll("#short-filters .filter-btn");
+        btns.forEach((b, idx) => b.classList.toggle("active", idx === 0));
+        renderShortTable();
+      });
+
+      const shortTextCols = new Set(["ticker", "commodity"]);
+      const shortAscNumCols = new Set(["metal_confluence_rank", "runway_sort", "shortability_sort"]);
+
+      document.querySelectorAll("#short-watchlist-table thead th[data-short-col]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const col = th.getAttribute("data-short-col");
+          if (shortSortCol === col) {
+            shortSortDir = shortSortDir === "asc" ? "desc" : "asc";
+          } else {
+            shortSortCol = col;
+            shortSortDir = (shortTextCols.has(col) || shortAscNumCols.has(col)) ? "asc" : "desc";
+          }
+          document.querySelectorAll("#short-watchlist-table thead th .sort-arrow").forEach((s) => { s.textContent = ""; });
+          th.querySelector(".sort-arrow").textContent = shortSortDir === "asc" ? "▲" : "▼";
+          renderShortTable();
+        });
+      });
+
+      function renderShortTable() {
+        const tbody = document.getElementById("short-watchlist-tbody");
+        tbody.innerHTML = "";
+
+        let filtered = shortRows.filter((r) => {
+          if (!matchesShortFilter(r, activeShortFilter)) return false;
+          if (shortSearchQuery) {
+            const hay = [
+              r.ticker, r.yf_symbol, r.us_symbol, r.commodity, r.metal_confluence,
+              r.npv_assumptions, r.cash_status, r.short_interest_note, r.lassonde_risk,
+              r.short_thesis, r.shortability_label,
+            ].join(" ").toLowerCase();
+            if (!hay.includes(shortSearchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (shortSortCol) {
+          filtered = filtered.slice().sort((a, b) => {
+            const va = a[shortSortCol];
+            const vb = b[shortSortCol];
+            if (va === null || va === undefined) return 1;
+            if (vb === null || vb === undefined) return -1;
+            if (typeof va === "number" && typeof vb === "number") {
+              return shortSortDir === "asc" ? va - vb : vb - va;
+            }
+            return shortSortDir === "asc"
+              ? String(va).localeCompare(String(vb))
+              : String(vb).localeCompare(String(va));
+          });
+        }
+
+        document.getElementById("short-visible-count").textContent =
+          "Showing " + filtered.length + " of " + shortRows.length;
+
+        if (!filtered.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 12;
+          td.className = "empty-state";
+          td.textContent = shortRows.length
+            ? "No short candidates match the active filters."
+            : "No short watchlist technicals loaded yet (data/latest_junior_short_technicals.json). Run junior-screener then junior-brief.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach((r) => {
+          const tr = document.createElement("tr");
+
+          // 1. Ticker
+          const tdTicker = document.createElement("td");
+          tdTicker.title = [r.short_thesis, r.lassonde_risk].filter(Boolean).join(" | ");
+          tdTicker.appendChild(makeEl("div", "ticker-main", r.ticker));
+          const subParts = [r.yf_symbol];
+          if (r.us_dual_listed && r.us_symbol) subParts.push("US: " + r.us_symbol);
+          tdTicker.appendChild(makeEl("div", "ticker-sub", subParts.join(" · ")));
+          tr.appendChild(tdTicker);
+
+          // 2. Commodity
+          const tdComm = document.createElement("td");
+          tdComm.appendChild(makeEl("span", "val-text val-blue", r.commodity));
+          tr.appendChild(tdComm);
+
+          // 3. Metal Confluence
+          const tdConf = document.createElement("td");
+          const confBadge = makeEl("span", confluenceBadgeCls(r.metal_confluence), r.metal_confluence);
+          confBadge.title = [
+            "Tech: " + r.metal_tech_rating,
+            "Fund: " + r.metal_fundamental_rating,
+            r.metal_thesis,
+          ].filter(Boolean).join(" | ");
+          tdConf.appendChild(confBadge);
+          tr.appendChild(tdConf);
+
+          // 4. Spot vs. NI 43-101 Disconnect
+          const tdDisc = document.createElement("td");
+          const discWrap = makeEl("div", "cell-stack");
+          if (r.model_disconnect) {
+            discWrap.appendChild(makeEl("span", "badge badge-red", "Model Disconnect"));
+          } else {
+            discWrap.appendChild(makeEl("span", "badge badge-neutral", "Aligned / N/A"));
+          }
+          const pnavTxt = r.p_nav !== null ? ("P/NAV " + Number(r.p_nav).toFixed(2) + "x") : "Pre-PEA / No Study";
+          const discSub = makeEl("span", "ticker-sub", pnavTxt);
+          if (r.npv_assumptions) discWrap.title = r.npv_assumptions;
+          discWrap.appendChild(discSub);
+          tdDisc.appendChild(discWrap);
+          tr.appendChild(tdDisc);
+
+          // 5. Cash Runway / Dilution Flag
+          const tdFin = document.createElement("td");
+          const finWrap = makeEl("div", "cell-stack");
+          if (r.imminent_financing_risk) {
+            finWrap.appendChild(makeEl("span", "badge badge-financing", "Imminent Financing"));
+          } else {
+            finWrap.appendChild(makeEl("span", "badge badge-green", "Funded >= 9m"));
+          }
+          const runwayTxt = r.cash_runway_months !== null
+            ? (Number(r.cash_runway_months).toFixed(1) + "m runway")
+            : (r.cash_status ? r.cash_status.slice(0, 32) : "Runway N/A");
+          if (r.cash_status) finWrap.title = r.cash_status;
+          finWrap.appendChild(makeEl("span", "ticker-sub", runwayTxt));
+          tdFin.appendChild(finWrap);
+          tr.appendChild(tdFin);
+
+          // 6. Shortability / Margin Warning
+          const tdShortable = document.createElement("td");
+          const shCls = r.high_margin_htb_warning
+            ? "badge badge-amber"
+            : r.us_dual_listed ? "badge badge-green" : "badge badge-blue";
+          const shBadge = makeEl("span", shCls, r.shortability_label);
+          shBadge.title = r.high_margin_htb_warning
+            ? "TSXV/CSE or < C$2.00: elevated 100%+ margin & HTB locate risk"
+            : "TSX / US dual-listed liquid shortability tier";
+          tdShortable.appendChild(shBadge);
+          tr.appendChild(tdShortable);
+
+          // 7. CIRO Short Interest / Squeeze Flag
+          const tdSq = document.createElement("td");
+          const sqWrap = makeEl("div", "cell-stack");
+          if (r.squeeze_trap) {
+            sqWrap.appendChild(makeEl("span", "badge badge-squeeze", "Squeeze Trap"));
+          } else {
+            sqWrap.appendChild(makeEl("span", "badge badge-green", "Clear"));
+          }
+          const dtcTxt = r.days_to_cover !== null
+            ? (Number(r.days_to_cover).toFixed(1) + "d DTC")
+            : "CSPR N/A";
+          if (r.short_interest_note) sqWrap.title = r.short_interest_note;
+          sqWrap.appendChild(makeEl("span", "ticker-sub", dtcTxt));
+          tdSq.appendChild(sqWrap);
+          tr.appendChild(tdSq);
+
+          // 8. Close
+          const tdClose = makeEl("td", "num", fmtNum(r.last_close, 2));
+          tr.appendChild(tdClose);
+
+          // 9. Daily %
+          const tdPct = makeEl("td", "num");
+          const pctCls = r.daily_pct_change === null
+            ? "badge badge-neutral"
+            : r.daily_pct_change >= 0 ? "badge badge-green" : "badge badge-red";
+          tdPct.appendChild(makeEl("span", pctCls, fmtPct(r.daily_pct_change)));
+          tr.appendChild(tdPct);
+
+          // 10. RelVol
+          const tdRvol = makeEl("td", "num");
+          if (r.relative_volume !== null) {
+            const rvText = Number(r.relative_volume).toFixed(2) + "x";
+            tdRvol.appendChild(
+              r.relative_volume >= 2.0
+                ? makeEl("span", "badge badge-purple", rvText)
+                : makeEl("span", "val-text val-muted", rvText)
+            );
+          } else {
+            tdRvol.appendChild(makeEl("span", "ticker-sub", "N/A"));
+          }
+          tr.appendChild(tdRvol);
+
+          // 11. 14-day RSI
+          const tdRsi = makeEl("td", "num");
+          if (r.rsi_14 !== null) {
+            const rsiText = r.rsi_14.toFixed(1);
+            if (r.rsi_14 >= 68) {
+              tdRsi.appendChild(makeEl("span", "badge badge-red", rsiText));
+            } else if (r.rsi_14 <= 35) {
+              tdRsi.appendChild(makeEl("span", "badge badge-green", rsiText));
+            } else {
+              tdRsi.appendChild(makeEl("span", "val-text", rsiText));
+            }
+          } else {
+            tdRsi.appendChild(makeEl("span", "ticker-sub", "N/A"));
+          }
+          tr.appendChild(tdRsi);
+
+          // 12. 50/200 SMA & 61.8% Fib Resistance
+          const tdRes = makeEl("td", "num");
+          const resWrap = makeEl("div", "cell-stack num");
+          const smaTxt = "50/200: " + fmtNum(r.sma_50, 2) + " / " + fmtNum(r.sma_200, 2);
+          const fibTxt = "61.8% Res: " + fmtNum(r.fib_61_8_res, 2)
+            + (r.dist_fib_61_8_res_pct !== null ? (" (" + fmtPct(r.dist_fib_61_8_res_pct) + ")") : "");
+          resWrap.title = [
+            "vs 50 SMA: " + fmtPct(r.pct_vs_sma_50),
+            "vs 200 SMA: " + fmtPct(r.pct_vs_sma_200),
+            "38.2% Fib Res: " + fmtNum(r.fib_38_2_res, 2),
+          ].join(" | ");
+          resWrap.appendChild(makeEl("span", "", smaTxt));
+          resWrap.appendChild(makeEl("span", "ticker-sub", fibTxt));
+          tdRes.appendChild(resWrap);
+          tr.appendChild(tdRes);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderShortTable();
+
+      // Swing & Catalyst Alerts Tabs
+      function renderFeaturedSetups(containerId, items, isWeak) {
+        const container = document.getElementById(containerId);
+        if (!items || !items.length) {
+          container.style.display = "none";
+          return;
+        }
+        items.forEach((it) => {
+          const card = makeEl("div", isWeak ? "featured-card weak" : "featured-card");
+          const top = makeEl("div", "alert-top");
+          const symLabel = it.yf_symbol && it.yf_symbol !== it.symbol
+            ? (it.symbol + " (" + it.yf_symbol + ")")
+            : it.symbol;
+          top.appendChild(makeEl("span", "ticker-main", symLabel));
+          const badges = makeEl("div", "alert-badges");
+          badges.appendChild(makeEl("span", confluenceBadgeCls(it.metal_confluence), it.metal_confluence));
+          if (it.setup_type) badges.appendChild(makeEl("span", "badge badge-blue", it.setup_type));
+          top.appendChild(badges);
+          card.appendChild(top);
+
+          const levels = [
+            it.commodity || "",
+            it.lassonde_stage ? it.lassonde_stage.replace(/^\[|\]$/g, "") : "",
+            it.close !== null ? ("Close: " + fmtNum(it.close, 3)) : "",
+            it.rsi_14 !== null ? ("RSI: " + Number(it.rsi_14).toFixed(1)) : "",
+            it.relative_volume !== null ? ("RelVol: " + Number(it.relative_volume).toFixed(2) + "x") : "",
+            it.p_nav !== null ? ("P/NAV: " + Number(it.p_nav).toFixed(2) + "x") : "",
+          ].filter(Boolean).join(" · ");
+          if (levels) card.appendChild(makeEl("div", "alert-levels", levels));
+          if (it.note) card.appendChild(makeEl("div", "alert-note", it.note));
+          container.appendChild(card);
+        });
+      }
+
+      function renderAlertList(containerId, countId, items, badgeClass, mode, emptyMsg) {
+        const container = document.getElementById(containerId);
+        document.getElementById(countId).textContent = String(items.length);
+        if (!items.length) {
+          container.appendChild(makeEl("div", "empty-state", emptyMsg));
+          return;
+        }
+        items.forEach((it) => {
+          const card = makeEl("div", "alert-item");
+          const top = makeEl("div", "alert-top");
+          const symLabel = it.yf_symbol && it.yf_symbol !== it.symbol
+            ? (it.symbol + " (" + it.yf_symbol + ")")
+            : it.symbol;
+          top.appendChild(makeEl("span", "ticker-main", symLabel));
+
+          const badges = makeEl("div", "alert-badges");
+          if (it.metal_confluence) {
+            badges.appendChild(makeEl("span", confluenceBadgeCls(it.metal_confluence), it.metal_confluence));
+          }
+          let badgeText = "Alert";
+          if (mode === "spike") {
+            badgeText = it.relative_volume !== null ? (Number(it.relative_volume).toFixed(2) + "x Vol") : "Vol Spike";
+          } else if (it.rsi_14 !== null) {
+            badgeText = "RSI " + Number(it.rsi_14).toFixed(1);
+          }
+          badges.appendChild(makeEl("span", "badge " + badgeClass, badgeText));
+          top.appendChild(badges);
+
+          const levels = [
+            it.lassonde_stage ? it.lassonde_stage.replace(/^\[|\]$/g, "") : "",
+            it.close !== null ? ("Close: " + fmtNum(it.close, 3)) : "",
+            mode === "spike" && it.daily_pct_change !== null ? ("1d: " + fmtPct(it.daily_pct_change)) : "",
+            it.sma_50 !== null && mode !== "spike" ? ("50 SMA: " + fmtNum(it.sma_50, 3)) : "",
+            it.fib_61_8 !== null && mode === "pullback" ? ("61.8% Fib: " + fmtNum(it.fib_61_8, 3)) : "",
+            it.p_nav !== null ? ("P/NAV: " + Number(it.p_nav).toFixed(2) + "x") : "",
+          ].filter(Boolean).join(" · ");
+
+          card.appendChild(top);
+          if (levels) card.appendChild(makeEl("div", "alert-levels", levels));
+          if (it.note) card.appendChild(makeEl("div", "alert-note", it.note));
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById("hc-tab-count").textContent = String(hcAlerts.total_count || 0);
+      document.getElementById("wo-tab-count").textContent = String(woAlerts.total_count || 0);
+
+      renderFeaturedSetups("hc-featured-list", hcAlerts.recommended_setups || [], false);
+      renderAlertList(
+        "hc-pullbacks-list", "hc-pullback-count", hcAlerts.pullbacks || [],
+        "badge-green", "pullback", "No Strong Tailwind pullbacks today."
+      );
+      renderAlertList(
+        "hc-spikes-list", "hc-spike-count", hcAlerts.volume_spikes || [],
+        "badge-purple", "spike", "No Strong Tailwind volume spikes today."
+      );
+      renderAlertList(
+        "hc-extensions-list", "hc-extension-count", hcAlerts.extensions || [],
+        "badge-red", "extension", "No Strong Tailwind overbought extensions today."
+      );
+
+      renderFeaturedSetups("wo-featured-list", woAlerts.weak_metal_setups || [], true);
+      renderAlertList(
+        "wo-pullbacks-list", "wo-pullback-count", woAlerts.pullbacks || [],
+        "badge-amber", "pullback", "None in Watch Only bucket."
+      );
+      renderAlertList(
+        "wo-spikes-list", "wo-spike-count", woAlerts.volume_spikes || [],
+        "badge-purple", "spike", "None in Watch Only bucket."
+      );
+      renderAlertList(
+        "wo-extensions-list", "wo-extension-count", woAlerts.extensions || [],
+        "badge-red", "extension", "None in Watch Only bucket."
+      );
+
+      // Wire alert tabs
+      const tabButtons = document.querySelectorAll(".tab-btn[data-tab]");
+      const hcPanel = document.getElementById("tab-high-conviction");
+      const woPanel = document.getElementById("tab-watch-only");
+      function setActiveAlertTab(target) {
+        tabButtons.forEach((b) => {
+          const active = b.getAttribute("data-tab") === target;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        hcPanel.classList.toggle("hidden", target !== "high-conviction");
+        woPanel.classList.toggle("hidden", target !== "watch-only");
+      }
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveAlertTab(btn.getAttribute("data-tab"));
+        });
+      });
+      if ((hcAlerts.total_count || 0) === 0 && (woAlerts.total_count || 0) > 0) {
+        setActiveAlertTab("watch-only");
+      }
+
+      // Mining Press Releases & Filings Feed
+      let activeNewsCat = "all";
+      document.querySelectorAll("#news-filters .filter-btn").forEach((btn) => {
+        const cat = btn.getAttribute("data-news-cat");
+        const count = cat === "all"
+          ? releases.length
+          : releases.filter((item) => item.category === cat).length;
+        btn.textContent = btn.textContent + " (" + count + ")";
+        btn.addEventListener("click", () => {
+          activeNewsCat = cat;
+          document.querySelectorAll("#news-filters .filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderPressReleases();
+        });
+      });
+
+      function renderPressReleases() {
+        const list = document.getElementById("press-releases-list");
+        list.innerHTML = "";
+        const filtered = activeNewsCat === "all"
+          ? releases
+          : releases.filter((item) => item.category === activeNewsCat);
+
+        document.getElementById("news-count").textContent =
+          "Showing " + filtered.length + " of " + releases.length;
+
+        if (!filtered.length) {
+          const msg = data.brief_loaded
+            ? "No mining press releases or filings match this category."
+            : "No data/latest_junior_brief.json found yet. Run the junior-brief workflow to populate press releases and filings.";
+          list.appendChild(makeEl("div", "empty-state", msg));
+          return;
+        }
+
+        filtered.forEach((cat) => {
+          const isDilution = cat.category === "Financing / Dilution";
+          const item = makeEl("article", isDilution ? "catalyst-item dilution-warn" : "catalyst-item");
+          const head = makeEl("div", "catalyst-head");
+
+          if (cat.url && /^https?:\/\//i.test(cat.url)) {
+            const link = makeEl("a", "catalyst-title", cat.headline);
+            link.href = cat.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            head.appendChild(link);
+          } else {
+            head.appendChild(makeEl("span", "catalyst-title", cat.headline));
+          }
+
+          const meta = makeEl("div", "catalyst-meta");
+          const catBadgeCls = isDilution
+            ? "badge badge-amber"
+            : cat.category === "Drill Intercepts"
+              ? "badge badge-green"
+              : cat.category === "NI 43-101"
+                ? "badge badge-purple"
+                : "badge badge-blue";
+          meta.appendChild(makeEl("span", catBadgeCls, cat.category));
+          (cat.tickers || []).forEach((t) => meta.appendChild(makeEl("span", "badge badge-neutral", t)));
+          if (cat.source) meta.appendChild(makeEl("span", "", cat.source));
+          if (cat.timestamp) {
+            const tsEl = makeEl("span", "", fmtTimestamp(cat.timestamp));
+            tsEl.title = cat.timestamp;
+            meta.appendChild(tsEl);
+          }
+          head.appendChild(meta);
+
+          item.appendChild(head);
+          if (cat.summary) item.appendChild(makeEl("p", "catalyst-summary", cat.summary));
+          list.appendChild(item);
+        });
+      }
+
+      renderPressReleases();
+    })();
+  </script>
+</body>
+</html>
