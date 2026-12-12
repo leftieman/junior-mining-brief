@@ -640,14 +640,16 @@
       min-width: 0;
       max-width: 100%;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, opacity 0.15s ease;
     }
 
     .short-alert-card:hover {
       background: var(--surface-alt);
-      border-top-color: var(--border-strong);
-      border-right-color: var(--border-strong);
-      border-bottom-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+      border-top-color: var(--mode-accent-border);
+      border-right-color: var(--mode-accent-border);
+      border-bottom-color: var(--mode-accent-border);
     }
 
     .short-alert-card.tier2-card {
@@ -1252,7 +1254,7 @@
       text-overflow: ellipsis;
       overflow: hidden;
       white-space: nowrap;
-      max-width: 130px;
+      max-width: 112px;
       cursor: help;
     }
 
@@ -1306,6 +1308,12 @@
       background: var(--amber-bg);
       color: var(--amber);
       border-color: var(--amber-border);
+    }
+
+    .tab-btn.active.short-hc-tab {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
     }
 
     .tab-panel.hidden {
@@ -1650,7 +1658,7 @@
       min-width: 0;
       max-width: 100%;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .alert-card-row1 {
@@ -1693,9 +1701,11 @@
 
     .unified-alert-card:hover {
       background: var(--surface-alt);
-      border-top-color: var(--border-strong);
-      border-right-color: var(--border-strong);
-      border-bottom-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+      border-top-color: var(--mode-accent-border);
+      border-right-color: var(--mode-accent-border);
+      border-bottom-color: var(--mode-accent-border);
     }
 
     .unified-alert-card .badge {
@@ -2030,8 +2040,53 @@
       }
     }
 
+    #short-watchlist-table {
+      font-size: 0.75rem;
+    }
+
     #short-watchlist-table thead th {
       white-space: nowrap;
+      padding: 10px 7px;
+    }
+
+    #short-watchlist-table tbody td {
+      padding: 12px 7px;
+    }
+
+    body.density-compact #short-watchlist-table tbody td {
+      padding: 7px 7px;
+    }
+
+    #short-watchlist-table .sparkline-cell {
+      width: 68px;
+    }
+
+    #short-watchlist-table .sparkline-svg {
+      width: 60px;
+      height: 22px;
+    }
+
+    .short-comm-text {
+      display: inline-block;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
+    }
+
+    .short-disc-sub {
+      display: block;
+      max-width: 108px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .short-margin-text {
+      display: inline-block;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
     }
 
     .new-pill {
@@ -2374,8 +2429,32 @@
           <span>Short Setup Alerts</span>
           <span id="short-alert-summary" class="ticker-sub"></span>
         </h2>
+
+        <div class="tab-bar" role="tablist" aria-label="Short Setup Conviction Tabs">
+          <button type="button" role="tab" aria-selected="false" class="tab-btn short-hc-tab" data-short-tab="high-conviction">
+            <span>High-Conviction Short Setups (Weak Stock + Bearish Metal)</span>
+            <span id="short-hc-tab-count" class="badge badge-red">0</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" class="tab-btn wo-tab active" data-short-tab="watch-only">
+            <span>Short Watch Only (Wait for Entry / Blocked)</span>
+            <span id="short-wo-tab-count" class="badge badge-amber">0</span>
+          </button>
+        </div>
+
+        <div class="alerts-controls-row">
+          <div id="short-alerts-signal-filters" class="filter-group" role="group" aria-label="Short alert signal filters">
+            <button type="button" class="filter-btn active" data-short-alert-filter="all">All</button>
+            <button type="button" class="filter-btn" data-short-alert-filter="wait_bounce">Wait for Bounce</button>
+            <button type="button" class="filter-btn" data-short-alert-filter="testing_50">Testing 50 SMA</button>
+            <button type="button" class="filter-btn" data-short-alert-filter="breakdown">Breakdown</button>
+            <button type="button" class="filter-btn" data-short-alert-filter="squeeze_blocked">Squeeze-Blocked</button>
+          </div>
+          <span id="short-alerts-visible-count" class="ticker-sub"></span>
+        </div>
+
         <div id="short-empty-banners" class="empty-banners-stack"></div>
-        <div id="short-alerts-grid" class="short-alerts-grid"></div>
+        <div id="short-alerts-grid" class="alert-cards-grid"></div>
+        <div id="short-squeeze-accordion-wrap"></div>
       </section>
 
       <section id="short-watchlist" class="panel" aria-label="Short Watchlist Fundamentals and Technicals">
@@ -2437,9 +2516,9 @@
                 <th data-short-col="ticker" aria-sort="none">Ticker <span class="sort-arrow">&#8645;</span></th>
                 <th data-short-col="commodity" aria-sort="none">Commodity <span class="sort-arrow">&#8645;</span></th>
                 <th data-short-col="metal_confluence_rank" aria-sort="none">Metal Confluence <span class="sort-arrow">&#8645;</span></th>
-                <th data-short-col="disconnect_score" aria-sort="none">Spot vs. NI 43-101 Disconnect <span class="sort-arrow">&#8645;</span></th>
-                <th data-short-col="runway_sort" aria-sort="none">Cash Runway / Dilution Flag <span class="sort-arrow">&#8645;</span></th>
-                <th data-short-col="shortability_sort" aria-sort="none">Shortability / Margin Warning <span class="sort-arrow">&#8645;</span></th>
+                <th data-short-col="disconnect_score" data-tooltip="Spot price vs. NI 43-101 study price assumption &amp; implied P/NAV" aria-sort="none">NI 43-101 <span class="sort-arrow">&#8645;</span></th>
+                <th data-short-col="runway_sort" data-tooltip="Balance sheet cash runway &amp; &lt;9 month imminent financing risk" aria-sort="none">Cash / Runway <span class="sort-arrow">&#8645;</span></th>
+                <th data-short-col="shortability_sort" data-tooltip="Exchange tier &amp; short locate / 100%+ margin requirement warning" aria-sort="none">Margin <span class="sort-arrow">&#8645;</span></th>
                 <th data-short-col="squeeze_sort" data-tooltip="CIRO short interest &amp; Days to Cover (DTC); &gt; 5d flags squeeze trap risk" aria-sort="none">Short Interest <span class="sort-arrow">&#8645;</span></th>
                 <th data-short-col="last_close" class="num" aria-sort="none">Close <span class="sort-arrow">&#8645;</span></th>
                 <th data-short-col="daily_pct_change" class="num" aria-sort="none">Daily % <span class="sort-arrow">&#8645;</span></th>
@@ -3285,7 +3364,7 @@
         }
       });
 
-      function findRowForSymbol(symbol, yfSymbol) {
+      function findRowForSymbol(symbol, yfSymbol, preferredSide) {
         const upSym = String(symbol || "").trim().toUpperCase();
         const upYf = String(yfSymbol || "").trim().toUpperCase();
         const bare = normalizeBareTicker(upSym || upYf);
@@ -3294,6 +3373,13 @@
           const ry = String(r.yf_symbol || "").trim().toUpperCase();
           return (upSym && rt === upSym) || (upYf && ry === upYf) || (bare && normalizeBareTicker(rt) === bare);
         };
+        if (preferredSide === "short") {
+          const shortMatch = shortRows.find(matchFn);
+          if (shortMatch) return { row: shortMatch, side: "short" };
+          const longMatch = rows.find(matchFn);
+          if (longMatch) return { row: longMatch, side: "long" };
+          return null;
+        }
         const longMatch = rows.find(matchFn);
         if (longMatch) return { row: longMatch, side: "long" };
         const shortMatch = shortRows.find(matchFn);
@@ -3978,9 +4064,32 @@
         card.tabIndex = 0;
         card.setAttribute("role", "button");
         card.setAttribute("aria-label", "Inspect " + it.symbol);
+        card.title = "Click to inspect " + (it.symbol || it.yf_symbol || "ticker") + " & open Position Sizer";
+        const foundShort = findRowForSymbol(it.symbol, it.yf_symbol, "short");
         const openShortCardDrawer = () => {
-          const found = findRowForSymbol(it.symbol, it.yf_symbol);
-          if (found) openTickerDrawer(found.row, "short", null);
+          if (foundShort) {
+            openTickerDrawer(foundShort.row, foundShort.side, null);
+          } else {
+            openTickerDrawer({
+              ticker: it.symbol || it.yf_symbol,
+              yf_symbol: it.yf_symbol || it.symbol,
+              commodity: it.commodity,
+              lassonde_stage: it.lassonde_stage,
+              metal_confluence: it.metal_confluence,
+              last_close: it.close,
+              daily_pct_change: it.daily_pct_change,
+              rsi_14: it.rsi_14,
+              sma_50: it.sma_50,
+              sma_200: it.sma_200,
+              pct_vs_sma_50: it.pct_vs_sma_50,
+              fib_61_8_res: it.fib_61_8_res,
+              relative_volume: it.relative_volume,
+              p_nav: it.p_nav,
+              days_to_cover: it.days_to_cover,
+              squeeze_trap: it.squeeze_trap,
+              short_thesis: it.note,
+            }, "short", null);
+          }
         };
         card.addEventListener("click", openShortCardDrawer);
         card.addEventListener("keydown", (e) => {
@@ -3994,7 +4103,6 @@
         const row1 = makeEl("div", "short-card-row1");
         const tickerWrap = makeEl("div", "short-card-ticker-wrap");
         tickerWrap.appendChild(makeEl("span", "ticker-main", it.symbol || it.yf_symbol || ""));
-        const foundShort = findRowForSymbol(it.symbol, it.yf_symbol);
         const shortNewPill = buildNewPill(resolveNewSignals(it, foundShort ? foundShort.row : null));
         if (shortNewPill) tickerWrap.appendChild(shortNewPill);
         if (it.commodity) {
@@ -4069,103 +4177,162 @@
         ? (shortHcItems.length + " High-Conviction · " + shortTier1Items.length + " Wait for Entry · " + shortTier2Items.length + " Squeeze-Blocked")
         : "Run junior-screener to populate data/junior_short_watchlist.json";
 
+      document.getElementById("short-hc-tab-count").textContent = String(shortHcItems.length);
+      document.getElementById("short-wo-tab-count").textContent = String(shortWoItems.length);
+
+      let activeShortAlertTab = shortHcItems.length === 0 ? "watch-only" : "high-conviction";
+      let activeShortAlertFilter = "all";
+
+      const shortTabButtons = document.querySelectorAll(".tab-btn[data-short-tab]");
+      const shortAlertSignalButtons = document.querySelectorAll("#short-alerts-signal-filters .filter-btn[data-short-alert-filter]");
+      const shortAlertBaseLabels = new Map();
+      shortAlertSignalButtons.forEach((b) => shortAlertBaseLabels.set(b, b.textContent.trim()));
+
+      function matchesShortAlertFilter(it, filterKey) {
+        if (filterKey === "all") return true;
+        if (filterKey === "squeeze_blocked") return Boolean(it.squeeze_trap);
+        if (it.squeeze_trap) return false;
+        const setupType = String(it.setup_type || "");
+        if (filterKey === "wait_bounce") {
+          return /bounce|oversold/i.test(setupType) || (it.rsi_14 !== null && it.rsi_14 !== undefined && Number(it.rsi_14) <= 35);
+        }
+        if (filterKey === "testing_50") {
+          return /testing 50 sma/i.test(setupType);
+        }
+        if (filterKey === "breakdown") {
+          return /breakdown/i.test(setupType) || Boolean(it.breakdown_volume);
+        }
+        return true;
+      }
+
       function renderShortAlertBuckets() {
+        const isWatchOnly = activeShortAlertTab === "watch-only";
+        const sourceList = isWatchOnly ? shortWoItems : shortHcItems;
+
+        shortTabButtons.forEach((b) => {
+          const active = b.getAttribute("data-short-tab") === activeShortAlertTab;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+
+        shortAlertSignalButtons.forEach((b) => {
+          const fk = b.getAttribute("data-short-alert-filter");
+          const cnt = sourceList.filter((item) => matchesShortAlertFilter(item, fk)).length;
+          b.textContent = shortAlertBaseLabels.get(b) + " (" + cnt + ")";
+          b.classList.toggle("active", fk === activeShortAlertFilter);
+        });
+
+        const filtered = sourceList.filter((item) => matchesShortAlertFilter(item, activeShortAlertFilter));
+
+        document.getElementById("short-alerts-visible-count").textContent =
+          "Showing " + filtered.length + " unique ticker" + (filtered.length === 1 ? "" : "s");
+
         const emptyContainer = document.getElementById("short-empty-banners");
         const gridContainer = document.getElementById("short-alerts-grid");
+        const accWrap = document.getElementById("short-squeeze-accordion-wrap");
         emptyContainer.innerHTML = "";
         gridContainer.innerHTML = "";
+        accWrap.innerHTML = "";
 
-        if (!shortHcItems.length) {
+        if (!filtered.length) {
           const banner = makeEl("div", "empty-bucket-banner");
-          banner.appendChild(makeEl("span", "empty-bucket-title", "High-Conviction Short Setups (Weak Stock + Bearish Metal)"));
+          banner.appendChild(
+            makeEl(
+              "span",
+              "empty-bucket-title",
+              isWatchOnly
+                ? "Short Watch Only (Wait for Entry / Blocked)"
+                : "High-Conviction Short Setups (Weak Stock + Bearish Metal)"
+            )
+          );
           banner.appendChild(makeEl("span", "badge badge-neutral", "0"));
-          banner.appendChild(makeEl(
-            "span",
-            "empty-bucket-msg",
-            shortRows.length
-              ? "No Headwind + Squeeze-Clear short setups triggered today."
-              : "No short watchlist loaded yet. Run junior-screener to build data/junior_short_watchlist.json."
-          ));
-          emptyContainer.appendChild(banner);
-        } else {
-          const hcPanel = makeEl("div", "short-alert-panel hc-short");
-          const hcHeading = document.createElement("h3");
-          hcHeading.appendChild(makeEl("span", "", "High-Conviction Short Setups (Weak Stock + Bearish Metal)"));
-          hcHeading.appendChild(makeEl("span", "badge badge-red", String(shortHcItems.length)));
-          hcPanel.appendChild(hcHeading);
-
-          const hcGrid = makeEl("div", "alert-cards-grid");
-          shortHcItems.forEach((it) => hcGrid.appendChild(buildShortAlertCard(it, "hc")));
-          hcPanel.appendChild(hcGrid);
-          gridContainer.appendChild(hcPanel);
-        }
-
-        if (!shortWoItems.length) {
-          const banner = makeEl("div", "empty-bucket-banner");
-          banner.appendChild(makeEl("span", "empty-bucket-title", "Short Watch Only (Blocked / Wait for Entry)"));
-          banner.appendChild(makeEl("span", "badge badge-neutral", "0"));
-          banner.appendChild(makeEl("span", "empty-bucket-msg", "No blocked or wait-for-entry short candidates on watch today."));
+          banner.appendChild(
+            makeEl(
+              "span",
+              "empty-bucket-msg",
+              !shortRows.length
+                ? "No short watchlist loaded yet. Run junior-screener to build data/junior_short_watchlist.json."
+                : sourceList.length
+                  ? "No short alert candidates match this filter."
+                  : (isWatchOnly
+                    ? "No blocked or wait-for-entry short candidates on watch today."
+                    : "No Headwind + Squeeze-Clear short setups triggered today.")
+            )
+          );
           emptyContainer.appendChild(banner);
           return;
         }
 
-        const woPanel = makeEl("div", "short-alert-panel wo-short");
-        const woHeading = document.createElement("h3");
-        woHeading.appendChild(makeEl("span", "", "Short Watch Only (Blocked / Wait for Entry)"));
-        woHeading.appendChild(makeEl("span", "badge badge-amber", String(shortWoItems.length)));
-        woPanel.appendChild(woHeading);
+        if (isWatchOnly && activeShortAlertFilter === "all") {
+          const tier1List = filtered
+            .filter((it) => !it.squeeze_trap)
+            .slice()
+            .sort((a, b) => {
+              const rankA = a.metal_confluence === "Headwind" ? 0 : 1;
+              const rankB = b.metal_confluence === "Headwind" ? 0 : 1;
+              if (rankA !== rankB) return rankA - rankB;
+              return (b.rsi_14 ?? -1) - (a.rsi_14 ?? -1);
+            });
+          const tier2List = filtered
+            .filter((it) => Boolean(it.squeeze_trap))
+            .slice()
+            .sort((a, b) => (b.days_to_cover ?? 0) - (a.days_to_cover ?? 0));
 
-        // Tier 1: Wait for Entry / Bounce (Actionable Soon)
-        if (shortTier1Items.length) {
-          const tier1Block = makeEl("div", "short-tier-block");
-          const tier1Hdr = makeEl("div", "short-tier-header");
-          tier1Hdr.appendChild(makeEl("span", "short-tier-label", "Tier 1 — Wait for Entry / Bounce (Actionable Soon)"));
-          tier1Hdr.appendChild(makeEl("span", "badge badge-amber", String(shortTier1Items.length)));
-          tier1Block.appendChild(tier1Hdr);
+          tier1List.forEach((it) => gridContainer.appendChild(buildShortAlertCard(it, "tier1")));
 
-          const tier1Grid = makeEl("div", "alert-cards-grid");
-          shortTier1Items.forEach((it) => tier1Grid.appendChild(buildShortAlertCard(it, "tier1")));
-          tier1Block.appendChild(tier1Grid);
-          woPanel.appendChild(tier1Block);
+          if (tier2List.length) {
+            const acc = makeEl("div", "squeeze-accordion");
+            const toggleBtn = makeEl("button", "squeeze-accordion-toggle");
+            toggleBtn.type = "button";
+            toggleBtn.setAttribute("aria-expanded", "false");
+
+            const countWord = tier2List.length === 1 ? "Ticker" : "Tickers";
+            const labelSpan = makeEl("span", "", "Show " + tier2List.length + " Squeeze-Blocked " + countWord);
+            const chevronSpan = makeEl("span", "", "\u25B8");
+            toggleBtn.appendChild(labelSpan);
+            toggleBtn.appendChild(chevronSpan);
+            acc.appendChild(toggleBtn);
+
+            const accBody = makeEl("div", "squeeze-accordion-body hidden");
+            const tier2Hdr = makeEl("div", "short-tier-header");
+            tier2Hdr.appendChild(makeEl("span", "short-tier-label", "Hard Blocked (Squeeze Traps > 5d DTC)"));
+            tier2Hdr.appendChild(makeEl("span", "badge badge-squeeze", String(tier2List.length)));
+            accBody.appendChild(tier2Hdr);
+
+            const tier2Grid = makeEl("div", "alert-cards-grid");
+            tier2List.forEach((it) => tier2Grid.appendChild(buildShortAlertCard(it, "tier2")));
+            accBody.appendChild(tier2Grid);
+            acc.appendChild(accBody);
+
+            toggleBtn.addEventListener("click", () => {
+              const expanded = accBody.classList.toggle("hidden") === false;
+              toggleBtn.setAttribute("aria-expanded", String(expanded));
+              labelSpan.textContent = (expanded ? "Hide " : "Show ") + tier2List.length + " Squeeze-Blocked " + countWord;
+              chevronSpan.textContent = expanded ? "\u25BE" : "\u25B8";
+            });
+
+            accWrap.appendChild(acc);
+          }
+          return;
         }
 
-        // Tier 2: Hard Blocked (Squeeze Traps & Non-Bearish Metals) behind collapsible accordion
-        if (shortTier2Items.length) {
-          const acc = makeEl("div", "squeeze-accordion");
-          const toggleBtn = makeEl("button", "squeeze-accordion-toggle");
-          toggleBtn.type = "button";
-          toggleBtn.setAttribute("aria-expanded", "false");
-
-          const countWord = shortTier2Items.length === 1 ? "Ticker" : "Tickers";
-          const labelSpan = makeEl("span", "", "Show " + shortTier2Items.length + " Squeeze-Blocked " + countWord);
-          const chevronSpan = makeEl("span", "", "\u25B8");
-          toggleBtn.appendChild(labelSpan);
-          toggleBtn.appendChild(chevronSpan);
-          acc.appendChild(toggleBtn);
-
-          const accBody = makeEl("div", "squeeze-accordion-body hidden");
-          const tier2Hdr = makeEl("div", "short-tier-header");
-          tier2Hdr.appendChild(makeEl("span", "short-tier-label", "Tier 2 — Hard Blocked (Squeeze Traps > 5d DTC)"));
-          tier2Hdr.appendChild(makeEl("span", "badge badge-squeeze", String(shortTier2Items.length)));
-          accBody.appendChild(tier2Hdr);
-
-          const tier2Grid = makeEl("div", "alert-cards-grid");
-          shortTier2Items.forEach((it) => tier2Grid.appendChild(buildShortAlertCard(it, "tier2")));
-          accBody.appendChild(tier2Grid);
-          acc.appendChild(accBody);
-
-          toggleBtn.addEventListener("click", () => {
-            const expanded = accBody.classList.toggle("hidden") === false;
-            toggleBtn.setAttribute("aria-expanded", String(expanded));
-            labelSpan.textContent = (expanded ? "Hide " : "Show ") + shortTier2Items.length + " Squeeze-Blocked " + countWord;
-            chevronSpan.textContent = expanded ? "\u25BE" : "\u25B8";
-          });
-
-          woPanel.appendChild(acc);
-        }
-
-        gridContainer.appendChild(woPanel);
+        const variant = !isWatchOnly ? "hc" : (activeShortAlertFilter === "squeeze_blocked" ? "tier2" : "tier1");
+        filtered.forEach((it) => gridContainer.appendChild(buildShortAlertCard(it, variant)));
       }
+
+      shortTabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeShortAlertTab = btn.getAttribute("data-short-tab");
+          renderShortAlertBuckets();
+        });
+      });
+
+      shortAlertSignalButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeShortAlertFilter = btn.getAttribute("data-short-alert-filter");
+          renderShortAlertBuckets();
+        });
+      });
 
       renderShortAlertBuckets();
 
@@ -4473,7 +4640,9 @@
 
           // 2. Commodity
           const tdComm = document.createElement("td");
-          tdComm.appendChild(makeEl("span", "val-text val-blue", r.commodity));
+          const shortCommEl = makeEl("span", "val-text val-blue short-comm-text", r.commodity);
+          shortCommEl.title = r.commodity;
+          tdComm.appendChild(shortCommEl);
           tr.appendChild(tdComm);
 
           // 3. Metal Confluence (Headwind gets warning pill; neutral/mixed gets quiet text)
@@ -4489,7 +4658,7 @@
           tdConf.appendChild(confEl);
           tr.appendChild(tdConf);
 
-          // 4. Spot vs. NI 43-101 Disconnect
+          // 4. NI 43-101
           const tdDisc = document.createElement("td");
           const discWrap = makeEl("div", "cell-stack");
           if (r.model_disconnect) {
@@ -4498,13 +4667,13 @@
             discWrap.appendChild(makeEl("span", "status-quiet", "Aligned / N/A"));
           }
           const pnavTxt = r.p_nav !== null ? ("P/NAV " + Number(r.p_nav).toFixed(2) + "x") : "Pre-PEA / No Study";
-          const discSub = makeEl("span", "ticker-sub", pnavTxt);
+          const discSub = makeEl("span", "ticker-sub short-disc-sub", pnavTxt);
           if (r.npv_assumptions) discWrap.title = r.npv_assumptions;
           discWrap.appendChild(discSub);
           tdDisc.appendChild(discWrap);
           tr.appendChild(tdDisc);
 
-          // 5. Cash Runway / Dilution Flag
+          // 5. Cash / Runway
           const tdFin = document.createElement("td");
           const finWrap = makeEl("div", "cell-stack");
           if (r.imminent_financing_risk) {
@@ -4521,14 +4690,14 @@
           tdFin.appendChild(finWrap);
           tr.appendChild(tdFin);
 
-          // 6. Shortability / Margin Warning
+          // 6. Margin
           const tdShortable = document.createElement("td");
           const shEl = r.high_margin_htb_warning
-            ? makeEl("span", "badge badge-amber", r.shortability_label)
-            : makeEl("span", "status-quiet", r.shortability_label);
+            ? makeEl("span", "badge badge-amber short-margin-text", r.shortability_label)
+            : makeEl("span", "status-quiet short-margin-text", r.shortability_label);
           shEl.title = r.high_margin_htb_warning
-            ? "TSXV/CSE or < C$2.00: elevated 100%+ margin & HTB locate risk"
-            : "TSX / US dual-listed liquid shortability tier";
+            ? (r.shortability_label + " — TSXV/CSE or < C$2.00: elevated 100%+ margin & HTB locate risk")
+            : (r.shortability_label + " — TSX / US dual-listed liquid shortability tier");
           tdShortable.appendChild(shEl);
           tr.appendChild(tdShortable);
 
@@ -4827,10 +4996,31 @@
           card.tabIndex = 0;
           card.setAttribute("role", "button");
           card.setAttribute("aria-label", "Inspect " + rec.symbol);
+          card.title = "Click to inspect " + (rec.symbol || rec.yf_symbol || "ticker") + " & open Position Sizer";
 
           const openCardDrawer = () => {
-            const found = findRowForSymbol(rec.symbol, rec.yf_symbol);
-            if (found) openTickerDrawer(found.row, found.side, null);
+            const found = findRowForSymbol(rec.symbol, rec.yf_symbol, "long");
+            if (found) {
+              openTickerDrawer(found.row, found.side, null);
+            } else {
+              openTickerDrawer({
+                ticker: rec.symbol || rec.yf_symbol,
+                yf_symbol: rec.yf_symbol || rec.symbol,
+                commodity: rec.commodity,
+                lassonde_stage: rec.lassonde_stage,
+                metal_confluence: rec.metal_confluence,
+                last_close: rec.close,
+                daily_pct_change: rec.daily_pct_change,
+                five_day_pct_change: rec.five_day_pct_change,
+                rsi_14: rec.rsi_14,
+                sma_50: rec.sma_50,
+                pct_vs_sma_50: rec.pct_vs_sma_50,
+                fib_61_8: rec.fib_61_8,
+                relative_volume: rec.relative_volume,
+                p_nav: rec.p_nav,
+                key_catalyst: (rec.notes || []).join(" "),
+              }, "long", null);
+            }
           };
           card.addEventListener("click", openCardDrawer);
           card.addEventListener("keydown", (e) => {
