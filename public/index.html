@@ -1765,8 +1765,8 @@
       <div class="nav-links" aria-label="Section quick jumps">
         <a href="#macro" class="nav-link" data-jump="macro">Macro</a>
         <a href="#metal-matrix" class="nav-link" data-jump="metal-matrix">Metals</a>
-        <a href="#long-watchlist" id="nav-watchlist-link" class="nav-link" data-jump="watchlist">Watchlist</a>
         <a href="#long-alerts" id="nav-alerts-link" class="nav-link" data-jump="alerts">Alerts</a>
+        <a href="#long-watchlist" id="nav-watchlist-link" class="nav-link" data-jump="watchlist">Watchlist</a>
         <a href="#filings" class="nav-link" data-jump="filings">Filings</a>
       </div>
       <div class="sticky-nav-controls">
@@ -1820,6 +1820,35 @@
     </section>
 
     <div id="mode-long-view" class="mode-view" role="tabpanel">
+    <section id="long-alerts" class="panel" aria-label="Swing and Catalyst Alerts">
+      <h2 class="section-title">Swing &amp; Catalyst Alerts</h2>
+
+      <div class="tab-bar" role="tablist" aria-label="Setup Conviction Tabs">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn hc-tab active" data-tab="high-conviction">
+          <span>High-Conviction Setups (Stock + Metal Aligned)</span>
+          <span id="hc-tab-count" class="badge badge-green">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn wo-tab" data-tab="watch-only">
+          <span>Watch Only (Metal Mixed / Headwind)</span>
+          <span id="wo-tab-count" class="badge badge-amber">0</span>
+        </button>
+      </div>
+
+      <div class="alerts-controls-row">
+        <div id="alerts-signal-filters" class="filter-group" role="group" aria-label="Alert signal filters">
+          <button type="button" class="filter-btn active" data-alert-filter="all">All</button>
+          <button type="button" class="filter-btn" data-alert-filter="oversold">Oversold</button>
+          <button type="button" class="filter-btn" data-alert-filter="volume_spike">Volume Spikes</button>
+          <button type="button" class="filter-btn" data-alert-filter="overbought">Overbought</button>
+          <button type="button" class="filter-btn" data-alert-filter="catalyst">Catalyst</button>
+        </div>
+        <span id="alerts-visible-count" class="ticker-sub"></span>
+      </div>
+
+      <div id="unified-alerts-empty" class="empty-banners-stack"></div>
+      <div id="unified-alerts-grid" class="alert-cards-grid"></div>
+    </section>
+
     <section id="long-watchlist" class="panel" aria-label="Junior Watchlist Fundamentals and Technicals">
       <h2 class="section-title">
         <span>Junior Mining Watchlist (Fundamentals + Technicals)</span>
@@ -1891,35 +1920,6 @@
           <tbody id="watchlist-tbody"></tbody>
         </table>
       </div>
-    </section>
-
-    <section id="long-alerts" class="panel" aria-label="Swing and Catalyst Alerts">
-      <h2 class="section-title">Swing &amp; Catalyst Alerts</h2>
-
-      <div class="tab-bar" role="tablist" aria-label="Setup Conviction Tabs">
-        <button type="button" role="tab" aria-selected="true" class="tab-btn hc-tab active" data-tab="high-conviction">
-          <span>High-Conviction Setups (Stock + Metal Aligned)</span>
-          <span id="hc-tab-count" class="badge badge-green">0</span>
-        </button>
-        <button type="button" role="tab" aria-selected="false" class="tab-btn wo-tab" data-tab="watch-only">
-          <span>Watch Only (Metal Mixed / Headwind)</span>
-          <span id="wo-tab-count" class="badge badge-amber">0</span>
-        </button>
-      </div>
-
-      <div class="alerts-controls-row">
-        <div id="alerts-signal-filters" class="filter-group" role="group" aria-label="Alert signal filters">
-          <button type="button" class="filter-btn active" data-alert-filter="all">All</button>
-          <button type="button" class="filter-btn" data-alert-filter="oversold">Oversold</button>
-          <button type="button" class="filter-btn" data-alert-filter="volume_spike">Volume Spikes</button>
-          <button type="button" class="filter-btn" data-alert-filter="overbought">Overbought</button>
-          <button type="button" class="filter-btn" data-alert-filter="catalyst">Catalyst</button>
-        </div>
-        <span id="alerts-visible-count" class="ticker-sub"></span>
-      </div>
-
-      <div id="unified-alerts-empty" class="empty-banners-stack"></div>
-      <div id="unified-alerts-grid" class="alert-cards-grid"></div>
     </section>
     </div>
 
