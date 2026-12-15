@@ -4319,7 +4319,7 @@
 
     .drawer-lw-box {
       width: 100%;
-      height: 310px;
+      height: 340px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-hairline);
@@ -4846,7 +4846,7 @@
         <div class="search-row">
           <input id="search-input" class="search-input" type="search" placeholder="Search ticker, commodity, metal confluence, jurisdiction, or catalyst..." aria-label="Search junior watchlist" />
           <div class="search-actions">
-            <button type="button" id="long-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tradeable (0)</button>
+            <button type="button" id="long-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Tradeable (0)</button>
             <button type="button" id="high-conviction-toggle" class="filter-btn conviction-btn" aria-pressed="false">High-Conviction Only (Strong Metal Tailwind)</button>
             <button type="button" id="tax-loss-sniper-toggle" class="filter-btn sniper-filter-btn adv-filter-ctrl" aria-pressed="false">Tax-Loss Sniper (0)</button>
             <button type="button" id="ma-targets-toggle" class="filter-btn ma-filter-btn adv-filter-ctrl" aria-pressed="false">M&amp;A Targets (0)</button>
@@ -4977,7 +4977,7 @@
           <div class="search-row">
             <input id="short-search-input" class="search-input" type="search" placeholder="Search short ticker, commodity, metal confluence, dilution risk, or CIRO / squeeze note..." aria-label="Search short watchlist" />
             <div class="search-actions">
-              <button type="button" id="short-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tradeable (0)</button>
+              <button type="button" id="short-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Tradeable (0)</button>
               <button type="button" id="short-starred-toggle" class="filter-btn star-filter-btn" aria-pressed="false">&#9733; Starred Only (0)</button>
               <button type="button" id="short-more-filters-btn" class="filter-btn more-filters-btn" aria-expanded="false">More Filters &#9662;</button>
               <button type="button" id="short-copy-tv-btn" class="copy-tv-btn">Copy to TradingView</button>
@@ -5645,40 +5645,64 @@
           return {
             score: 0,
             status: "NO_TRADE",
-            c1_metal: { passed: false, label: "Metal", reason: "Unverified" },
-            c2_fundamental: { passed: false, label: "Fund", reason: "Unverified" },
-            c3_technical: { passed: false, label: "Tech", reason: "Unverified" },
-            missing: ["Metal", "Fund", "Tech"],
+            tc1_location: { passed: false, name: "Level", label: "Unverified", level: null },
+            tc2_momentum: { passed: false, name: "RSI", label: "Unverified", level: null },
+            tc3_volume: { passed: false, name: "Vol", label: "Unverified", level: null },
+            missing: ["Level", "RSI", "Vol"],
           };
         }
-        const c = row.confluences;
-        if (c && typeof c === "object" && c.c1_metal && c.c2_fundamental && c.c3_technical) {
+        const c = row.tech_confluences;
+        if (c && typeof c === "object" && c.tc1_location && c.tc2_momentum && c.tc3_volume) {
           const score = Number.isFinite(Number(c.score))
             ? Number(c.score)
-            : (Number(Boolean(c.c1_metal.passed)) + Number(Boolean(c.c2_fundamental.passed)) + Number(Boolean(c.c3_technical.passed)));
+            : (Number(Boolean(c.tc1_location.passed)) + Number(Boolean(c.tc2_momentum.passed)) + Number(Boolean(c.tc3_volume.passed)));
           const status = c.status || row.trade_status || (score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE");
           return {
             score,
             status,
-            c1_metal: c.c1_metal,
-            c2_fundamental: c.c2_fundamental,
-            c3_technical: c.c3_technical,
+            tc1_location: c.tc1_location,
+            tc2_momentum: c.tc2_momentum,
+            tc3_volume: c.tc3_volume,
             missing: Array.isArray(c.missing) ? c.missing : [],
           };
         }
         const isShort = side === "short" || row.side === "short";
-        const confStr = String(row.metal_confluence || "Unverified");
-        const c1Pass = isShort ? (confStr === "Headwind") : (confStr === "Strong Tailwind" || Boolean(row.rs_breakout));
-        const c2Pass = isShort ? (Boolean(row.model_disconnect) && !Boolean(row.squeeze_trap)) : (Number(row.cash_runway_months || 0) >= 12 && !Boolean(row.unlock_warning));
+        const close = Number(row.last_close !== undefined && row.last_close !== null ? row.last_close : row.close);
+        const sma50 = Number(row.sma_50);
+        const fib = Number(isShort ? row.fib_61_8_res : row.fib_61_8);
+        const nearSma = Number.isFinite(close) && Number.isFinite(sma50) && sma50 > 0 && Math.abs((close - sma50) / sma50) * 100 <= 5;
+        const nearFib = Number.isFinite(close) && Number.isFinite(fib) && fib > 0 && Math.abs((close - fib) / fib) * 100 <= 5;
+        const tc1Pass = nearFib || nearSma;
         const rsi = Number(row.rsi_14);
-        const c3Pass = isShort ? (Number.isFinite(rsi) && rsi >= 68) : (Number.isFinite(rsi) && rsi <= 35);
-        const score = Number(c1Pass) + Number(c2Pass) + Number(c3Pass);
+        const tc2Pass = isShort
+          ? ((Number.isFinite(rsi) && rsi >= 68) || (Number.isFinite(close) && Number.isFinite(sma50) && close < sma50 && Number.isFinite(rsi) && rsi > 35))
+          : (Number.isFinite(rsi) && rsi <= 35);
+        const rvol = Number(row.relative_volume);
+        const tc3Pass = isShort
+          ? (Number.isFinite(rvol) && rvol >= 1.8 && Number(row.daily_pct_change || 0) < 0)
+          : ((Number.isFinite(rvol) && rvol >= 1.8 && Number(row.daily_pct_change || 0) >= 0) || Boolean(row.rs_breakout));
+        const score = Number(tc1Pass) + Number(tc2Pass) + Number(tc3Pass);
         return {
           score,
           status: score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE",
-          c1_metal: { passed: c1Pass, label: "Metal", reason: (row.commodity || "Metal") + ": " + confStr },
-          c2_fundamental: { passed: c2Pass, label: "Fund", reason: c2Pass ? "Fundamental gate passed" : "Fundamental gate missing" },
-          c3_technical: { passed: c3Pass, label: "Tech", reason: Number.isFinite(rsi) ? ("RSI " + rsi.toFixed(1)) : "No tech trigger" },
+          tc1_location: {
+            passed: tc1Pass,
+            name: "Level",
+            label: nearFib ? ("At 61.8% Fib (" + fmtCompactPlanPrice(fib) + ")") : nearSma ? ("At 50 SMA (" + fmtCompactPlanPrice(sma50) + ")") : "Away from level",
+            level: nearFib ? fib : (Number.isFinite(sma50) ? sma50 : null),
+          },
+          tc2_momentum: {
+            passed: tc2Pass,
+            name: "RSI",
+            label: Number.isFinite(rsi) ? ("RSI " + rsi.toFixed(1)) : "RSI N/A",
+            level: Number.isFinite(rsi) ? rsi : null,
+          },
+          tc3_volume: {
+            passed: tc3Pass,
+            name: "Vol",
+            label: Number.isFinite(rvol) ? (rvol.toFixed(2) + "x Vol") : "Vol N/A",
+            level: Number.isFinite(rvol) ? rvol : null,
+          },
           missing: [],
         };
       }
@@ -5687,14 +5711,14 @@
         const g = getRowConfluences(rowOrItem, side);
         const strip = makeEl("div", "alert-conf-strip");
         const items = [
-          { label: "Metal", p: g.c1_metal },
-          { label: "Fund", p: g.c2_fundamental },
-          { label: "Tech", p: g.c3_technical },
+          { label: "Level", p: g.tc1_location },
+          { label: "RSI", p: g.tc2_momentum },
+          { label: "Vol", p: g.tc3_volume },
         ];
         items.forEach((it) => {
           const passed = Boolean(it.p && it.p.passed);
           const pill = makeEl("span", passed ? "conf-pill pass" : "conf-pill miss", (passed ? "\u2713 " : "\u2715 ") + it.label);
-          pill.title = it.label + ": " + ((it.p && it.p.reason) || (passed ? "Passed" : "Missing"));
+          pill.title = it.label + ": " + ((it.p && it.p.label) || (passed ? "Passed" : "Missing"));
           strip.appendChild(pill);
         });
         const tagCls = g.score === 3 ? "conf-score-tag gate-3" : g.score === 2 ? "conf-score-tag gate-2" : "conf-score-tag gate-low";
@@ -5780,6 +5804,8 @@
         let renderSeq = 0;
         let lwChart = null;
         let lwSeries = null;
+        let lwSmaSeries = null;
+        let lwVolSeries = null;
         let lwMarkers = null;
         let lwResizeObs = null;
         let activePriceLines = [];
@@ -5787,26 +5813,12 @@
         const confGate = getRowConfluences(row, side);
         const isTradeable = confGate.score === 3;
 
-        const pickTechRefLine = () => {
-          const closePx = Number(row.last_close !== undefined && row.last_close !== null ? row.last_close : row.close);
-          const candidates = [];
-          const pushCand = (val, lbl) => {
-            const n = Number(val);
-            if (Number.isFinite(n) && n > 0) {
-              const dist = Number.isFinite(closePx) && closePx > 0 ? Math.abs(n - closePx) : n;
-              candidates.push({ price: n, title: lbl, dist });
-            }
-          };
-          if (side === "short") {
-            pushCand(row.sma_50, "50 SMA");
-            pushCand(row.fib_61_8_res, "61.8% Fib Res");
-          } else {
-            pushCand(row.fib_61_8, "61.8% Fib");
-            pushCand(row.sma_50, "50 SMA");
+        const pickFibRefLine = () => {
+          const val = side === "short" ? Number(row.fib_61_8_res) : Number(row.fib_61_8);
+          if (Number.isFinite(val) && val > 0) {
+            return { price: val, title: side === "short" ? "61.8% Fib Res" : "61.8% Fib" };
           }
-          if (!candidates.length) return null;
-          candidates.sort((a, b) => a.dist - b.dist);
-          return candidates[0];
+          return null;
         };
 
         const syncLegend = (plan) => {
@@ -5835,6 +5847,8 @@
           lwMarkers = null;
           activePriceLines = [];
           lwSeries = null;
+          lwSmaSeries = null;
+          lwVolSeries = null;
           if (lwChart) {
             try { lwChart.remove(); } catch (err) {}
             lwChart = null;
@@ -5848,17 +5862,17 @@
           });
           activePriceLines = [];
 
-          const techRef = pickTechRefLine();
-          if (techRef) {
+          const fibRef = pickFibRefLine();
+          if (fibRef) {
             try {
               activePriceLines.push(
                 lwSeries.createPriceLine({
-                  price: techRef.price,
-                  color: "rgba(148, 163, 184, 0.58)",
+                  price: fibRef.price,
+                  color: "rgba(148, 163, 184, 0.65)",
                   lineWidth: 1,
                   lineStyle: 1,
                   axisLabelVisible: true,
-                  title: techRef.title,
+                  title: fibRef.title,
                 })
               );
             } catch (err) {}
@@ -5953,7 +5967,15 @@
               const c = Number(b.close);
               if (!Number.isFinite(o) || !Number.isFinite(h) || !Number.isFinite(l) || !Number.isFinite(c)) return;
               seenDates.add(b.time);
-              cleanBars.push({ time: String(b.time), open: o, high: h, low: l, close: c });
+              const volRaw = Number(b.volume);
+              cleanBars.push({
+                time: String(b.time),
+                open: o,
+                high: h,
+                low: l,
+                close: c,
+                volume: (Number.isFinite(volRaw) && volRaw >= 0) ? volRaw : 0,
+              });
             });
 
           if (!cleanBars.length) {
@@ -5977,15 +5999,15 @@
           hudHead.appendChild(makeEl("span", statusCls, statusLabel));
           hud.appendChild(hudHead);
           [
-            { num: "1. Metal:", p: confGate.c1_metal },
-            { num: "2. Fund:", p: confGate.c2_fundamental },
-            { num: "3. Tech:", p: confGate.c3_technical },
+            { num: "1. Level:", p: confGate.tc1_location },
+            { num: "2. RSI:", p: confGate.tc2_momentum },
+            { num: "3. Vol:", p: confGate.tc3_volume },
           ].forEach((item) => {
             const passed = Boolean(item.p && item.p.passed);
             const rEl = makeEl("div", "hud-row");
             rEl.appendChild(makeEl("span", passed ? "hud-mark pass" : "hud-mark miss", passed ? "\u2713" : "\u2715"));
             rEl.appendChild(makeEl("span", "hud-lbl", item.num));
-            rEl.appendChild(makeEl("span", "hud-reason", (item.p && item.p.reason) || (passed ? "Confirmed" : "Missing")));
+            rEl.appendChild(makeEl("span", "hud-reason", (item.p && item.p.label) || (passed ? "Confirmed" : "Missing")));
             hud.appendChild(rEl);
           });
           lwBox.appendChild(hud);
@@ -6005,7 +6027,7 @@
 
             lwChart = LWC.createChart(lwBox, {
               width: Math.max(lwBox.clientWidth || 460, 260),
-              height: 310,
+              height: 340,
               layout: {
                 background: { type: LWC.ColorType ? LWC.ColorType.Solid : "solid", color: pal.bg },
                 textColor: pal.text,
@@ -6022,7 +6044,7 @@
               },
               rightPriceScale: {
                 borderColor: pal.border,
-                scaleMargins: { top: 0.14, bottom: 0.08 },
+                scaleMargins: { top: 0.16, bottom: 0.23 },
               },
               timeScale: {
                 borderColor: pal.border,
@@ -6048,8 +6070,10 @@
                 const lvls = [currentPlan.stop_loss, currentPlan.entry, currentPlan.tp1, currentPlan.tp2]
                   .map((v) => Number(v))
                   .filter((v) => Number.isFinite(v) && v > 0);
-                const techRef = pickTechRefLine();
-                if (techRef && Number.isFinite(techRef.price)) lvls.push(techRef.price);
+                const fibRef = pickFibRefLine();
+                if (fibRef && Number.isFinite(fibRef.price)) lvls.push(fibRef.price);
+                const smaVal = Number(row.sma_50);
+                if (Number.isFinite(smaVal) && smaVal > 0) lvls.push(smaVal);
                 if (!lvls.length) return res;
                 let minV = Math.min(res.priceRange.minValue, ...lvls);
                 let maxV = Math.max(res.priceRange.maxValue, ...lvls);
@@ -6063,7 +6087,66 @@
               },
             });
 
-            lwSeries.setData(cleanBars);
+            lwSeries.setData(cleanBars.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close })));
+
+            // Confluence 1: 50 SMA line series (or flat reference if <50 bars)
+            if (LWC.LineSeries) {
+              const smaPts = [];
+              if (cleanBars.length >= 50) {
+                let runSum = 0;
+                for (let i = 0; i < cleanBars.length; i += 1) {
+                  runSum += cleanBars[i].close;
+                  if (i >= 50) runSum -= cleanBars[i - 50].close;
+                  if (i >= 49) {
+                    smaPts.push({ time: cleanBars[i].time, value: runSum / 50 });
+                  }
+                }
+              } else if (Number.isFinite(Number(row.sma_50)) && Number(row.sma_50) > 0) {
+                const flatSma = Number(row.sma_50);
+                cleanBars.forEach((b) => smaPts.push({ time: b.time, value: flatSma }));
+              }
+              if (smaPts.length) {
+                lwSmaSeries = lwChart.addSeries(LWC.LineSeries, {
+                  color: "#38bdf8",
+                  lineWidth: 1,
+                  priceLineVisible: false,
+                  lastValueVisible: true,
+                  crosshairMarkerVisible: false,
+                  title: "50 SMA",
+                });
+                lwSmaSeries.setData(smaPts);
+              }
+            }
+
+            // Confluence 3: Bottom Volume Histogram (RelVol >= 1.8x highlighted)
+            if (LWC.HistogramSeries) {
+              const fallbackAvgVol = Number(row.avg_volume_20d);
+              const volData = cleanBars.map((b, idx) => {
+                let avgV = fallbackAvgVol;
+                if (idx >= 5) {
+                  const win = cleanBars.slice(Math.max(0, idx - 20), idx);
+                  const sumV = win.reduce((acc, item) => acc + item.volume, 0);
+                  if (sumV > 0) avgV = sumV / win.length;
+                }
+                const isSpike = Number.isFinite(avgV) && avgV > 0 && (b.volume / avgV) >= 1.8;
+                const isUp = b.close >= b.open;
+                const col = isSpike
+                  ? (isUp ? "rgba(16, 185, 129, 0.90)" : "rgba(244, 63, 94, 0.90)")
+                  : (isUp ? "rgba(16, 185, 129, 0.22)" : "rgba(244, 63, 94, 0.22)");
+                return { time: b.time, value: b.volume, color: col };
+              });
+              lwVolSeries = lwChart.addSeries(LWC.HistogramSeries, {
+                priceFormat: { type: "volume" },
+                priceScaleId: "",
+                lastValueVisible: false,
+                priceLineVisible: false,
+              });
+              lwVolSeries.priceScale().applyOptions({
+                scaleMargins: { top: 0.80, bottom: 0 },
+              });
+              lwVolSeries.setData(volData);
+            }
+
             applyPriceLines(currentPlan);
             if (isTradeable && cleanBars.length && typeof LWC.createSeriesMarkers === "function") {
               try {
@@ -6909,6 +6992,15 @@
         const tp1Val = resolved ? fmtPineNum(resolved.tp1, "1.15") : "1.15";
         const tp2Val = resolved ? fmtPineNum(resolved.tp2, "1.30") : "1.30";
 
+        const rawFib = isShort ? Number(row.fib_61_8_res) : Number(row.fib_61_8);
+        const hasFib = Number.isFinite(rawFib) && rawFib > 0;
+        const fibLines = hasFib
+          ? [
+              "fib618     = input.float(" + fmtPineNum(rawFib, "1.00") + ', "' + (isShort ? "61.8% Fib Res" : "61.8% Fib") + '", step=0.01)',
+              'hFib       = hline(fib618, "' + (isShort ? "61.8% Fib Res" : "61.8% Fib") + '", color=color.new(#94a3b8, 35), linestyle=hline.style_dotted, linewidth=1)',
+            ]
+          : [];
+
         const g = getRowConfluences(row, side);
         const isTradeable = g.score === 3;
         const gateText = g.score === 3 ? "3/3 TRADEABLE" : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE");
@@ -6920,7 +7012,7 @@
         const fmtCellRow = (idx, label, pObj) => {
           const ok = Boolean(pObj && pObj.passed);
           const col = ok ? "#10b981" : "#f43f5e";
-          const txt = cleanPineStr((ok ? "\u2713 " : "\u2715 ") + ((pObj && pObj.reason) || (ok ? "Passed" : "Missing")));
+          const txt = cleanPineStr((ok ? "\u2713 " : "\u2715 ") + ((pObj && pObj.label) || (ok ? "Passed" : "Missing")));
           return [
             '    table.cell(hud, 0, ' + idx + ', "' + label + '", text_color=color.new(#cbd5e1, 0), text_size=size.small, text_halign=text.align_left)',
             '    table.cell(hud, 1, ' + idx + ', "' + txt + '", text_color=' + col + ', text_size=size.small, text_halign=text.align_right)',
@@ -6935,7 +7027,9 @@
           "stopPrice  = input.float(" + slVal + ', "Stop Loss", step=0.01)',
           "tp1Price   = input.float(" + tp1Val + ', "TP1 (1.5R)", step=0.01)',
           "tp2Price   = input.float(" + tp2Val + ', "TP2 (3.0R)", step=0.01)',
+          ...fibLines,
           "",
+          'plot(ta.sma(close, 50), "50 SMA", color=color.new(#38bdf8, 15), linewidth=1)',
           'hTp2   = hline(tp2Price,   "TP2 (3.0R)' + pfx + '", color=color.new(#10b981, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
           'hTp1   = hline(tp1Price,   "TP1 (1.5R)' + pfx + '", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
           'hEntry = hline(entryPrice, "Entry' + pfx + '",      color=color.new(#e2e8f0, 0),  linestyle=' + lineStyleSolid + ", linewidth=1)",
@@ -6947,11 +7041,11 @@
           "",
           "var table hud = table.new(position.top_right, 2, 4, bgcolor=color.new(#0f172a, 14), border_width=1, border_color=color.new(#94a3b8, 65))",
           "if barstate.islast",
-          '    table.cell(hud, 0, 0, "3-CONFLUENCE", text_color=color.new(#94a3b8, 0), text_size=size.small, text_halign=text.align_left)',
+          '    table.cell(hud, 0, 0, "3-TECH GATE", text_color=color.new(#94a3b8, 0), text_size=size.small, text_halign=text.align_left)',
           '    table.cell(hud, 1, 0, "' + gateText + '", text_color=' + gateCol + ', text_size=size.small, text_halign=text.align_right)',
-          ...fmtCellRow(1, "1. Metal", g.c1_metal),
-          ...fmtCellRow(2, "2. Fund", g.c2_fundamental),
-          ...fmtCellRow(3, "3. Tech", g.c3_technical),
+          ...fmtCellRow(1, "1. Level", g.tc1_location),
+          ...fmtCellRow(2, "2. RSI", g.tc2_momentum),
+          ...fmtCellRow(3, "3. Vol", g.tc3_volume),
         ].join("\n");
       }
 
@@ -8538,8 +8632,8 @@
 
       const longTradeableCount = rows.filter((r) => getRowConfluences(r, "long").score === 3).length;
       if (longTradeableToggle) {
-        longTradeableToggle.textContent = "3/3 Tradeable (" + longTradeableCount + ")";
-        longTradeableToggle.title = "Filter to setups passing all 3 confluences (Metal + Fundamental + Technical)";
+        longTradeableToggle.textContent = "3/3 Tech Tradeable (" + longTradeableCount + ")";
+        longTradeableToggle.title = "Filter to Long setups passing all 3 technical confluences (Level + RSI + Vol/RS)";
         longTradeableToggle.addEventListener("click", () => {
           longTradeableOnly = !longTradeableOnly;
           activePresetId = "";
@@ -8958,9 +9052,9 @@
           const longGateCls = longGate.score === 3 ? "gate-mini-pill gate-3" : longGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
           const longGatePill = makeEl("span", longGateCls, longGate.score + "/3");
           longGatePill.title = [
-            "1. Metal: " + longGate.c1_metal.reason,
-            "2. Fund: " + longGate.c2_fundamental.reason,
-            "3. Tech: " + longGate.c3_technical.reason,
+            "1. Level: " + longGate.tc1_location.label,
+            "2. RSI: " + longGate.tc2_momentum.label,
+            "3. Vol: " + longGate.tc3_volume.label,
           ].join(" | ");
           alphaStack.appendChild(longGatePill);
           tdAlpha.appendChild(alphaStack);
@@ -9588,8 +9682,8 @@
 
       const shortTradeableCount = shortRows.filter((r) => getRowConfluences(r, "short").score === 3).length;
       if (shortTradeableToggle) {
-        shortTradeableToggle.textContent = "3/3 Tradeable (" + shortTradeableCount + ")";
-        shortTradeableToggle.title = "Filter to Short setups passing all 3 confluences (Headwind + Fundamental/Squeeze-Clear + Bearish Tech)";
+        shortTradeableToggle.textContent = "3/3 Tech Tradeable (" + shortTradeableCount + ")";
+        shortTradeableToggle.title = "Filter to Short setups passing all 3 technical confluences (Level + Bearish RSI + Breakdown Vol)";
         shortTradeableToggle.addEventListener("click", () => {
           shortTradeableOnly = !shortTradeableOnly;
           shortTradeableToggle.classList.toggle("active", shortTradeableOnly);
@@ -9830,9 +9924,9 @@
           const shortGateCls = shortGate.score === 3 ? "gate-mini-pill gate-3" : shortGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
           const shortGatePill = makeEl("span", shortGateCls, shortGate.score + "/3");
           shortGatePill.title = [
-            "1. Metal: " + shortGate.c1_metal.reason,
-            "2. Fund: " + shortGate.c2_fundamental.reason,
-            "3. Tech: " + shortGate.c3_technical.reason,
+            "1. Level: " + shortGate.tc1_location.label,
+            "2. RSI: " + shortGate.tc2_momentum.label,
+            "3. Vol: " + shortGate.tc3_volume.label,
           ].join(" | ");
           alphaStack.appendChild(shortGatePill);
           tdAlpha.appendChild(alphaStack);
