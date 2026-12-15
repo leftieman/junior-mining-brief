@@ -1,0 +1,5964 @@
+{
+  "generated_at": "2026-12-15T13:25:13-05:00",
+  "version": "v14",
+  "config": {
+    "history_period": "3y",
+    "entry_execution": "Next bar (t+1) Open",
+    "cooldown_trading_days": 15,
+    "max_hold_days": 60,
+    "initial_stop": "2.0 * ATR(14), capped at 15% risk",
+    "partial_take_profit": "50% at 1.5R -> SL moved to Break-Even (0R)",
+    "runner_exit": "Remaining 50% at 3.0R, 20 SMA Close cross, or Day 60",
+    "slippage_tiers_cad": ">=500K: 25bps | 100K-500K: 75bps | <100K: 150bps per side",
+    "short_borrow_annual_pct": 8.0,
+    "monte_carlo_runs": 1000,
+    "monte_carlo_seed": 42,
+    "risk_per_trade_pct": 1.0,
+    "oos_split": "65% In-Sample / 35% Out-of-Sample",
+    "regime_proxy": "^GSPTSE",
+    "regime_rule": "Bull > +1.5% 200 SMA | Sideways +- 1.5% | Bear < -1.5%"
+  },
+  "universe": {
+    "tickers_total": 38,
+    "tickers_processed": 38,
+    "tickers_skipped": [],
+    "metal_proxies_loaded": [
+      "GC=F",
+      "HG=F",
+      "LIT",
+      "NTR",
+      "REMX",
+      "SI=F",
+      "URNM"
+    ],
+    "total_logged_trades": 751
+  },
+  "benchmark": {
+    "symbol": "^GSPTSE",
+    "name": "S&P/TSX Composite Index",
+    "total_return_pct": 63.59
+  },
+  "combined": {
+    "key": "combined",
+    "label": "Combined Portfolio (All 5 Setups, 1% Risk / Trade)",
+    "short_name": "Combined Portfolio",
+    "side": "mixed",
+    "sample_size": 751,
+    "n": 751,
+    "low_sample_warning": false,
+    "win_rate": 46.7,
+    "win_rate_pct": 46.7,
+    "gross_win_rate_pct": 46.9,
+    "profit_factor": 1.14,
+    "gross_profit_factor": 1.38,
+    "expectancy_r": 0.08,
+    "gross_expectancy_r": 0.193,
+    "payoff_ratio": 1.3,
+    "avg_days_held": 16.2,
+    "avg_net_return_pct": 1.0,
+    "avg_gross_return_pct": 2.29,
+    "median_net_return_pct": -5.77,
+    "total_strategy_return_pct": 70.94,
+    "max_drawdown_pct": 53.66,
+    "sharpe_ratio": 0.98,
+    "sortino_ratio": 1.61,
+    "profit_factor_ex_top3": 1.12,
+    "expectancy_ex_top3": 0.07,
+    "robustness_flag": "Outlier-Dependent",
+    "oos_validation": {
+      "in_sample": {
+        "n": 488,
+        "win_rate_pct": 50.8,
+        "expectancy_r": 0.18,
+        "profit_factor": 1.32,
+        "payoff_ratio": 1.28
+      },
+      "out_of_sample": {
+        "n": 263,
+        "win_rate_pct": 39.2,
+        "expectancy_r": -0.106,
+        "profit_factor": 0.81,
+        "payoff_ratio": 1.26
+      },
+      "oos_retention_pct": -58.9
+    },
+    "regime_matrix": {
+      "Bull": {
+        "n": 661,
+        "win_rate_pct": 46.3,
+        "expectancy_r": 0.067,
+        "profit_factor": 1.11,
+        "payoff_ratio": 1.29
+      },
+      "Sideways": {
+        "n": 57,
+        "win_rate_pct": 36.8,
+        "expectancy_r": -0.165,
+        "profit_factor": 0.5,
+        "payoff_ratio": 0.86
+      },
+      "Bear": {
+        "n": 33,
+        "win_rate_pct": 72.7,
+        "expectancy_r": 0.762,
+        "profit_factor": 4.01,
+        "payoff_ratio": 1.5
+      }
+    },
+    "mc_dd95": 36.09,
+    "mc_p5_return": -2.97,
+    "mc_median_return": 68.57,
+    "quarter_kelly_risk_pct": 1.43,
+    "exit_reason_counts": {
+      "SL Hit": 372,
+      "20 SMA Trail": 153,
+      "BE Stop": 29,
+      "3R Target": 130,
+      "Time Exit": 67
+    },
+    "equity_curve": [
+      {
+        "date": "2024-01-10",
+        "strategy_equity": 100.0,
+        "benchmark_equity": 100.0,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2024-01-11",
+        "strategy_equity": 98.94,
+        "benchmark_equity": 99.66,
+        "drawdown_pct": -1.06
+      },
+      {
+        "date": "2024-01-15",
+        "strategy_equity": 96.46,
+        "benchmark_equity": 100.35,
+        "drawdown_pct": -3.54
+      },
+      {
+        "date": "2024-01-16",
+        "strategy_equity": 97.41,
+        "benchmark_equity": 99.8,
+        "drawdown_pct": -2.59
+      },
+      {
+        "date": "2024-01-17",
+        "strategy_equity": 95.22,
+        "benchmark_equity": 98.6,
+        "drawdown_pct": -4.78
+      },
+      {
+        "date": "2024-01-18",
+        "strategy_equity": 90.63,
+        "benchmark_equity": 98.89,
+        "drawdown_pct": -9.37
+      },
+      {
+        "date": "2024-01-24",
+        "strategy_equity": 87.65,
+        "benchmark_equity": 100.17,
+        "drawdown_pct": -12.35
+      },
+      {
+        "date": "2024-01-25",
+        "strategy_equity": 85.62,
+        "benchmark_equity": 100.53,
+        "drawdown_pct": -14.38
+      },
+      {
+        "date": "2024-01-29",
+        "strategy_equity": 85.77,
+        "benchmark_equity": 101.0,
+        "drawdown_pct": -14.23
+      },
+      {
+        "date": "2024-01-31",
+        "strategy_equity": 84.64,
+        "benchmark_equity": 100.15,
+        "drawdown_pct": -15.36
+      },
+      {
+        "date": "2024-02-05",
+        "strategy_equity": 84.19,
+        "benchmark_equity": 99.44,
+        "drawdown_pct": -15.81
+      },
+      {
+        "date": "2024-02-07",
+        "strategy_equity": 83.21,
+        "benchmark_equity": 99.9,
+        "drawdown_pct": -16.79
+      },
+      {
+        "date": "2024-02-08",
+        "strategy_equity": 82.18,
+        "benchmark_equity": 99.67,
+        "drawdown_pct": -17.82
+      },
+      {
+        "date": "2024-02-13",
+        "strategy_equity": 80.14,
+        "benchmark_equity": 98.07,
+        "drawdown_pct": -19.86
+      },
+      {
+        "date": "2024-02-14",
+        "strategy_equity": 78.34,
+        "benchmark_equity": 99.52,
+        "drawdown_pct": -21.66
+      },
+      {
+        "date": "2024-02-21",
+        "strategy_equity": 79.15,
+        "benchmark_equity": 100.87,
+        "drawdown_pct": -20.85
+      },
+      {
+        "date": "2024-02-22",
+        "strategy_equity": 75.3,
+        "benchmark_equity": 101.57,
+        "drawdown_pct": -24.7
+      },
+      {
+        "date": "2024-02-23",
+        "strategy_equity": 74.51,
+        "benchmark_equity": 102.02,
+        "drawdown_pct": -25.49
+      },
+      {
+        "date": "2024-02-27",
+        "strategy_equity": 72.91,
+        "benchmark_equity": 101.57,
+        "drawdown_pct": -27.09
+      },
+      {
+        "date": "2024-02-28",
+        "strategy_equity": 70.23,
+        "benchmark_equity": 101.21,
+        "drawdown_pct": -29.77
+      },
+      {
+        "date": "2024-02-29",
+        "strategy_equity": 71.56,
+        "benchmark_equity": 101.78,
+        "drawdown_pct": -28.44
+      },
+      {
+        "date": "2024-03-04",
+        "strategy_equity": 72.92,
+        "benchmark_equity": 102.58,
+        "drawdown_pct": -27.08
+      },
+      {
+        "date": "2024-03-05",
+        "strategy_equity": 72.1,
+        "benchmark_equity": 102.56,
+        "drawdown_pct": -27.9
+      },
+      {
+        "date": "2024-03-06",
+        "strategy_equity": 70.47,
+        "benchmark_equity": 102.88,
+        "drawdown_pct": -29.53
+      },
+      {
+        "date": "2024-03-07",
+        "strategy_equity": 72.3,
+        "benchmark_equity": 103.84,
+        "drawdown_pct": -27.7
+      },
+      {
+        "date": "2024-03-08",
+        "strategy_equity": 73.16,
+        "benchmark_equity": 103.56,
+        "drawdown_pct": -26.84
+      },
+      {
+        "date": "2024-03-11",
+        "strategy_equity": 75.93,
+        "benchmark_equity": 103.72,
+        "drawdown_pct": -24.07
+      },
+      {
+        "date": "2024-03-13",
+        "strategy_equity": 73.38,
+        "benchmark_equity": 104.67,
+        "drawdown_pct": -26.62
+      },
+      {
+        "date": "2024-03-14",
+        "strategy_equity": 73.98,
+        "benchmark_equity": 104.0,
+        "drawdown_pct": -26.02
+      },
+      {
+        "date": "2024-03-15",
+        "strategy_equity": 74.3,
+        "benchmark_equity": 104.1,
+        "drawdown_pct": -25.7
+      },
+      {
+        "date": "2024-03-18",
+        "strategy_equity": 75.92,
+        "benchmark_equity": 104.04,
+        "drawdown_pct": -24.08
+      },
+      {
+        "date": "2024-03-19",
+        "strategy_equity": 78.14,
+        "benchmark_equity": 104.15,
+        "drawdown_pct": -21.86
+      },
+      {
+        "date": "2024-03-21",
+        "strategy_equity": 79.78,
+        "benchmark_equity": 105.23,
+        "drawdown_pct": -20.22
+      },
+      {
+        "date": "2024-03-25",
+        "strategy_equity": 83.06,
+        "benchmark_equity": 104.54,
+        "drawdown_pct": -16.94
+      },
+      {
+        "date": "2024-03-26",
+        "strategy_equity": 85.57,
+        "benchmark_equity": 104.4,
+        "drawdown_pct": -14.43
+      },
+      {
+        "date": "2024-04-01",
+        "strategy_equity": 86.33,
+        "benchmark_equity": 105.7,
+        "drawdown_pct": -13.67
+      },
+      {
+        "date": "2024-04-02",
+        "strategy_equity": 89.89,
+        "benchmark_equity": 105.17,
+        "drawdown_pct": -10.11
+      },
+      {
+        "date": "2024-04-03",
+        "strategy_equity": 88.61,
+        "benchmark_equity": 105.35,
+        "drawdown_pct": -11.39
+      },
+      {
+        "date": "2024-04-04",
+        "strategy_equity": 90.62,
+        "benchmark_equity": 105.06,
+        "drawdown_pct": -9.38
+      },
+      {
+        "date": "2024-04-11",
+        "strategy_equity": 89.66,
+        "benchmark_equity": 105.34,
+        "drawdown_pct": -10.34
+      },
+      {
+        "date": "2024-04-12",
+        "strategy_equity": 91.61,
+        "benchmark_equity": 104.34,
+        "drawdown_pct": -8.39
+      },
+      {
+        "date": "2024-04-15",
+        "strategy_equity": 92.31,
+        "benchmark_equity": 103.58,
+        "drawdown_pct": -7.69
+      },
+      {
+        "date": "2024-04-16",
+        "strategy_equity": 92.92,
+        "benchmark_equity": 103.11,
+        "drawdown_pct": -7.08
+      },
+      {
+        "date": "2024-04-18",
+        "strategy_equity": 93.44,
+        "benchmark_equity": 103.43,
+        "drawdown_pct": -6.56
+      },
+      {
+        "date": "2024-04-22",
+        "strategy_equity": 92.48,
+        "benchmark_equity": 104.2,
+        "drawdown_pct": -7.52
+      },
+      {
+        "date": "2024-04-26",
+        "strategy_equity": 94.32,
+        "benchmark_equity": 104.67,
+        "drawdown_pct": -5.68
+      },
+      {
+        "date": "2024-04-29",
+        "strategy_equity": 95.41,
+        "benchmark_equity": 104.87,
+        "drawdown_pct": -4.59
+      },
+      {
+        "date": "2024-05-01",
+        "strategy_equity": 94.01,
+        "benchmark_equity": 103.52,
+        "drawdown_pct": -5.99
+      },
+      {
+        "date": "2024-05-03",
+        "strategy_equity": 95.09,
+        "benchmark_equity": 104.56,
+        "drawdown_pct": -4.91
+      },
+      {
+        "date": "2024-05-09",
+        "strategy_equity": 94.0,
+        "benchmark_equity": 106.61,
+        "drawdown_pct": -6.0
+      },
+      {
+        "date": "2024-05-10",
+        "strategy_equity": 93.02,
+        "benchmark_equity": 106.29,
+        "drawdown_pct": -6.98
+      },
+      {
+        "date": "2024-05-14",
+        "strategy_equity": 91.87,
+        "benchmark_equity": 105.97,
+        "drawdown_pct": -8.13
+      },
+      {
+        "date": "2024-05-15",
+        "strategy_equity": 90.88,
+        "benchmark_equity": 106.17,
+        "drawdown_pct": -9.12
+      },
+      {
+        "date": "2024-05-16",
+        "strategy_equity": 92.68,
+        "benchmark_equity": 106.24,
+        "drawdown_pct": -7.32
+      },
+      {
+        "date": "2024-05-17",
+        "strategy_equity": 94.72,
+        "benchmark_equity": 107.03,
+        "drawdown_pct": -5.28
+      },
+      {
+        "date": "2024-05-22",
+        "strategy_equity": 95.49,
+        "benchmark_equity": 106.47,
+        "drawdown_pct": -4.51
+      },
+      {
+        "date": "2024-05-23",
+        "strategy_equity": 94.36,
+        "benchmark_equity": 105.77,
+        "drawdown_pct": -5.64
+      },
+      {
+        "date": "2024-05-24",
+        "strategy_equity": 93.38,
+        "benchmark_equity": 106.34,
+        "drawdown_pct": -6.62
+      },
+      {
+        "date": "2024-05-27",
+        "strategy_equity": 92.38,
+        "benchmark_equity": 106.59,
+        "drawdown_pct": -7.62
+      },
+      {
+        "date": "2024-06-04",
+        "strategy_equity": 91.42,
+        "benchmark_equity": 104.71,
+        "drawdown_pct": -8.58
+      },
+      {
+        "date": "2024-06-05",
+        "strategy_equity": 90.46,
+        "benchmark_equity": 105.51,
+        "drawdown_pct": -9.54
+      },
+      {
+        "date": "2024-06-07",
+        "strategy_equity": 89.52,
+        "benchmark_equity": 104.85,
+        "drawdown_pct": -10.48
+      },
+      {
+        "date": "2024-06-12",
+        "strategy_equity": 88.37,
+        "benchmark_equity": 104.63,
+        "drawdown_pct": -11.63
+      },
+      {
+        "date": "2024-06-13",
+        "strategy_equity": 87.2,
+        "benchmark_equity": 103.38,
+        "drawdown_pct": -12.8
+      },
+      {
+        "date": "2024-06-14",
+        "strategy_equity": 86.16,
+        "benchmark_equity": 103.1,
+        "drawdown_pct": -13.84
+      },
+      {
+        "date": "2024-06-17",
+        "strategy_equity": 85.2,
+        "benchmark_equity": 102.85,
+        "drawdown_pct": -14.8
+      },
+      {
+        "date": "2024-06-19",
+        "strategy_equity": 82.47,
+        "benchmark_equity": 102.51,
+        "drawdown_pct": -17.53
+      },
+      {
+        "date": "2024-06-21",
+        "strategy_equity": 79.52,
+        "benchmark_equity": 102.69,
+        "drawdown_pct": -20.48
+      },
+      {
+        "date": "2024-06-24",
+        "strategy_equity": 78.68,
+        "benchmark_equity": 104.09,
+        "drawdown_pct": -21.32
+      },
+      {
+        "date": "2024-06-25",
+        "strategy_equity": 77.87,
+        "benchmark_equity": 103.81,
+        "drawdown_pct": -22.13
+      },
+      {
+        "date": "2024-06-26",
+        "strategy_equity": 76.05,
+        "benchmark_equity": 103.83,
+        "drawdown_pct": -23.95
+      },
+      {
+        "date": "2024-07-05",
+        "strategy_equity": 75.4,
+        "benchmark_equity": 105.1,
+        "drawdown_pct": -24.6
+      },
+      {
+        "date": "2024-07-09",
+        "strategy_equity": 77.08,
+        "benchmark_equity": 105.02,
+        "drawdown_pct": -22.92
+      },
+      {
+        "date": "2024-07-12",
+        "strategy_equity": 76.18,
+        "benchmark_equity": 108.02,
+        "drawdown_pct": -23.82
+      },
+      {
+        "date": "2024-07-15",
+        "strategy_equity": 79.54,
+        "benchmark_equity": 108.4,
+        "drawdown_pct": -20.46
+      },
+      {
+        "date": "2024-07-16",
+        "strategy_equity": 80.62,
+        "benchmark_equity": 109.56,
+        "drawdown_pct": -19.38
+      },
+      {
+        "date": "2024-07-17",
+        "strategy_equity": 77.87,
+        "benchmark_equity": 108.87,
+        "drawdown_pct": -22.13
+      },
+      {
+        "date": "2024-07-18",
+        "strategy_equity": 76.98,
+        "benchmark_equity": 108.28,
+        "drawdown_pct": -23.02
+      },
+      {
+        "date": "2024-07-23",
+        "strategy_equity": 77.4,
+        "benchmark_equity": 108.69,
+        "drawdown_pct": -22.6
+      },
+      {
+        "date": "2024-07-24",
+        "strategy_equity": 76.6,
+        "benchmark_equity": 107.86,
+        "drawdown_pct": -23.4
+      },
+      {
+        "date": "2024-07-25",
+        "strategy_equity": 74.2,
+        "benchmark_equity": 107.71,
+        "drawdown_pct": -25.8
+      },
+      {
+        "date": "2024-07-29",
+        "strategy_equity": 75.69,
+        "benchmark_equity": 108.53,
+        "drawdown_pct": -24.31
+      },
+      {
+        "date": "2024-07-31",
+        "strategy_equity": 76.37,
+        "benchmark_equity": 110.11,
+        "drawdown_pct": -23.63
+      },
+      {
+        "date": "2024-08-01",
+        "strategy_equity": 76.85,
+        "benchmark_equity": 108.26,
+        "drawdown_pct": -23.15
+      },
+      {
+        "date": "2024-08-02",
+        "strategy_equity": 75.39,
+        "benchmark_equity": 105.9,
+        "drawdown_pct": -24.61
+      },
+      {
+        "date": "2024-08-06",
+        "strategy_equity": 73.14,
+        "benchmark_equity": 104.72,
+        "drawdown_pct": -26.86
+      },
+      {
+        "date": "2024-08-07",
+        "strategy_equity": 72.38,
+        "benchmark_equity": 104.25,
+        "drawdown_pct": -27.62
+      },
+      {
+        "date": "2024-08-09",
+        "strategy_equity": 73.82,
+        "benchmark_equity": 106.3,
+        "drawdown_pct": -26.18
+      },
+      {
+        "date": "2024-08-16",
+        "strategy_equity": 72.21,
+        "benchmark_equity": 109.84,
+        "drawdown_pct": -27.79
+      },
+      {
+        "date": "2024-08-19",
+        "strategy_equity": 72.66,
+        "benchmark_equity": 110.13,
+        "drawdown_pct": -27.34
+      },
+      {
+        "date": "2024-08-21",
+        "strategy_equity": 73.53,
+        "benchmark_equity": 110.16,
+        "drawdown_pct": -26.47
+      },
+      {
+        "date": "2024-08-22",
+        "strategy_equity": 72.67,
+        "benchmark_equity": 109.76,
+        "drawdown_pct": -27.33
+      },
+      {
+        "date": "2024-08-27",
+        "strategy_equity": 73.3,
+        "benchmark_equity": 110.82,
+        "drawdown_pct": -26.7
+      },
+      {
+        "date": "2024-08-28",
+        "strategy_equity": 76.11,
+        "benchmark_equity": 110.18,
+        "drawdown_pct": -23.89
+      },
+      {
+        "date": "2024-08-30",
+        "strategy_equity": 75.55,
+        "benchmark_equity": 111.23,
+        "drawdown_pct": -24.45
+      },
+      {
+        "date": "2024-09-03",
+        "strategy_equity": 77.33,
+        "benchmark_equity": 109.78,
+        "drawdown_pct": -22.67
+      },
+      {
+        "date": "2024-09-05",
+        "strategy_equity": 75.04,
+        "benchmark_equity": 109.52,
+        "drawdown_pct": -24.96
+      },
+      {
+        "date": "2024-09-06",
+        "strategy_equity": 74.27,
+        "benchmark_equity": 108.54,
+        "drawdown_pct": -25.73
+      },
+      {
+        "date": "2024-09-10",
+        "strategy_equity": 73.79,
+        "benchmark_equity": 109.59,
+        "drawdown_pct": -26.21
+      },
+      {
+        "date": "2024-09-11",
+        "strategy_equity": 71.2,
+        "benchmark_equity": 110.59,
+        "drawdown_pct": -28.8
+      },
+      {
+        "date": "2024-09-12",
+        "strategy_equity": 72.64,
+        "benchmark_equity": 111.84,
+        "drawdown_pct": -27.36
+      },
+      {
+        "date": "2024-09-13",
+        "strategy_equity": 77.45,
+        "benchmark_equity": 112.29,
+        "drawdown_pct": -22.55
+      },
+      {
+        "date": "2024-09-16",
+        "strategy_equity": 78.93,
+        "benchmark_equity": 112.92,
+        "drawdown_pct": -21.07
+      },
+      {
+        "date": "2024-09-18",
+        "strategy_equity": 78.88,
+        "benchmark_equity": 112.4,
+        "drawdown_pct": -21.12
+      },
+      {
+        "date": "2024-09-24",
+        "strategy_equity": 79.23,
+        "benchmark_equity": 114.12,
+        "drawdown_pct": -20.77
+      },
+      {
+        "date": "2024-09-26",
+        "strategy_equity": 82.81,
+        "benchmark_equity": 114.5,
+        "drawdown_pct": -17.19
+      },
+      {
+        "date": "2024-09-27",
+        "strategy_equity": 84.0,
+        "benchmark_equity": 114.14,
+        "drawdown_pct": -16.0
+      },
+      {
+        "date": "2024-09-30",
+        "strategy_equity": 84.42,
+        "benchmark_equity": 114.35,
+        "drawdown_pct": -15.58
+      },
+      {
+        "date": "2024-10-02",
+        "strategy_equity": 86.17,
+        "benchmark_equity": 114.35,
+        "drawdown_pct": -13.83
+      },
+      {
+        "date": "2024-10-03",
+        "strategy_equity": 86.98,
+        "benchmark_equity": 114.19,
+        "drawdown_pct": -13.02
+      },
+      {
+        "date": "2024-10-04",
+        "strategy_equity": 89.66,
+        "benchmark_equity": 115.12,
+        "drawdown_pct": -10.34
+      },
+      {
+        "date": "2024-10-08",
+        "strategy_equity": 91.96,
+        "benchmark_equity": 114.69,
+        "drawdown_pct": -8.04
+      },
+      {
+        "date": "2024-10-09",
+        "strategy_equity": 94.1,
+        "benchmark_equity": 115.41,
+        "drawdown_pct": -5.9
+      },
+      {
+        "date": "2024-10-16",
+        "strategy_equity": 97.02,
+        "benchmark_equity": 117.02,
+        "drawdown_pct": -2.98
+      },
+      {
+        "date": "2024-10-17",
+        "strategy_equity": 98.86,
+        "benchmark_equity": 117.63,
+        "drawdown_pct": -1.14
+      },
+      {
+        "date": "2024-10-21",
+        "strategy_equity": 102.16,
+        "benchmark_equity": 117.79,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2024-10-22",
+        "strategy_equity": 104.31,
+        "benchmark_equity": 117.63,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2024-10-28",
+        "strategy_equity": 106.38,
+        "benchmark_equity": 117.04,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2024-10-30",
+        "strategy_equity": 105.23,
+        "benchmark_equity": 116.76,
+        "drawdown_pct": -1.08
+      },
+      {
+        "date": "2024-10-31",
+        "strategy_equity": 106.34,
+        "benchmark_equity": 115.09,
+        "drawdown_pct": -0.04
+      },
+      {
+        "date": "2024-11-04",
+        "strategy_equity": 107.57,
+        "benchmark_equity": 115.56,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2024-11-05",
+        "strategy_equity": 107.5,
+        "benchmark_equity": 116.19,
+        "drawdown_pct": -0.07
+      },
+      {
+        "date": "2024-11-06",
+        "strategy_equity": 104.9,
+        "benchmark_equity": 117.38,
+        "drawdown_pct": -2.49
+      },
+      {
+        "date": "2024-11-07",
+        "strategy_equity": 105.83,
+        "benchmark_equity": 118.37,
+        "drawdown_pct": -1.62
+      },
+      {
+        "date": "2024-11-12",
+        "strategy_equity": 102.33,
+        "benchmark_equity": 118.74,
+        "drawdown_pct": -4.87
+      },
+      {
+        "date": "2024-11-14",
+        "strategy_equity": 105.05,
+        "benchmark_equity": 119.34,
+        "drawdown_pct": -2.35
+      },
+      {
+        "date": "2024-11-15",
+        "strategy_equity": 102.67,
+        "benchmark_equity": 118.59,
+        "drawdown_pct": -4.56
+      },
+      {
+        "date": "2024-11-19",
+        "strategy_equity": 102.17,
+        "benchmark_equity": 119.16,
+        "drawdown_pct": -5.02
+      },
+      {
+        "date": "2024-11-20",
+        "strategy_equity": 101.12,
+        "benchmark_equity": 119.28,
+        "drawdown_pct": -6.0
+      },
+      {
+        "date": "2024-11-22",
+        "strategy_equity": 100.0,
+        "benchmark_equity": 121.22,
+        "drawdown_pct": -7.04
+      },
+      {
+        "date": "2024-11-26",
+        "strategy_equity": 101.35,
+        "benchmark_equity": 121.04,
+        "drawdown_pct": -5.78
+      },
+      {
+        "date": "2024-12-02",
+        "strategy_equity": 100.86,
+        "benchmark_equity": 121.92,
+        "drawdown_pct": -6.24
+      },
+      {
+        "date": "2024-12-03",
+        "strategy_equity": 102.13,
+        "benchmark_equity": 122.14,
+        "drawdown_pct": -5.05
+      },
+      {
+        "date": "2024-12-13",
+        "strategy_equity": 100.89,
+        "benchmark_equity": 120.41,
+        "drawdown_pct": -6.21
+      },
+      {
+        "date": "2024-12-16",
+        "strategy_equity": 97.93,
+        "benchmark_equity": 119.81,
+        "drawdown_pct": -8.96
+      },
+      {
+        "date": "2024-12-17",
+        "strategy_equity": 99.09,
+        "benchmark_equity": 119.68,
+        "drawdown_pct": -7.89
+      },
+      {
+        "date": "2024-12-18",
+        "strategy_equity": 97.26,
+        "benchmark_equity": 117.0,
+        "drawdown_pct": -9.59
+      },
+      {
+        "date": "2024-12-19",
+        "strategy_equity": 91.37,
+        "benchmark_equity": 116.32,
+        "drawdown_pct": -15.06
+      },
+      {
+        "date": "2024-12-23",
+        "strategy_equity": 90.38,
+        "benchmark_equity": 117.91,
+        "drawdown_pct": -15.98
+      },
+      {
+        "date": "2024-12-30",
+        "strategy_equity": 90.86,
+        "benchmark_equity": 117.3,
+        "drawdown_pct": -15.54
+      },
+      {
+        "date": "2024-12-31",
+        "strategy_equity": 91.82,
+        "benchmark_equity": 117.81,
+        "drawdown_pct": -14.64
+      },
+      {
+        "date": "2025-01-06",
+        "strategy_equity": 93.06,
+        "benchmark_equity": 119.11,
+        "drawdown_pct": -13.49
+      },
+      {
+        "date": "2025-01-07",
+        "strategy_equity": 90.92,
+        "benchmark_equity": 118.77,
+        "drawdown_pct": -15.48
+      },
+      {
+        "date": "2025-01-08",
+        "strategy_equity": 91.34,
+        "benchmark_equity": 119.35,
+        "drawdown_pct": -15.09
+      },
+      {
+        "date": "2025-01-09",
+        "strategy_equity": 93.22,
+        "benchmark_equity": 119.46,
+        "drawdown_pct": -13.34
+      },
+      {
+        "date": "2025-01-10",
+        "strategy_equity": 93.59,
+        "benchmark_equity": 118.0,
+        "drawdown_pct": -12.99
+      },
+      {
+        "date": "2025-01-13",
+        "strategy_equity": 94.49,
+        "benchmark_equity": 116.9,
+        "drawdown_pct": -12.16
+      },
+      {
+        "date": "2025-01-15",
+        "strategy_equity": 94.26,
+        "benchmark_equity": 118.1,
+        "drawdown_pct": -12.38
+      },
+      {
+        "date": "2025-01-16",
+        "strategy_equity": 94.81,
+        "benchmark_equity": 118.37,
+        "drawdown_pct": -11.86
+      },
+      {
+        "date": "2025-01-17",
+        "strategy_equity": 95.76,
+        "benchmark_equity": 119.43,
+        "drawdown_pct": -10.98
+      },
+      {
+        "date": "2025-01-22",
+        "strategy_equity": 96.39,
+        "benchmark_equity": 120.59,
+        "drawdown_pct": -10.4
+      },
+      {
+        "date": "2025-01-24",
+        "strategy_equity": 98.37,
+        "benchmark_equity": 121.34,
+        "drawdown_pct": -8.55
+      },
+      {
+        "date": "2025-01-27",
+        "strategy_equity": 98.44,
+        "benchmark_equity": 120.49,
+        "drawdown_pct": -8.49
+      },
+      {
+        "date": "2025-01-29",
+        "strategy_equity": 98.21,
+        "benchmark_equity": 121.36,
+        "drawdown_pct": -8.7
+      },
+      {
+        "date": "2025-01-30",
+        "strategy_equity": 104.28,
+        "benchmark_equity": 122.96,
+        "drawdown_pct": -3.06
+      },
+      {
+        "date": "2025-02-03",
+        "strategy_equity": 102.93,
+        "benchmark_equity": 120.26,
+        "drawdown_pct": -4.31
+      },
+      {
+        "date": "2025-02-05",
+        "strategy_equity": 109.65,
+        "benchmark_equity": 121.82,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-06",
+        "strategy_equity": 111.46,
+        "benchmark_equity": 121.65,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-07",
+        "strategy_equity": 110.32,
+        "benchmark_equity": 121.22,
+        "drawdown_pct": -1.03
+      },
+      {
+        "date": "2025-02-10",
+        "strategy_equity": 111.18,
+        "benchmark_equity": 122.25,
+        "drawdown_pct": -0.25
+      },
+      {
+        "date": "2025-02-11",
+        "strategy_equity": 109.81,
+        "benchmark_equity": 122.12,
+        "drawdown_pct": -1.48
+      },
+      {
+        "date": "2025-02-14",
+        "strategy_equity": 108.67,
+        "benchmark_equity": 121.41,
+        "drawdown_pct": -2.51
+      },
+      {
+        "date": "2025-02-18",
+        "strategy_equity": 110.71,
+        "benchmark_equity": 122.2,
+        "drawdown_pct": -0.67
+      },
+      {
+        "date": "2025-02-19",
+        "strategy_equity": 111.53,
+        "benchmark_equity": 122.09,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-20",
+        "strategy_equity": 112.68,
+        "benchmark_equity": 121.56,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-21",
+        "strategy_equity": 113.94,
+        "benchmark_equity": 119.81,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-24",
+        "strategy_equity": 117.14,
+        "benchmark_equity": 119.83,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-25",
+        "strategy_equity": 117.74,
+        "benchmark_equity": 120.08,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-02-27",
+        "strategy_equity": 116.5,
+        "benchmark_equity": 119.72,
+        "drawdown_pct": -1.05
+      },
+      {
+        "date": "2025-02-28",
+        "strategy_equity": 111.97,
+        "benchmark_equity": 120.98,
+        "drawdown_pct": -4.9
+      },
+      {
+        "date": "2025-03-04",
+        "strategy_equity": 109.65,
+        "benchmark_equity": 117.07,
+        "drawdown_pct": -6.87
+      },
+      {
+        "date": "2025-03-10",
+        "strategy_equity": 119.41,
+        "benchmark_equity": 116.16,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-03-11",
+        "strategy_equity": 117.98,
+        "benchmark_equity": 115.53,
+        "drawdown_pct": -1.19
+      },
+      {
+        "date": "2025-03-12",
+        "strategy_equity": 118.31,
+        "benchmark_equity": 116.36,
+        "drawdown_pct": -0.92
+      },
+      {
+        "date": "2025-03-13",
+        "strategy_equity": 117.36,
+        "benchmark_equity": 115.31,
+        "drawdown_pct": -1.72
+      },
+      {
+        "date": "2025-03-18",
+        "strategy_equity": 121.92,
+        "benchmark_equity": 117.71,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-03-19",
+        "strategy_equity": 124.36,
+        "benchmark_equity": 119.44,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-03-20",
+        "strategy_equity": 122.83,
+        "benchmark_equity": 119.39,
+        "drawdown_pct": -1.23
+      },
+      {
+        "date": "2025-03-21",
+        "strategy_equity": 121.38,
+        "benchmark_equity": 118.96,
+        "drawdown_pct": -2.4
+      },
+      {
+        "date": "2025-03-24",
+        "strategy_equity": 118.71,
+        "benchmark_equity": 120.56,
+        "drawdown_pct": -4.55
+      },
+      {
+        "date": "2025-03-25",
+        "strategy_equity": 120.21,
+        "benchmark_equity": 120.73,
+        "drawdown_pct": -3.34
+      },
+      {
+        "date": "2025-03-27",
+        "strategy_equity": 122.18,
+        "benchmark_equity": 119.88,
+        "drawdown_pct": -1.76
+      },
+      {
+        "date": "2025-03-28",
+        "strategy_equity": 123.03,
+        "benchmark_equity": 117.96,
+        "drawdown_pct": -1.07
+      },
+      {
+        "date": "2025-04-02",
+        "strategy_equity": 125.71,
+        "benchmark_equity": 120.57,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-04-03",
+        "strategy_equity": 123.09,
+        "benchmark_equity": 115.94,
+        "drawdown_pct": -2.09
+      },
+      {
+        "date": "2025-04-04",
+        "strategy_equity": 118.84,
+        "benchmark_equity": 110.5,
+        "drawdown_pct": -5.47
+      },
+      {
+        "date": "2025-04-07",
+        "strategy_equity": 112.34,
+        "benchmark_equity": 108.91,
+        "drawdown_pct": -10.64
+      },
+      {
+        "date": "2025-04-09",
+        "strategy_equity": 112.13,
+        "benchmark_equity": 113.04,
+        "drawdown_pct": -10.8
+      },
+      {
+        "date": "2025-04-10",
+        "strategy_equity": 113.34,
+        "benchmark_equity": 109.65,
+        "drawdown_pct": -9.84
+      },
+      {
+        "date": "2025-04-11",
+        "strategy_equity": 114.24,
+        "benchmark_equity": 112.38,
+        "drawdown_pct": -9.12
+      },
+      {
+        "date": "2025-04-14",
+        "strategy_equity": 115.83,
+        "benchmark_equity": 113.71,
+        "drawdown_pct": -7.86
+      },
+      {
+        "date": "2025-04-15",
+        "strategy_equity": 120.92,
+        "benchmark_equity": 114.67,
+        "drawdown_pct": -3.81
+      },
+      {
+        "date": "2025-04-16",
+        "strategy_equity": 123.42,
+        "benchmark_equity": 114.85,
+        "drawdown_pct": -1.83
+      },
+      {
+        "date": "2025-04-17",
+        "strategy_equity": 125.04,
+        "benchmark_equity": 115.26,
+        "drawdown_pct": -0.53
+      },
+      {
+        "date": "2025-04-21",
+        "strategy_equity": 123.69,
+        "benchmark_equity": 114.39,
+        "drawdown_pct": -1.61
+      },
+      {
+        "date": "2025-04-23",
+        "strategy_equity": 125.24,
+        "benchmark_equity": 116.6,
+        "drawdown_pct": -0.37
+      },
+      {
+        "date": "2025-04-29",
+        "strategy_equity": 129.31,
+        "benchmark_equity": 118.51,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-04-30",
+        "strategy_equity": 127.78,
+        "benchmark_equity": 118.35,
+        "drawdown_pct": -1.18
+      },
+      {
+        "date": "2025-05-01",
+        "strategy_equity": 128.64,
+        "benchmark_equity": 118.13,
+        "drawdown_pct": -0.52
+      },
+      {
+        "date": "2025-05-02",
+        "strategy_equity": 131.36,
+        "benchmark_equity": 119.26,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-06",
+        "strategy_equity": 134.26,
+        "benchmark_equity": 118.99,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-07",
+        "strategy_equity": 137.2,
+        "benchmark_equity": 119.88,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-08",
+        "strategy_equity": 138.76,
+        "benchmark_equity": 120.32,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-12",
+        "strategy_equity": 141.87,
+        "benchmark_equity": 121.64,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-15",
+        "strategy_equity": 143.03,
+        "benchmark_equity": 123.38,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-05-20",
+        "strategy_equity": 141.44,
+        "benchmark_equity": 124.14,
+        "drawdown_pct": -1.11
+      },
+      {
+        "date": "2025-05-21",
+        "strategy_equity": 141.32,
+        "benchmark_equity": 123.11,
+        "drawdown_pct": -1.2
+      },
+      {
+        "date": "2025-05-23",
+        "strategy_equity": 144.44,
+        "benchmark_equity": 123.3,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-02",
+        "strategy_equity": 142.85,
+        "benchmark_equity": 125.73,
+        "drawdown_pct": -1.1
+      },
+      {
+        "date": "2025-06-11",
+        "strategy_equity": 143.85,
+        "benchmark_equity": 126.37,
+        "drawdown_pct": -0.41
+      },
+      {
+        "date": "2025-06-12",
+        "strategy_equity": 140.9,
+        "benchmark_equity": 126.81,
+        "drawdown_pct": -2.45
+      },
+      {
+        "date": "2025-06-13",
+        "strategy_equity": 142.43,
+        "benchmark_equity": 126.28,
+        "drawdown_pct": -1.39
+      },
+      {
+        "date": "2025-06-16",
+        "strategy_equity": 143.27,
+        "benchmark_equity": 126.58,
+        "drawdown_pct": -0.81
+      },
+      {
+        "date": "2025-06-17",
+        "strategy_equity": 144.76,
+        "benchmark_equity": 126.45,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-19",
+        "strategy_equity": 147.96,
+        "benchmark_equity": 126.27,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-20",
+        "strategy_equity": 149.16,
+        "benchmark_equity": 126.24,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-23",
+        "strategy_equity": 150.68,
+        "benchmark_equity": 126.78,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-27",
+        "strategy_equity": 153.04,
+        "benchmark_equity": 127.17,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-06-30",
+        "strategy_equity": 154.8,
+        "benchmark_equity": 127.96,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-02",
+        "strategy_equity": 154.89,
+        "benchmark_equity": 128.02,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-07",
+        "strategy_equity": 158.09,
+        "benchmark_equity": 128.73,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-08",
+        "strategy_equity": 159.9,
+        "benchmark_equity": 128.18,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-09",
+        "strategy_equity": 159.49,
+        "benchmark_equity": 128.5,
+        "drawdown_pct": -0.25
+      },
+      {
+        "date": "2025-07-11",
+        "strategy_equity": 157.55,
+        "benchmark_equity": 128.75,
+        "drawdown_pct": -1.47
+      },
+      {
+        "date": "2025-07-14",
+        "strategy_equity": 163.75,
+        "benchmark_equity": 129.58,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-15",
+        "strategy_equity": 164.52,
+        "benchmark_equity": 128.89,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-17",
+        "strategy_equity": 171.46,
+        "benchmark_equity": 130.48,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-21",
+        "strategy_equity": 172.67,
+        "benchmark_equity": 130.15,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-07-30",
+        "strategy_equity": 170.85,
+        "benchmark_equity": 130.4,
+        "drawdown_pct": -1.05
+      },
+      {
+        "date": "2025-07-31",
+        "strategy_equity": 172.88,
+        "benchmark_equity": 129.87,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-08-05",
+        "strategy_equity": 174.78,
+        "benchmark_equity": 131.35,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-08-11",
+        "strategy_equity": 174.04,
+        "benchmark_equity": 132.33,
+        "drawdown_pct": -0.42
+      },
+      {
+        "date": "2025-08-13",
+        "strategy_equity": 172.25,
+        "benchmark_equity": 133.37,
+        "drawdown_pct": -1.45
+      },
+      {
+        "date": "2025-08-14",
+        "strategy_equity": 176.01,
+        "benchmark_equity": 133.0,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-08-15",
+        "strategy_equity": 171.91,
+        "benchmark_equity": 132.95,
+        "drawdown_pct": -2.33
+      },
+      {
+        "date": "2025-08-19",
+        "strategy_equity": 171.67,
+        "benchmark_equity": 132.56,
+        "drawdown_pct": -2.46
+      },
+      {
+        "date": "2025-08-20",
+        "strategy_equity": 173.04,
+        "benchmark_equity": 132.82,
+        "drawdown_pct": -1.69
+      },
+      {
+        "date": "2025-08-25",
+        "strategy_equity": 173.05,
+        "benchmark_equity": 134.21,
+        "drawdown_pct": -1.68
+      },
+      {
+        "date": "2025-08-27",
+        "strategy_equity": 176.57,
+        "benchmark_equity": 135.46,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-08-29",
+        "strategy_equity": 174.56,
+        "benchmark_equity": 136.09,
+        "drawdown_pct": -1.13
+      },
+      {
+        "date": "2025-09-02",
+        "strategy_equity": 176.65,
+        "benchmark_equity": 136.33,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-08",
+        "strategy_equity": 177.71,
+        "benchmark_equity": 138.3,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-09",
+        "strategy_equity": 181.59,
+        "benchmark_equity": 138.47,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-10",
+        "strategy_equity": 185.35,
+        "benchmark_equity": 139.02,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-11",
+        "strategy_equity": 186.72,
+        "benchmark_equity": 140.11,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-12",
+        "strategy_equity": 194.67,
+        "benchmark_equity": 139.52,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2025-09-15",
+        "strategy_equity": 190.08,
+        "benchmark_equity": 140.22,
+        "drawdown_pct": -2.36
+      },
+      {
+        "date": "2025-09-22",
+        "strategy_equity": 185.85,
+        "benchmark_equity": 142.73,
+        "drawdown_pct": -4.53
+      },
+      {
+        "date": "2025-09-24",
+        "strategy_equity": 185.59,
+        "benchmark_equity": 141.77,
+        "drawdown_pct": -4.67
+      },
+      {
+        "date": "2025-09-25",
+        "strategy_equity": 183.64,
+        "benchmark_equity": 141.65,
+        "drawdown_pct": -5.67
+      },
+      {
+        "date": "2025-09-29",
+        "strategy_equity": 185.34,
+        "benchmark_equity": 142.8,
+        "drawdown_pct": -4.8
+      },
+      {
+        "date": "2025-10-01",
+        "strategy_equity": 186.8,
+        "benchmark_equity": 143.44,
+        "drawdown_pct": -4.04
+      },
+      {
+        "date": "2025-10-07",
+        "strategy_equity": 184.7,
+        "benchmark_equity": 144.6,
+        "drawdown_pct": -5.12
+      },
+      {
+        "date": "2025-10-09",
+        "strategy_equity": 186.8,
+        "benchmark_equity": 144.22,
+        "drawdown_pct": -4.04
+      },
+      {
+        "date": "2025-10-17",
+        "strategy_equity": 184.85,
+        "benchmark_equity": 143.45,
+        "drawdown_pct": -5.04
+      },
+      {
+        "date": "2025-10-21",
+        "strategy_equity": 180.92,
+        "benchmark_equity": 142.4,
+        "drawdown_pct": -7.06
+      },
+      {
+        "date": "2025-10-27",
+        "strategy_equity": 179.06,
+        "benchmark_equity": 144.24,
+        "drawdown_pct": -8.02
+      },
+      {
+        "date": "2025-11-04",
+        "strategy_equity": 180.94,
+        "benchmark_equity": 141.87,
+        "drawdown_pct": -7.05
+      },
+      {
+        "date": "2025-11-05",
+        "strategy_equity": 182.82,
+        "benchmark_equity": 143.42,
+        "drawdown_pct": -6.09
+      },
+      {
+        "date": "2025-11-06",
+        "strategy_equity": 180.94,
+        "benchmark_equity": 142.3,
+        "drawdown_pct": -7.06
+      },
+      {
+        "date": "2025-11-13",
+        "strategy_equity": 179.08,
+        "benchmark_equity": 144.14,
+        "drawdown_pct": -8.01
+      },
+      {
+        "date": "2025-11-20",
+        "strategy_equity": 175.4,
+        "benchmark_equity": 142.48,
+        "drawdown_pct": -9.9
+      },
+      {
+        "date": "2025-12-09",
+        "strategy_equity": 180.89,
+        "benchmark_equity": 148.86,
+        "drawdown_pct": -7.08
+      },
+      {
+        "date": "2025-12-15",
+        "strategy_equity": 184.33,
+        "benchmark_equity": 150.0,
+        "drawdown_pct": -5.32
+      },
+      {
+        "date": "2025-12-16",
+        "strategy_equity": 187.03,
+        "benchmark_equity": 148.95,
+        "drawdown_pct": -3.93
+      },
+      {
+        "date": "2025-12-17",
+        "strategy_equity": 188.57,
+        "benchmark_equity": 148.88,
+        "drawdown_pct": -3.14
+      },
+      {
+        "date": "2025-12-19",
+        "strategy_equity": 190.95,
+        "benchmark_equity": 151.29,
+        "drawdown_pct": -1.91
+      },
+      {
+        "date": "2025-12-29",
+        "strategy_equity": 188.94,
+        "benchmark_equity": 151.97,
+        "drawdown_pct": -2.95
+      },
+      {
+        "date": "2026-01-05",
+        "strategy_equity": 201.69,
+        "benchmark_equity": 153.51,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-06",
+        "strategy_equity": 205.91,
+        "benchmark_equity": 154.4,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-12",
+        "strategy_equity": 210.25,
+        "benchmark_equity": 156.63,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-15",
+        "strategy_equity": 211.01,
+        "benchmark_equity": 157.36,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-16",
+        "strategy_equity": 213.09,
+        "benchmark_equity": 157.42,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-19",
+        "strategy_equity": 210.81,
+        "benchmark_equity": 157.66,
+        "drawdown_pct": -1.07
+      },
+      {
+        "date": "2026-01-26",
+        "strategy_equity": 213.78,
+        "benchmark_equity": 157.67,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-27",
+        "strategy_equity": 216.59,
+        "benchmark_equity": 157.68,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-29",
+        "strategy_equity": 220.54,
+        "benchmark_equity": 157.3,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-01-30",
+        "strategy_equity": 218.15,
+        "benchmark_equity": 152.09,
+        "drawdown_pct": -1.08
+      },
+      {
+        "date": "2026-02-04",
+        "strategy_equity": 222.92,
+        "benchmark_equity": 155.18,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-02-26",
+        "strategy_equity": 226.13,
+        "benchmark_equity": 164.38,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-03-05",
+        "strategy_equity": 236.6,
+        "benchmark_equity": 160.13,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-03-12",
+        "strategy_equity": 239.43,
+        "benchmark_equity": 156.46,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-03-13",
+        "strategy_equity": 232.11,
+        "benchmark_equity": 155.04,
+        "drawdown_pct": -3.06
+      },
+      {
+        "date": "2026-03-16",
+        "strategy_equity": 229.54,
+        "benchmark_equity": 156.63,
+        "drawdown_pct": -4.13
+      },
+      {
+        "date": "2026-03-18",
+        "strategy_equity": 222.5,
+        "benchmark_equity": 153.95,
+        "drawdown_pct": -7.07
+      },
+      {
+        "date": "2026-03-19",
+        "strategy_equity": 196.3,
+        "benchmark_equity": 151.77,
+        "drawdown_pct": -18.02
+      },
+      {
+        "date": "2026-03-20",
+        "strategy_equity": 192.28,
+        "benchmark_equity": 149.21,
+        "drawdown_pct": -19.69
+      },
+      {
+        "date": "2026-03-26",
+        "strategy_equity": 199.62,
+        "benchmark_equity": 151.92,
+        "drawdown_pct": -16.63
+      },
+      {
+        "date": "2026-04-01",
+        "strategy_equity": 197.51,
+        "benchmark_equity": 157.02,
+        "drawdown_pct": -17.51
+      },
+      {
+        "date": "2026-04-06",
+        "strategy_equity": 200.14,
+        "benchmark_equity": 158.09,
+        "drawdown_pct": -16.41
+      },
+      {
+        "date": "2026-04-13",
+        "strategy_equity": 208.89,
+        "benchmark_equity": 161.41,
+        "drawdown_pct": -12.76
+      },
+      {
+        "date": "2026-04-14",
+        "strategy_equity": 218.65,
+        "benchmark_equity": 162.47,
+        "drawdown_pct": -8.68
+      },
+      {
+        "date": "2026-04-20",
+        "strategy_equity": 221.1,
+        "benchmark_equity": 163.7,
+        "drawdown_pct": -7.66
+      },
+      {
+        "date": "2026-04-21",
+        "strategy_equity": 228.31,
+        "benchmark_equity": 161.07,
+        "drawdown_pct": -4.65
+      },
+      {
+        "date": "2026-04-24",
+        "strategy_equity": 234.94,
+        "benchmark_equity": 161.53,
+        "drawdown_pct": -1.88
+      },
+      {
+        "date": "2026-04-27",
+        "strategy_equity": 240.9,
+        "benchmark_equity": 161.12,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-04-28",
+        "strategy_equity": 247.35,
+        "benchmark_equity": 160.01,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-05-04",
+        "strategy_equity": 247.24,
+        "benchmark_equity": 160.27,
+        "drawdown_pct": -0.04
+      },
+      {
+        "date": "2026-05-05",
+        "strategy_equity": 250.08,
+        "benchmark_equity": 159.92,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-05-11",
+        "strategy_equity": 255.59,
+        "benchmark_equity": 162.65,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-05-12",
+        "strategy_equity": 261.23,
+        "benchmark_equity": 163.37,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-05-14",
+        "strategy_equity": 258.47,
+        "benchmark_equity": 163.26,
+        "drawdown_pct": -1.06
+      },
+      {
+        "date": "2026-05-15",
+        "strategy_equity": 269.17,
+        "benchmark_equity": 161.19,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-05-19",
+        "strategy_equity": 263.56,
+        "benchmark_equity": 160.75,
+        "drawdown_pct": -2.08
+      },
+      {
+        "date": "2026-05-21",
+        "strategy_equity": 265.52,
+        "benchmark_equity": 163.94,
+        "drawdown_pct": -1.36
+      },
+      {
+        "date": "2026-05-28",
+        "strategy_equity": 262.75,
+        "benchmark_equity": 164.45,
+        "drawdown_pct": -2.39
+      },
+      {
+        "date": "2026-05-29",
+        "strategy_equity": 265.73,
+        "benchmark_equity": 165.65,
+        "drawdown_pct": -1.28
+      },
+      {
+        "date": "2026-06-05",
+        "strategy_equity": 254.88,
+        "benchmark_equity": 163.96,
+        "drawdown_pct": -5.31
+      },
+      {
+        "date": "2026-06-08",
+        "strategy_equity": 252.24,
+        "benchmark_equity": 164.27,
+        "drawdown_pct": -6.29
+      },
+      {
+        "date": "2026-06-09",
+        "strategy_equity": 249.64,
+        "benchmark_equity": 163.95,
+        "drawdown_pct": -7.25
+      },
+      {
+        "date": "2026-06-10",
+        "strategy_equity": 244.29,
+        "benchmark_equity": 162.71,
+        "drawdown_pct": -9.24
+      },
+      {
+        "date": "2026-06-12",
+        "strategy_equity": 243.76,
+        "benchmark_equity": 166.45,
+        "drawdown_pct": -9.44
+      },
+      {
+        "date": "2026-06-15",
+        "strategy_equity": 253.55,
+        "benchmark_equity": 168.06,
+        "drawdown_pct": -5.81
+      },
+      {
+        "date": "2026-06-16",
+        "strategy_equity": 256.41,
+        "benchmark_equity": 168.61,
+        "drawdown_pct": -4.74
+      },
+      {
+        "date": "2026-06-17",
+        "strategy_equity": 267.12,
+        "benchmark_equity": 167.35,
+        "drawdown_pct": -0.76
+      },
+      {
+        "date": "2026-06-18",
+        "strategy_equity": 273.8,
+        "benchmark_equity": 166.6,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-06-19",
+        "strategy_equity": 277.25,
+        "benchmark_equity": 166.6,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-06-23",
+        "strategy_equity": 283.35,
+        "benchmark_equity": 166.4,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-06-24",
+        "strategy_equity": 277.53,
+        "benchmark_equity": 165.49,
+        "drawdown_pct": -2.06
+      },
+      {
+        "date": "2026-07-03",
+        "strategy_equity": 281.28,
+        "benchmark_equity": 167.93,
+        "drawdown_pct": -0.73
+      },
+      {
+        "date": "2026-07-07",
+        "strategy_equity": 275.51,
+        "benchmark_equity": 168.05,
+        "drawdown_pct": -2.77
+      },
+      {
+        "date": "2026-07-08",
+        "strategy_equity": 267.08,
+        "benchmark_equity": 166.44,
+        "drawdown_pct": -5.74
+      },
+      {
+        "date": "2026-07-13",
+        "strategy_equity": 264.33,
+        "benchmark_equity": 167.95,
+        "drawdown_pct": -6.71
+      },
+      {
+        "date": "2026-07-16",
+        "strategy_equity": 250.91,
+        "benchmark_equity": 168.37,
+        "drawdown_pct": -11.45
+      },
+      {
+        "date": "2026-07-17",
+        "strategy_equity": 243.21,
+        "benchmark_equity": 168.01,
+        "drawdown_pct": -14.17
+      },
+      {
+        "date": "2026-07-20",
+        "strategy_equity": 240.7,
+        "benchmark_equity": 166.56,
+        "drawdown_pct": -15.05
+      },
+      {
+        "date": "2026-07-23",
+        "strategy_equity": 243.5,
+        "benchmark_equity": 167.67,
+        "drawdown_pct": -14.07
+      },
+      {
+        "date": "2026-07-30",
+        "strategy_equity": 240.99,
+        "benchmark_equity": 169.16,
+        "drawdown_pct": -14.95
+      },
+      {
+        "date": "2026-08-10",
+        "strategy_equity": 246.0,
+        "benchmark_equity": 173.7,
+        "drawdown_pct": -13.18
+      },
+      {
+        "date": "2026-08-12",
+        "strategy_equity": 251.53,
+        "benchmark_equity": 174.67,
+        "drawdown_pct": -11.23
+      },
+      {
+        "date": "2026-08-14",
+        "strategy_equity": 257.06,
+        "benchmark_equity": 174.99,
+        "drawdown_pct": -9.28
+      },
+      {
+        "date": "2026-08-21",
+        "strategy_equity": 268.32,
+        "benchmark_equity": 174.47,
+        "drawdown_pct": -5.31
+      },
+      {
+        "date": "2026-08-24",
+        "strategy_equity": 276.23,
+        "benchmark_equity": 174.92,
+        "drawdown_pct": -2.51
+      },
+      {
+        "date": "2026-08-25",
+        "strategy_equity": 282.57,
+        "benchmark_equity": 176.08,
+        "drawdown_pct": -0.28
+      },
+      {
+        "date": "2026-08-28",
+        "strategy_equity": 294.22,
+        "benchmark_equity": 174.15,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-08-31",
+        "strategy_equity": 301.53,
+        "benchmark_equity": 172.8,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-01",
+        "strategy_equity": 308.52,
+        "benchmark_equity": 170.68,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-02",
+        "strategy_equity": 319.57,
+        "benchmark_equity": 171.95,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-03",
+        "strategy_equity": 320.87,
+        "benchmark_equity": 174.53,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-04",
+        "strategy_equity": 323.66,
+        "benchmark_equity": 173.96,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-08",
+        "strategy_equity": 330.78,
+        "benchmark_equity": 172.1,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-11",
+        "strategy_equity": 327.36,
+        "benchmark_equity": 170.07,
+        "drawdown_pct": -1.03
+      },
+      {
+        "date": "2026-09-16",
+        "strategy_equity": 338.08,
+        "benchmark_equity": 169.09,
+        "drawdown_pct": 0.0
+      },
+      {
+        "date": "2026-09-17",
+        "strategy_equity": 334.6,
+        "benchmark_equity": 170.92,
+        "drawdown_pct": -1.03
+      },
+      {
+        "date": "2026-09-30",
+        "strategy_equity": 331.16,
+        "benchmark_equity": 167.87,
+        "drawdown_pct": -2.05
+      },
+      {
+        "date": "2026-10-01",
+        "strategy_equity": 327.68,
+        "benchmark_equity": 167.49,
+        "drawdown_pct": -3.08
+      },
+      {
+        "date": "2026-10-02",
+        "strategy_equity": 324.31,
+        "benchmark_equity": 169.15,
+        "drawdown_pct": -4.07
+      },
+      {
+        "date": "2026-10-13",
+        "strategy_equity": 320.91,
+        "benchmark_equity": 171.44,
+        "drawdown_pct": -5.08
+      },
+      {
+        "date": "2026-10-14",
+        "strategy_equity": 307.72,
+        "benchmark_equity": 169.54,
+        "drawdown_pct": -8.98
+      },
+      {
+        "date": "2026-10-15",
+        "strategy_equity": 304.43,
+        "benchmark_equity": 172.17,
+        "drawdown_pct": -9.96
+      },
+      {
+        "date": "2026-10-19",
+        "strategy_equity": 301.26,
+        "benchmark_equity": 171.17,
+        "drawdown_pct": -10.89
+      },
+      {
+        "date": "2026-10-21",
+        "strategy_equity": 297.81,
+        "benchmark_equity": 173.06,
+        "drawdown_pct": -11.91
+      },
+      {
+        "date": "2026-10-22",
+        "strategy_equity": 279.04,
+        "benchmark_equity": 171.39,
+        "drawdown_pct": -17.46
+      },
+      {
+        "date": "2026-10-23",
+        "strategy_equity": 267.56,
+        "benchmark_equity": 170.51,
+        "drawdown_pct": -20.86
+      },
+      {
+        "date": "2026-10-26",
+        "strategy_equity": 264.81,
+        "benchmark_equity": 171.25,
+        "drawdown_pct": -21.67
+      },
+      {
+        "date": "2026-10-30",
+        "strategy_equity": 256.71,
+        "benchmark_equity": 169.7,
+        "drawdown_pct": -24.07
+      },
+      {
+        "date": "2026-11-02",
+        "strategy_equity": 254.04,
+        "benchmark_equity": 170.57,
+        "drawdown_pct": -24.86
+      },
+      {
+        "date": "2026-11-05",
+        "strategy_equity": 248.83,
+        "benchmark_equity": 169.63,
+        "drawdown_pct": -26.4
+      },
+      {
+        "date": "2026-11-06",
+        "strategy_equity": 250.62,
+        "benchmark_equity": 170.51,
+        "drawdown_pct": -25.87
+      },
+      {
+        "date": "2026-11-12",
+        "strategy_equity": 252.44,
+        "benchmark_equity": 172.17,
+        "drawdown_pct": -25.33
+      },
+      {
+        "date": "2026-11-13",
+        "strategy_equity": 249.82,
+        "benchmark_equity": 172.02,
+        "drawdown_pct": -26.11
+      },
+      {
+        "date": "2026-11-16",
+        "strategy_equity": 215.48,
+        "benchmark_equity": 170.19,
+        "drawdown_pct": -36.26
+      },
+      {
+        "date": "2026-11-17",
+        "strategy_equity": 213.18,
+        "benchmark_equity": 168.25,
+        "drawdown_pct": -36.94
+      },
+      {
+        "date": "2026-11-18",
+        "strategy_equity": 199.58,
+        "benchmark_equity": 164.74,
+        "drawdown_pct": -40.97
+      },
+      {
+        "date": "2026-11-19",
+        "strategy_equity": 185.41,
+        "benchmark_equity": 162.12,
+        "drawdown_pct": -45.16
+      },
+      {
+        "date": "2026-11-20",
+        "strategy_equity": 170.46,
+        "benchmark_equity": 158.13,
+        "drawdown_pct": -49.58
+      },
+      {
+        "date": "2026-11-25",
+        "strategy_equity": 158.28,
+        "benchmark_equity": 162.84,
+        "drawdown_pct": -53.18
+      },
+      {
+        "date": "2026-11-27",
+        "strategy_equity": 156.65,
+        "benchmark_equity": 165.99,
+        "drawdown_pct": -53.66
+      },
+      {
+        "date": "2026-12-09",
+        "strategy_equity": 159.96,
+        "benchmark_equity": 169.99,
+        "drawdown_pct": -52.69
+      },
+      {
+        "date": "2026-12-14",
+        "strategy_equity": 160.18,
+        "benchmark_equity": 163.86,
+        "drawdown_pct": -52.62
+      },
+      {
+        "date": "2026-12-15",
+        "strategy_equity": 170.94,
+        "benchmark_equity": 163.59,
+        "drawdown_pct": -49.44
+      }
+    ],
+    "win_rate_20d_pct": 46.7,
+    "avg_ret_20d_pct": 1.0,
+    "median_ret_20d_pct": 0.87,
+    "profit_factor_20d": 1.14,
+    "avg_max_dd_20d_pct": -53.66
+  },
+  "setups": {
+    "rsi_oversold_tailwind": {
+      "key": "rsi_oversold_tailwind",
+      "label": "RSI <= 35 + Metal > 50 SMA (Tailwind)",
+      "short_name": "Oversold + Tailwind",
+      "side": "long",
+      "sample_size": 151,
+      "n": 151,
+      "low_sample_warning": false,
+      "win_rate": 53.0,
+      "win_rate_pct": 53.0,
+      "gross_win_rate_pct": 53.0,
+      "profit_factor": 1.44,
+      "gross_profit_factor": 1.76,
+      "expectancy_r": 0.234,
+      "gross_expectancy_r": 0.363,
+      "payoff_ratio": 1.28,
+      "avg_days_held": 17.9,
+      "avg_net_return_pct": 2.13,
+      "avg_gross_return_pct": 3.58,
+      "median_net_return_pct": 5.41,
+      "total_strategy_return_pct": 40.31,
+      "max_drawdown_pct": 15.7,
+      "sharpe_ratio": 1.25,
+      "sortino_ratio": 2.2,
+      "profit_factor_ex_top3": 1.36,
+      "expectancy_ex_top3": 0.193,
+      "robustness_flag": "Robust",
+      "oos_validation": {
+        "in_sample": {
+          "n": 98,
+          "win_rate_pct": 56.1,
+          "expectancy_r": 0.309,
+          "profit_factor": 1.62,
+          "payoff_ratio": 1.27
+        },
+        "out_of_sample": {
+          "n": 53,
+          "win_rate_pct": 47.2,
+          "expectancy_r": 0.095,
+          "profit_factor": 1.17,
+          "payoff_ratio": 1.31
+        },
+        "oos_retention_pct": 30.7
+      },
+      "regime_matrix": {
+        "Bull": {
+          "n": 145,
+          "win_rate_pct": 51.7,
+          "expectancy_r": 0.198,
+          "profit_factor": 1.37,
+          "payoff_ratio": 1.28
+        },
+        "Sideways": {
+          "n": 1,
+          "win_rate_pct": 0.0,
+          "expectancy_r": -1.103,
+          "profit_factor": 0.0,
+          "payoff_ratio": 0.0
+        },
+        "Bear": {
+          "n": 5,
+          "win_rate_pct": 100.0,
+          "expectancy_r": 1.547,
+          "profit_factor": 99.99,
+          "payoff_ratio": 1.55
+        }
+      },
+      "mc_dd95": 16.0,
+      "mc_p5_return": 8.67,
+      "mc_median_return": 40.18,
+      "quarter_kelly_risk_pct": 2.5,
+      "exit_reason_counts": {
+        "SL Hit": 70,
+        "BE Stop": 8,
+        "20 SMA Trail": 31,
+        "3R Target": 36,
+        "Time Exit": 6
+      },
+      "equity_curve": [
+        {
+          "date": "2024-01-10",
+          "strategy_equity": 100.0,
+          "benchmark_equity": 100.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-01-15",
+          "strategy_equity": 98.81,
+          "benchmark_equity": 100.35,
+          "drawdown_pct": -1.19
+        },
+        {
+          "date": "2024-01-24",
+          "strategy_equity": 97.73,
+          "benchmark_equity": 100.17,
+          "drawdown_pct": -2.27
+        },
+        {
+          "date": "2024-01-25",
+          "strategy_equity": 96.59,
+          "benchmark_equity": 100.53,
+          "drawdown_pct": -3.41
+        },
+        {
+          "date": "2024-01-29",
+          "strategy_equity": 97.07,
+          "benchmark_equity": 101.0,
+          "drawdown_pct": -2.93
+        },
+        {
+          "date": "2024-02-05",
+          "strategy_equity": 95.92,
+          "benchmark_equity": 99.44,
+          "drawdown_pct": -4.08
+        },
+        {
+          "date": "2024-02-13",
+          "strategy_equity": 93.54,
+          "benchmark_equity": 98.07,
+          "drawdown_pct": -6.46
+        },
+        {
+          "date": "2024-02-21",
+          "strategy_equity": 94.51,
+          "benchmark_equity": 100.87,
+          "drawdown_pct": -5.49
+        },
+        {
+          "date": "2024-02-22",
+          "strategy_equity": 93.33,
+          "benchmark_equity": 101.57,
+          "drawdown_pct": -6.67
+        },
+        {
+          "date": "2024-02-27",
+          "strategy_equity": 92.36,
+          "benchmark_equity": 101.57,
+          "drawdown_pct": -7.64
+        },
+        {
+          "date": "2024-02-28",
+          "strategy_equity": 90.16,
+          "benchmark_equity": 101.21,
+          "drawdown_pct": -9.84
+        },
+        {
+          "date": "2024-02-29",
+          "strategy_equity": 91.87,
+          "benchmark_equity": 101.78,
+          "drawdown_pct": -8.13
+        },
+        {
+          "date": "2024-03-06",
+          "strategy_equity": 92.01,
+          "benchmark_equity": 102.88,
+          "drawdown_pct": -7.99
+        },
+        {
+          "date": "2024-03-07",
+          "strategy_equity": 93.83,
+          "benchmark_equity": 103.84,
+          "drawdown_pct": -6.17
+        },
+        {
+          "date": "2024-03-11",
+          "strategy_equity": 95.59,
+          "benchmark_equity": 103.72,
+          "drawdown_pct": -4.41
+        },
+        {
+          "date": "2024-03-13",
+          "strategy_equity": 94.48,
+          "benchmark_equity": 104.67,
+          "drawdown_pct": -5.52
+        },
+        {
+          "date": "2024-03-18",
+          "strategy_equity": 96.54,
+          "benchmark_equity": 104.04,
+          "drawdown_pct": -3.46
+        },
+        {
+          "date": "2024-03-19",
+          "strategy_equity": 98.67,
+          "benchmark_equity": 104.15,
+          "drawdown_pct": -1.33
+        },
+        {
+          "date": "2024-03-21",
+          "strategy_equity": 100.74,
+          "benchmark_equity": 105.23,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-03-26",
+          "strategy_equity": 101.28,
+          "benchmark_equity": 104.4,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-04-12",
+          "strategy_equity": 103.48,
+          "benchmark_equity": 104.34,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-04-26",
+          "strategy_equity": 105.54,
+          "benchmark_equity": 104.67,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-05-03",
+          "strategy_equity": 106.74,
+          "benchmark_equity": 104.56,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-05-15",
+          "strategy_equity": 105.58,
+          "benchmark_equity": 106.17,
+          "drawdown_pct": -1.08
+        },
+        {
+          "date": "2024-05-16",
+          "strategy_equity": 107.68,
+          "benchmark_equity": 106.24,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-05-22",
+          "strategy_equity": 106.42,
+          "benchmark_equity": 106.47,
+          "drawdown_pct": -1.17
+        },
+        {
+          "date": "2024-06-04",
+          "strategy_equity": 105.31,
+          "benchmark_equity": 104.71,
+          "drawdown_pct": -2.2
+        },
+        {
+          "date": "2024-06-17",
+          "strategy_equity": 106.04,
+          "benchmark_equity": 102.85,
+          "drawdown_pct": -1.52
+        },
+        {
+          "date": "2024-06-21",
+          "strategy_equity": 104.66,
+          "benchmark_equity": 102.69,
+          "drawdown_pct": -2.8
+        },
+        {
+          "date": "2024-06-25",
+          "strategy_equity": 105.02,
+          "benchmark_equity": 103.81,
+          "drawdown_pct": -2.47
+        },
+        {
+          "date": "2024-06-26",
+          "strategy_equity": 103.79,
+          "benchmark_equity": 103.83,
+          "drawdown_pct": -3.61
+        },
+        {
+          "date": "2024-07-05",
+          "strategy_equity": 104.0,
+          "benchmark_equity": 105.1,
+          "drawdown_pct": -3.42
+        },
+        {
+          "date": "2024-07-15",
+          "strategy_equity": 106.27,
+          "benchmark_equity": 108.4,
+          "drawdown_pct": -1.3
+        },
+        {
+          "date": "2024-07-16",
+          "strategy_equity": 107.71,
+          "benchmark_equity": 109.56,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-07-25",
+          "strategy_equity": 106.54,
+          "benchmark_equity": 107.71,
+          "drawdown_pct": -1.08
+        },
+        {
+          "date": "2024-08-01",
+          "strategy_equity": 107.61,
+          "benchmark_equity": 108.26,
+          "drawdown_pct": -0.09
+        },
+        {
+          "date": "2024-08-02",
+          "strategy_equity": 106.43,
+          "benchmark_equity": 105.9,
+          "drawdown_pct": -1.18
+        },
+        {
+          "date": "2024-08-28",
+          "strategy_equity": 110.06,
+          "benchmark_equity": 110.18,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-08-30",
+          "strategy_equity": 109.25,
+          "benchmark_equity": 111.23,
+          "drawdown_pct": -0.74
+        },
+        {
+          "date": "2024-09-03",
+          "strategy_equity": 111.47,
+          "benchmark_equity": 109.78,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-09-05",
+          "strategy_equity": 110.05,
+          "benchmark_equity": 109.52,
+          "drawdown_pct": -1.27
+        },
+        {
+          "date": "2024-09-06",
+          "strategy_equity": 108.92,
+          "benchmark_equity": 108.54,
+          "drawdown_pct": -2.28
+        },
+        {
+          "date": "2024-09-11",
+          "strategy_equity": 105.1,
+          "benchmark_equity": 110.59,
+          "drawdown_pct": -5.71
+        },
+        {
+          "date": "2024-09-12",
+          "strategy_equity": 107.22,
+          "benchmark_equity": 111.84,
+          "drawdown_pct": -3.8
+        },
+        {
+          "date": "2024-09-13",
+          "strategy_equity": 112.1,
+          "benchmark_equity": 112.29,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-02",
+          "strategy_equity": 114.42,
+          "benchmark_equity": 114.35,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-04",
+          "strategy_equity": 116.66,
+          "benchmark_equity": 115.12,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-08",
+          "strategy_equity": 118.03,
+          "benchmark_equity": 114.69,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-16",
+          "strategy_equity": 116.56,
+          "benchmark_equity": 117.02,
+          "drawdown_pct": -1.24
+        },
+        {
+          "date": "2024-10-17",
+          "strategy_equity": 118.77,
+          "benchmark_equity": 117.63,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-21",
+          "strategy_equity": 120.11,
+          "benchmark_equity": 117.79,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-22",
+          "strategy_equity": 122.64,
+          "benchmark_equity": 117.63,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-30",
+          "strategy_equity": 121.31,
+          "benchmark_equity": 116.76,
+          "drawdown_pct": -1.08
+        },
+        {
+          "date": "2024-11-06",
+          "strategy_equity": 118.37,
+          "benchmark_equity": 117.38,
+          "drawdown_pct": -3.48
+        },
+        {
+          "date": "2024-11-12",
+          "strategy_equity": 117.14,
+          "benchmark_equity": 118.74,
+          "drawdown_pct": -4.49
+        },
+        {
+          "date": "2024-11-14",
+          "strategy_equity": 119.46,
+          "benchmark_equity": 119.34,
+          "drawdown_pct": -2.59
+        },
+        {
+          "date": "2024-11-15",
+          "strategy_equity": 118.23,
+          "benchmark_equity": 118.59,
+          "drawdown_pct": -3.6
+        },
+        {
+          "date": "2024-11-19",
+          "strategy_equity": 119.05,
+          "benchmark_equity": 119.16,
+          "drawdown_pct": -2.92
+        },
+        {
+          "date": "2024-12-19",
+          "strategy_equity": 117.04,
+          "benchmark_equity": 116.32,
+          "drawdown_pct": -4.56
+        },
+        {
+          "date": "2024-12-31",
+          "strategy_equity": 118.28,
+          "benchmark_equity": 117.81,
+          "drawdown_pct": -3.55
+        },
+        {
+          "date": "2025-01-29",
+          "strategy_equity": 120.79,
+          "benchmark_equity": 121.36,
+          "drawdown_pct": -1.51
+        },
+        {
+          "date": "2025-02-05",
+          "strategy_equity": 126.27,
+          "benchmark_equity": 121.82,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-02-06",
+          "strategy_equity": 124.97,
+          "benchmark_equity": 121.65,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2025-02-19",
+          "strategy_equity": 125.9,
+          "benchmark_equity": 122.09,
+          "drawdown_pct": -0.29
+        },
+        {
+          "date": "2025-02-20",
+          "strategy_equity": 127.2,
+          "benchmark_equity": 121.56,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-02-21",
+          "strategy_equity": 129.97,
+          "benchmark_equity": 119.81,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-02-27",
+          "strategy_equity": 128.6,
+          "benchmark_equity": 119.72,
+          "drawdown_pct": -1.05
+        },
+        {
+          "date": "2025-02-28",
+          "strategy_equity": 126.73,
+          "benchmark_equity": 120.98,
+          "drawdown_pct": -2.49
+        },
+        {
+          "date": "2025-03-11",
+          "strategy_equity": 125.22,
+          "benchmark_equity": 115.53,
+          "drawdown_pct": -3.65
+        },
+        {
+          "date": "2025-03-18",
+          "strategy_equity": 129.14,
+          "benchmark_equity": 117.71,
+          "drawdown_pct": -0.63
+        },
+        {
+          "date": "2025-03-27",
+          "strategy_equity": 130.08,
+          "benchmark_equity": 119.88,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-03-28",
+          "strategy_equity": 130.99,
+          "benchmark_equity": 117.96,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-02",
+          "strategy_equity": 133.84,
+          "benchmark_equity": 120.57,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-03",
+          "strategy_equity": 132.43,
+          "benchmark_equity": 115.94,
+          "drawdown_pct": -1.06
+        },
+        {
+          "date": "2025-04-04",
+          "strategy_equity": 129.64,
+          "benchmark_equity": 110.5,
+          "drawdown_pct": -3.14
+        },
+        {
+          "date": "2025-04-07",
+          "strategy_equity": 125.48,
+          "benchmark_equity": 108.91,
+          "drawdown_pct": -6.25
+        },
+        {
+          "date": "2025-04-15",
+          "strategy_equity": 128.25,
+          "benchmark_equity": 114.67,
+          "drawdown_pct": -4.18
+        },
+        {
+          "date": "2025-04-23",
+          "strategy_equity": 129.87,
+          "benchmark_equity": 116.6,
+          "drawdown_pct": -2.97
+        },
+        {
+          "date": "2025-04-29",
+          "strategy_equity": 132.57,
+          "benchmark_equity": 118.51,
+          "drawdown_pct": -0.95
+        },
+        {
+          "date": "2025-05-02",
+          "strategy_equity": 135.38,
+          "benchmark_equity": 119.26,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-21",
+          "strategy_equity": 136.77,
+          "benchmark_equity": 123.11,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-06-12",
+          "strategy_equity": 135.36,
+          "benchmark_equity": 126.81,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2025-06-30",
+          "strategy_equity": 136.92,
+          "benchmark_equity": 127.96,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-02",
+          "strategy_equity": 137.0,
+          "benchmark_equity": 128.02,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-08",
+          "strategy_equity": 138.57,
+          "benchmark_equity": 128.18,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-15",
+          "strategy_equity": 141.21,
+          "benchmark_equity": 128.89,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-17",
+          "strategy_equity": 144.17,
+          "benchmark_equity": 130.48,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-08-11",
+          "strategy_equity": 142.69,
+          "benchmark_equity": 132.33,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2025-08-13",
+          "strategy_equity": 141.22,
+          "benchmark_equity": 133.37,
+          "drawdown_pct": -2.05
+        },
+        {
+          "date": "2025-08-14",
+          "strategy_equity": 144.3,
+          "benchmark_equity": 133.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-08-19",
+          "strategy_equity": 142.69,
+          "benchmark_equity": 132.56,
+          "drawdown_pct": -1.12
+        },
+        {
+          "date": "2025-09-09",
+          "strategy_equity": 145.81,
+          "benchmark_equity": 138.47,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-09-10",
+          "strategy_equity": 148.83,
+          "benchmark_equity": 139.02,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-10-21",
+          "strategy_equity": 147.18,
+          "benchmark_equity": 142.4,
+          "drawdown_pct": -1.11
+        },
+        {
+          "date": "2025-10-27",
+          "strategy_equity": 145.67,
+          "benchmark_equity": 144.24,
+          "drawdown_pct": -2.12
+        },
+        {
+          "date": "2025-11-04",
+          "strategy_equity": 147.2,
+          "benchmark_equity": 141.87,
+          "drawdown_pct": -1.1
+        },
+        {
+          "date": "2025-11-06",
+          "strategy_equity": 145.69,
+          "benchmark_equity": 142.3,
+          "drawdown_pct": -2.11
+        },
+        {
+          "date": "2025-12-09",
+          "strategy_equity": 147.04,
+          "benchmark_equity": 148.86,
+          "drawdown_pct": -1.21
+        },
+        {
+          "date": "2025-12-15",
+          "strategy_equity": 149.83,
+          "benchmark_equity": 150.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-12-17",
+          "strategy_equity": 151.06,
+          "benchmark_equity": 148.88,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-12",
+          "strategy_equity": 154.24,
+          "benchmark_equity": 156.63,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-29",
+          "strategy_equity": 157.06,
+          "benchmark_equity": 157.3,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-02-26",
+          "strategy_equity": 159.32,
+          "benchmark_equity": 164.38,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-05",
+          "strategy_equity": 164.47,
+          "benchmark_equity": 160.13,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-12",
+          "strategy_equity": 166.44,
+          "benchmark_equity": 156.46,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-13",
+          "strategy_equity": 164.73,
+          "benchmark_equity": 155.04,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-03-18",
+          "strategy_equity": 163.04,
+          "benchmark_equity": 153.95,
+          "drawdown_pct": -2.05
+        },
+        {
+          "date": "2026-03-19",
+          "strategy_equity": 148.05,
+          "benchmark_equity": 151.77,
+          "drawdown_pct": -11.05
+        },
+        {
+          "date": "2026-03-20",
+          "strategy_equity": 146.53,
+          "benchmark_equity": 149.21,
+          "drawdown_pct": -11.97
+        },
+        {
+          "date": "2026-05-15",
+          "strategy_equity": 151.51,
+          "benchmark_equity": 161.19,
+          "drawdown_pct": -8.97
+        },
+        {
+          "date": "2026-07-08",
+          "strategy_equity": 149.96,
+          "benchmark_equity": 166.44,
+          "drawdown_pct": -9.91
+        },
+        {
+          "date": "2026-07-23",
+          "strategy_equity": 151.7,
+          "benchmark_equity": 167.67,
+          "drawdown_pct": -8.86
+        },
+        {
+          "date": "2026-08-28",
+          "strategy_equity": 153.72,
+          "benchmark_equity": 174.15,
+          "drawdown_pct": -7.64
+        },
+        {
+          "date": "2026-09-03",
+          "strategy_equity": 154.35,
+          "benchmark_equity": 174.53,
+          "drawdown_pct": -7.26
+        },
+        {
+          "date": "2026-09-30",
+          "strategy_equity": 152.77,
+          "benchmark_equity": 167.87,
+          "drawdown_pct": -8.22
+        },
+        {
+          "date": "2026-10-14",
+          "strategy_equity": 149.61,
+          "benchmark_equity": 169.54,
+          "drawdown_pct": -10.12
+        },
+        {
+          "date": "2026-10-22",
+          "strategy_equity": 146.25,
+          "benchmark_equity": 171.39,
+          "drawdown_pct": -12.13
+        },
+        {
+          "date": "2026-10-30",
+          "strategy_equity": 144.75,
+          "benchmark_equity": 169.7,
+          "drawdown_pct": -13.03
+        },
+        {
+          "date": "2026-11-05",
+          "strategy_equity": 143.25,
+          "benchmark_equity": 169.63,
+          "drawdown_pct": -13.93
+        },
+        {
+          "date": "2026-11-16",
+          "strategy_equity": 141.77,
+          "benchmark_equity": 170.19,
+          "drawdown_pct": -14.82
+        },
+        {
+          "date": "2026-11-19",
+          "strategy_equity": 140.31,
+          "benchmark_equity": 162.12,
+          "drawdown_pct": -15.7
+        }
+      ],
+      "win_rate_20d_pct": 53.0,
+      "avg_ret_20d_pct": 2.13,
+      "median_ret_20d_pct": 4.6,
+      "profit_factor_20d": 1.44,
+      "avg_max_dd_20d_pct": -15.7
+    },
+    "rsi_oversold_headwind": {
+      "key": "rsi_oversold_headwind",
+      "label": "RSI <= 35 + Metal < 50 SMA (Headwind)",
+      "short_name": "Oversold + Headwind",
+      "side": "long",
+      "sample_size": 325,
+      "n": 325,
+      "low_sample_warning": false,
+      "win_rate": 46.5,
+      "win_rate_pct": 46.5,
+      "gross_win_rate_pct": 46.5,
+      "profit_factor": 1.2,
+      "gross_profit_factor": 1.38,
+      "expectancy_r": 0.111,
+      "gross_expectancy_r": 0.199,
+      "payoff_ratio": 1.38,
+      "avg_days_held": 17.2,
+      "avg_net_return_pct": 1.78,
+      "avg_gross_return_pct": 2.85,
+      "median_net_return_pct": -7.67,
+      "total_strategy_return_pct": 39.66,
+      "max_drawdown_pct": 47.06,
+      "sharpe_ratio": 0.9,
+      "sortino_ratio": 1.52,
+      "profit_factor_ex_top3": 1.16,
+      "expectancy_ex_top3": 0.09,
+      "robustness_flag": "Outlier-Dependent",
+      "oos_validation": {
+        "in_sample": {
+          "n": 211,
+          "win_rate_pct": 56.4,
+          "expectancy_r": 0.37,
+          "profit_factor": 1.78,
+          "payoff_ratio": 1.38
+        },
+        "out_of_sample": {
+          "n": 114,
+          "win_rate_pct": 28.1,
+          "expectancy_r": -0.367,
+          "profit_factor": 0.48,
+          "payoff_ratio": 1.23
+        },
+        "oos_retention_pct": -99.2
+      },
+      "regime_matrix": {
+        "Bull": {
+          "n": 278,
+          "win_rate_pct": 45.3,
+          "expectancy_r": 0.081,
+          "profit_factor": 1.14,
+          "payoff_ratio": 1.37
+        },
+        "Sideways": {
+          "n": 22,
+          "win_rate_pct": 31.8,
+          "expectancy_r": -0.198,
+          "profit_factor": 0.6,
+          "payoff_ratio": 1.28
+        },
+        "Bear": {
+          "n": 25,
+          "win_rate_pct": 72.0,
+          "expectancy_r": 0.724,
+          "profit_factor": 3.58,
+          "payoff_ratio": 1.39
+        }
+      },
+      "mc_dd95": 26.85,
+      "mc_p5_return": -3.65,
+      "mc_median_return": 39.77,
+      "quarter_kelly_risk_pct": 1.93,
+      "exit_reason_counts": {
+        "SL Hit": 164,
+        "20 SMA Trail": 74,
+        "BE Stop": 7,
+        "3R Target": 53,
+        "Time Exit": 27
+      },
+      "equity_curve": [
+        {
+          "date": "2024-01-10",
+          "strategy_equity": 100.0,
+          "benchmark_equity": 100.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-01-11",
+          "strategy_equity": 98.94,
+          "benchmark_equity": 99.66,
+          "drawdown_pct": -1.06
+        },
+        {
+          "date": "2024-01-16",
+          "strategy_equity": 99.92,
+          "benchmark_equity": 99.8,
+          "drawdown_pct": -0.08
+        },
+        {
+          "date": "2024-01-17",
+          "strategy_equity": 97.67,
+          "benchmark_equity": 98.6,
+          "drawdown_pct": -2.33
+        },
+        {
+          "date": "2024-01-18",
+          "strategy_equity": 94.11,
+          "benchmark_equity": 98.89,
+          "drawdown_pct": -5.89
+        },
+        {
+          "date": "2024-01-24",
+          "strategy_equity": 93.09,
+          "benchmark_equity": 100.17,
+          "drawdown_pct": -6.91
+        },
+        {
+          "date": "2024-01-25",
+          "strategy_equity": 92.0,
+          "benchmark_equity": 100.53,
+          "drawdown_pct": -8.0
+        },
+        {
+          "date": "2024-01-29",
+          "strategy_equity": 91.7,
+          "benchmark_equity": 101.0,
+          "drawdown_pct": -8.3
+        },
+        {
+          "date": "2024-01-31",
+          "strategy_equity": 90.49,
+          "benchmark_equity": 100.15,
+          "drawdown_pct": -9.51
+        },
+        {
+          "date": "2024-02-05",
+          "strategy_equity": 91.1,
+          "benchmark_equity": 99.44,
+          "drawdown_pct": -8.9
+        },
+        {
+          "date": "2024-02-07",
+          "strategy_equity": 90.04,
+          "benchmark_equity": 99.9,
+          "drawdown_pct": -9.96
+        },
+        {
+          "date": "2024-02-08",
+          "strategy_equity": 88.92,
+          "benchmark_equity": 99.67,
+          "drawdown_pct": -11.08
+        },
+        {
+          "date": "2024-02-14",
+          "strategy_equity": 86.93,
+          "benchmark_equity": 99.52,
+          "drawdown_pct": -13.07
+        },
+        {
+          "date": "2024-02-22",
+          "strategy_equity": 83.74,
+          "benchmark_equity": 101.57,
+          "drawdown_pct": -16.26
+        },
+        {
+          "date": "2024-02-23",
+          "strategy_equity": 82.86,
+          "benchmark_equity": 102.02,
+          "drawdown_pct": -17.14
+        },
+        {
+          "date": "2024-02-27",
+          "strategy_equity": 81.93,
+          "benchmark_equity": 101.57,
+          "drawdown_pct": -18.07
+        },
+        {
+          "date": "2024-02-28",
+          "strategy_equity": 80.84,
+          "benchmark_equity": 101.21,
+          "drawdown_pct": -19.16
+        },
+        {
+          "date": "2024-03-04",
+          "strategy_equity": 82.38,
+          "benchmark_equity": 102.58,
+          "drawdown_pct": -17.62
+        },
+        {
+          "date": "2024-03-07",
+          "strategy_equity": 84.01,
+          "benchmark_equity": 103.84,
+          "drawdown_pct": -15.99
+        },
+        {
+          "date": "2024-03-08",
+          "strategy_equity": 85.01,
+          "benchmark_equity": 103.56,
+          "drawdown_pct": -14.99
+        },
+        {
+          "date": "2024-03-11",
+          "strategy_equity": 86.6,
+          "benchmark_equity": 103.72,
+          "drawdown_pct": -13.4
+        },
+        {
+          "date": "2024-03-13",
+          "strategy_equity": 85.59,
+          "benchmark_equity": 104.67,
+          "drawdown_pct": -14.41
+        },
+        {
+          "date": "2024-03-14",
+          "strategy_equity": 86.29,
+          "benchmark_equity": 104.0,
+          "drawdown_pct": -13.71
+        },
+        {
+          "date": "2024-03-19",
+          "strategy_equity": 86.9,
+          "benchmark_equity": 104.15,
+          "drawdown_pct": -13.1
+        },
+        {
+          "date": "2024-03-25",
+          "strategy_equity": 90.47,
+          "benchmark_equity": 104.54,
+          "drawdown_pct": -9.53
+        },
+        {
+          "date": "2024-03-26",
+          "strategy_equity": 92.71,
+          "benchmark_equity": 104.4,
+          "drawdown_pct": -7.29
+        },
+        {
+          "date": "2024-04-01",
+          "strategy_equity": 94.74,
+          "benchmark_equity": 105.7,
+          "drawdown_pct": -5.26
+        },
+        {
+          "date": "2024-04-04",
+          "strategy_equity": 97.97,
+          "benchmark_equity": 105.06,
+          "drawdown_pct": -2.03
+        },
+        {
+          "date": "2024-04-15",
+          "strategy_equity": 98.72,
+          "benchmark_equity": 103.58,
+          "drawdown_pct": -1.28
+        },
+        {
+          "date": "2024-04-22",
+          "strategy_equity": 97.7,
+          "benchmark_equity": 104.2,
+          "drawdown_pct": -2.3
+        },
+        {
+          "date": "2024-05-17",
+          "strategy_equity": 99.85,
+          "benchmark_equity": 107.03,
+          "drawdown_pct": -0.15
+        },
+        {
+          "date": "2024-06-12",
+          "strategy_equity": 98.57,
+          "benchmark_equity": 104.63,
+          "drawdown_pct": -1.43
+        },
+        {
+          "date": "2024-06-19",
+          "strategy_equity": 97.48,
+          "benchmark_equity": 102.51,
+          "drawdown_pct": -2.52
+        },
+        {
+          "date": "2024-06-21",
+          "strategy_equity": 95.22,
+          "benchmark_equity": 102.69,
+          "drawdown_pct": -4.78
+        },
+        {
+          "date": "2024-06-24",
+          "strategy_equity": 94.22,
+          "benchmark_equity": 104.09,
+          "drawdown_pct": -5.78
+        },
+        {
+          "date": "2024-06-25",
+          "strategy_equity": 91.96,
+          "benchmark_equity": 103.81,
+          "drawdown_pct": -8.04
+        },
+        {
+          "date": "2024-06-26",
+          "strategy_equity": 90.88,
+          "benchmark_equity": 103.83,
+          "drawdown_pct": -9.12
+        },
+        {
+          "date": "2024-07-15",
+          "strategy_equity": 92.87,
+          "benchmark_equity": 108.4,
+          "drawdown_pct": -7.13
+        },
+        {
+          "date": "2024-07-18",
+          "strategy_equity": 91.8,
+          "benchmark_equity": 108.28,
+          "drawdown_pct": -8.2
+        },
+        {
+          "date": "2024-07-24",
+          "strategy_equity": 90.86,
+          "benchmark_equity": 107.86,
+          "drawdown_pct": -9.14
+        },
+        {
+          "date": "2024-07-25",
+          "strategy_equity": 88.98,
+          "benchmark_equity": 107.71,
+          "drawdown_pct": -11.02
+        },
+        {
+          "date": "2024-07-29",
+          "strategy_equity": 90.76,
+          "benchmark_equity": 108.53,
+          "drawdown_pct": -9.24
+        },
+        {
+          "date": "2024-08-01",
+          "strategy_equity": 90.43,
+          "benchmark_equity": 108.26,
+          "drawdown_pct": -9.57
+        },
+        {
+          "date": "2024-08-02",
+          "strategy_equity": 88.46,
+          "benchmark_equity": 105.9,
+          "drawdown_pct": -11.54
+        },
+        {
+          "date": "2024-08-06",
+          "strategy_equity": 87.55,
+          "benchmark_equity": 104.72,
+          "drawdown_pct": -12.45
+        },
+        {
+          "date": "2024-08-07",
+          "strategy_equity": 86.64,
+          "benchmark_equity": 104.25,
+          "drawdown_pct": -13.36
+        },
+        {
+          "date": "2024-08-09",
+          "strategy_equity": 88.36,
+          "benchmark_equity": 106.3,
+          "drawdown_pct": -11.64
+        },
+        {
+          "date": "2024-08-16",
+          "strategy_equity": 86.44,
+          "benchmark_equity": 109.84,
+          "drawdown_pct": -13.56
+        },
+        {
+          "date": "2024-08-22",
+          "strategy_equity": 85.43,
+          "benchmark_equity": 109.76,
+          "drawdown_pct": -14.57
+        },
+        {
+          "date": "2024-08-27",
+          "strategy_equity": 86.18,
+          "benchmark_equity": 110.82,
+          "drawdown_pct": -13.82
+        },
+        {
+          "date": "2024-09-03",
+          "strategy_equity": 86.47,
+          "benchmark_equity": 109.78,
+          "drawdown_pct": -13.53
+        },
+        {
+          "date": "2024-09-05",
+          "strategy_equity": 85.57,
+          "benchmark_equity": 109.52,
+          "drawdown_pct": -14.43
+        },
+        {
+          "date": "2024-09-10",
+          "strategy_equity": 83.75,
+          "benchmark_equity": 109.59,
+          "drawdown_pct": -16.25
+        },
+        {
+          "date": "2024-09-13",
+          "strategy_equity": 85.41,
+          "benchmark_equity": 112.29,
+          "drawdown_pct": -14.59
+        },
+        {
+          "date": "2024-09-16",
+          "strategy_equity": 87.04,
+          "benchmark_equity": 112.92,
+          "drawdown_pct": -12.96
+        },
+        {
+          "date": "2024-09-18",
+          "strategy_equity": 88.12,
+          "benchmark_equity": 112.4,
+          "drawdown_pct": -11.88
+        },
+        {
+          "date": "2024-09-24",
+          "strategy_equity": 90.05,
+          "benchmark_equity": 114.12,
+          "drawdown_pct": -9.95
+        },
+        {
+          "date": "2024-09-26",
+          "strategy_equity": 94.11,
+          "benchmark_equity": 114.5,
+          "drawdown_pct": -5.89
+        },
+        {
+          "date": "2024-09-27",
+          "strategy_equity": 95.47,
+          "benchmark_equity": 114.14,
+          "drawdown_pct": -4.53
+        },
+        {
+          "date": "2024-09-30",
+          "strategy_equity": 97.3,
+          "benchmark_equity": 114.35,
+          "drawdown_pct": -2.7
+        },
+        {
+          "date": "2024-10-03",
+          "strategy_equity": 98.21,
+          "benchmark_equity": 114.19,
+          "drawdown_pct": -1.79
+        },
+        {
+          "date": "2024-10-04",
+          "strategy_equity": 100.38,
+          "benchmark_equity": 115.12,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-08",
+          "strategy_equity": 100.72,
+          "benchmark_equity": 114.69,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-09",
+          "strategy_equity": 103.07,
+          "benchmark_equity": 115.41,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-10-28",
+          "strategy_equity": 105.11,
+          "benchmark_equity": 117.04,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-11-12",
+          "strategy_equity": 104.01,
+          "benchmark_equity": 118.74,
+          "drawdown_pct": -1.05
+        },
+        {
+          "date": "2024-11-14",
+          "strategy_equity": 104.69,
+          "benchmark_equity": 119.34,
+          "drawdown_pct": -0.4
+        },
+        {
+          "date": "2024-11-20",
+          "strategy_equity": 103.62,
+          "benchmark_equity": 119.28,
+          "drawdown_pct": -1.42
+        },
+        {
+          "date": "2024-11-22",
+          "strategy_equity": 102.47,
+          "benchmark_equity": 121.22,
+          "drawdown_pct": -2.51
+        },
+        {
+          "date": "2024-11-26",
+          "strategy_equity": 103.86,
+          "benchmark_equity": 121.04,
+          "drawdown_pct": -1.19
+        },
+        {
+          "date": "2024-12-02",
+          "strategy_equity": 102.61,
+          "benchmark_equity": 121.92,
+          "drawdown_pct": -2.38
+        },
+        {
+          "date": "2024-12-03",
+          "strategy_equity": 103.9,
+          "benchmark_equity": 122.14,
+          "drawdown_pct": -1.15
+        },
+        {
+          "date": "2024-12-13",
+          "strategy_equity": 103.89,
+          "benchmark_equity": 120.41,
+          "drawdown_pct": -1.16
+        },
+        {
+          "date": "2024-12-16",
+          "strategy_equity": 104.84,
+          "benchmark_equity": 119.81,
+          "drawdown_pct": -0.26
+        },
+        {
+          "date": "2024-12-17",
+          "strategy_equity": 107.38,
+          "benchmark_equity": 119.68,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-12-18",
+          "strategy_equity": 108.83,
+          "benchmark_equity": 117.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-12-19",
+          "strategy_equity": 108.0,
+          "benchmark_equity": 116.32,
+          "drawdown_pct": -0.77
+        },
+        {
+          "date": "2025-01-08",
+          "strategy_equity": 111.06,
+          "benchmark_equity": 119.35,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-01-13",
+          "strategy_equity": 112.12,
+          "benchmark_equity": 116.9,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-01-15",
+          "strategy_equity": 111.84,
+          "benchmark_equity": 118.1,
+          "drawdown_pct": -0.25
+        },
+        {
+          "date": "2025-01-16",
+          "strategy_equity": 113.11,
+          "benchmark_equity": 118.37,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-01-22",
+          "strategy_equity": 114.4,
+          "benchmark_equity": 120.59,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-01-27",
+          "strategy_equity": 117.36,
+          "benchmark_equity": 120.49,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-01-30",
+          "strategy_equity": 119.66,
+          "benchmark_equity": 122.96,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-02-03",
+          "strategy_equity": 118.12,
+          "benchmark_equity": 120.26,
+          "drawdown_pct": -1.29
+        },
+        {
+          "date": "2025-02-06",
+          "strategy_equity": 119.03,
+          "benchmark_equity": 121.65,
+          "drawdown_pct": -0.53
+        },
+        {
+          "date": "2025-02-07",
+          "strategy_equity": 117.81,
+          "benchmark_equity": 121.22,
+          "drawdown_pct": -1.55
+        },
+        {
+          "date": "2025-02-14",
+          "strategy_equity": 116.59,
+          "benchmark_equity": 121.41,
+          "drawdown_pct": -2.57
+        },
+        {
+          "date": "2025-02-18",
+          "strategy_equity": 118.78,
+          "benchmark_equity": 122.2,
+          "drawdown_pct": -0.74
+        },
+        {
+          "date": "2025-02-21",
+          "strategy_equity": 117.54,
+          "benchmark_equity": 119.81,
+          "drawdown_pct": -1.77
+        },
+        {
+          "date": "2025-02-24",
+          "strategy_equity": 119.19,
+          "benchmark_equity": 119.83,
+          "drawdown_pct": -0.39
+        },
+        {
+          "date": "2025-02-28",
+          "strategy_equity": 117.92,
+          "benchmark_equity": 120.98,
+          "drawdown_pct": -1.45
+        },
+        {
+          "date": "2025-03-04",
+          "strategy_equity": 116.71,
+          "benchmark_equity": 117.07,
+          "drawdown_pct": -2.47
+        },
+        {
+          "date": "2025-03-10",
+          "strategy_equity": 119.51,
+          "benchmark_equity": 116.16,
+          "drawdown_pct": -0.13
+        },
+        {
+          "date": "2025-03-18",
+          "strategy_equity": 120.39,
+          "benchmark_equity": 117.71,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-03-19",
+          "strategy_equity": 121.59,
+          "benchmark_equity": 119.44,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-03-27",
+          "strategy_equity": 122.69,
+          "benchmark_equity": 119.88,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-04",
+          "strategy_equity": 120.14,
+          "benchmark_equity": 110.5,
+          "drawdown_pct": -2.08
+        },
+        {
+          "date": "2025-04-07",
+          "strategy_equity": 118.77,
+          "benchmark_equity": 108.91,
+          "drawdown_pct": -3.2
+        },
+        {
+          "date": "2025-04-09",
+          "strategy_equity": 117.32,
+          "benchmark_equity": 113.04,
+          "drawdown_pct": -4.38
+        },
+        {
+          "date": "2025-04-10",
+          "strategy_equity": 118.58,
+          "benchmark_equity": 109.65,
+          "drawdown_pct": -3.35
+        },
+        {
+          "date": "2025-04-14",
+          "strategy_equity": 120.23,
+          "benchmark_equity": 113.71,
+          "drawdown_pct": -2.01
+        },
+        {
+          "date": "2025-04-15",
+          "strategy_equity": 122.8,
+          "benchmark_equity": 114.67,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-16",
+          "strategy_equity": 125.33,
+          "benchmark_equity": 114.85,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-17",
+          "strategy_equity": 126.98,
+          "benchmark_equity": 115.26,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-04-29",
+          "strategy_equity": 128.43,
+          "benchmark_equity": 118.51,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-06",
+          "strategy_equity": 131.26,
+          "benchmark_equity": 118.99,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-07",
+          "strategy_equity": 134.14,
+          "benchmark_equity": 119.88,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-08",
+          "strategy_equity": 135.66,
+          "benchmark_equity": 120.32,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-12",
+          "strategy_equity": 138.71,
+          "benchmark_equity": 121.64,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-05-23",
+          "strategy_equity": 141.77,
+          "benchmark_equity": 123.3,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-06-12",
+          "strategy_equity": 140.31,
+          "benchmark_equity": 126.81,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2025-06-13",
+          "strategy_equity": 141.83,
+          "benchmark_equity": 126.28,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-06-19",
+          "strategy_equity": 144.96,
+          "benchmark_equity": 126.27,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-14",
+          "strategy_equity": 147.84,
+          "benchmark_equity": 129.58,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-07-31",
+          "strategy_equity": 149.59,
+          "benchmark_equity": 129.87,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-08-19",
+          "strategy_equity": 151.07,
+          "benchmark_equity": 132.56,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-08-25",
+          "strategy_equity": 154.38,
+          "benchmark_equity": 134.21,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-09-02",
+          "strategy_equity": 156.23,
+          "benchmark_equity": 136.33,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-09-12",
+          "strategy_equity": 159.61,
+          "benchmark_equity": 139.52,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-12-19",
+          "strategy_equity": 163.35,
+          "benchmark_equity": 151.29,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-13",
+          "strategy_equity": 161.66,
+          "benchmark_equity": 155.04,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-03-18",
+          "strategy_equity": 159.99,
+          "benchmark_equity": 153.95,
+          "drawdown_pct": -2.06
+        },
+        {
+          "date": "2026-03-19",
+          "strategy_equity": 156.11,
+          "benchmark_equity": 151.77,
+          "drawdown_pct": -4.43
+        },
+        {
+          "date": "2026-03-20",
+          "strategy_equity": 154.51,
+          "benchmark_equity": 149.21,
+          "drawdown_pct": -5.41
+        },
+        {
+          "date": "2026-03-26",
+          "strategy_equity": 160.4,
+          "benchmark_equity": 151.92,
+          "drawdown_pct": -1.8
+        },
+        {
+          "date": "2026-04-01",
+          "strategy_equity": 158.7,
+          "benchmark_equity": 157.02,
+          "drawdown_pct": -2.84
+        },
+        {
+          "date": "2026-04-06",
+          "strategy_equity": 160.82,
+          "benchmark_equity": 158.09,
+          "drawdown_pct": -1.55
+        },
+        {
+          "date": "2026-04-13",
+          "strategy_equity": 167.85,
+          "benchmark_equity": 161.41,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-14",
+          "strategy_equity": 175.7,
+          "benchmark_equity": 162.47,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-20",
+          "strategy_equity": 179.57,
+          "benchmark_equity": 163.7,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-21",
+          "strategy_equity": 185.42,
+          "benchmark_equity": 161.07,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-24",
+          "strategy_equity": 190.81,
+          "benchmark_equity": 161.53,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-27",
+          "strategy_equity": 195.65,
+          "benchmark_equity": 161.12,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-04-28",
+          "strategy_equity": 203.28,
+          "benchmark_equity": 160.01,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-05-04",
+          "strategy_equity": 203.19,
+          "benchmark_equity": 160.27,
+          "drawdown_pct": -0.04
+        },
+        {
+          "date": "2026-05-05",
+          "strategy_equity": 207.67,
+          "benchmark_equity": 159.92,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-05-11",
+          "strategy_equity": 212.25,
+          "benchmark_equity": 162.65,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-05-12",
+          "strategy_equity": 216.93,
+          "benchmark_equity": 163.37,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-05-19",
+          "strategy_equity": 216.9,
+          "benchmark_equity": 160.75,
+          "drawdown_pct": -0.01
+        },
+        {
+          "date": "2026-06-05",
+          "strategy_equity": 212.45,
+          "benchmark_equity": 163.96,
+          "drawdown_pct": -2.06
+        },
+        {
+          "date": "2026-06-09",
+          "strategy_equity": 210.27,
+          "benchmark_equity": 163.95,
+          "drawdown_pct": -3.07
+        },
+        {
+          "date": "2026-06-10",
+          "strategy_equity": 208.09,
+          "benchmark_equity": 162.71,
+          "drawdown_pct": -4.07
+        },
+        {
+          "date": "2026-06-12",
+          "strategy_equity": 207.64,
+          "benchmark_equity": 166.45,
+          "drawdown_pct": -4.28
+        },
+        {
+          "date": "2026-06-16",
+          "strategy_equity": 209.98,
+          "benchmark_equity": 168.61,
+          "drawdown_pct": -3.2
+        },
+        {
+          "date": "2026-06-17",
+          "strategy_equity": 216.71,
+          "benchmark_equity": 167.35,
+          "drawdown_pct": -0.1
+        },
+        {
+          "date": "2026-06-18",
+          "strategy_equity": 222.13,
+          "benchmark_equity": 166.6,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-06-19",
+          "strategy_equity": 224.92,
+          "benchmark_equity": 166.6,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-06-23",
+          "strategy_equity": 229.88,
+          "benchmark_equity": 166.4,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-06-24",
+          "strategy_equity": 227.5,
+          "benchmark_equity": 165.49,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-07-07",
+          "strategy_equity": 225.15,
+          "benchmark_equity": 168.05,
+          "drawdown_pct": -2.06
+        },
+        {
+          "date": "2026-07-08",
+          "strategy_equity": 220.53,
+          "benchmark_equity": 166.44,
+          "drawdown_pct": -4.07
+        },
+        {
+          "date": "2026-07-13",
+          "strategy_equity": 218.26,
+          "benchmark_equity": 167.95,
+          "drawdown_pct": -5.05
+        },
+        {
+          "date": "2026-07-16",
+          "strategy_equity": 207.17,
+          "benchmark_equity": 168.37,
+          "drawdown_pct": -9.88
+        },
+        {
+          "date": "2026-07-17",
+          "strategy_equity": 202.92,
+          "benchmark_equity": 168.01,
+          "drawdown_pct": -11.73
+        },
+        {
+          "date": "2026-07-20",
+          "strategy_equity": 200.82,
+          "benchmark_equity": 166.56,
+          "drawdown_pct": -12.64
+        },
+        {
+          "date": "2026-07-30",
+          "strategy_equity": 198.76,
+          "benchmark_equity": 169.16,
+          "drawdown_pct": -13.54
+        },
+        {
+          "date": "2026-08-12",
+          "strategy_equity": 203.23,
+          "benchmark_equity": 174.67,
+          "drawdown_pct": -11.59
+        },
+        {
+          "date": "2026-08-21",
+          "strategy_equity": 207.71,
+          "benchmark_equity": 174.47,
+          "drawdown_pct": -9.64
+        },
+        {
+          "date": "2026-08-25",
+          "strategy_equity": 212.47,
+          "benchmark_equity": 176.08,
+          "drawdown_pct": -7.57
+        },
+        {
+          "date": "2026-08-28",
+          "strategy_equity": 218.32,
+          "benchmark_equity": 174.15,
+          "drawdown_pct": -5.03
+        },
+        {
+          "date": "2026-08-31",
+          "strategy_equity": 223.75,
+          "benchmark_equity": 172.8,
+          "drawdown_pct": -2.67
+        },
+        {
+          "date": "2026-09-01",
+          "strategy_equity": 228.93,
+          "benchmark_equity": 170.68,
+          "drawdown_pct": -0.41
+        },
+        {
+          "date": "2026-09-02",
+          "strategy_equity": 232.02,
+          "benchmark_equity": 171.95,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-09-04",
+          "strategy_equity": 234.04,
+          "benchmark_equity": 173.96,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-09-08",
+          "strategy_equity": 239.18,
+          "benchmark_equity": 172.1,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-09-11",
+          "strategy_equity": 236.71,
+          "benchmark_equity": 170.07,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-09-16",
+          "strategy_equity": 241.93,
+          "benchmark_equity": 169.09,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-10-02",
+          "strategy_equity": 239.44,
+          "benchmark_equity": 169.15,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-10-13",
+          "strategy_equity": 236.93,
+          "benchmark_equity": 171.44,
+          "drawdown_pct": -2.07
+        },
+        {
+          "date": "2026-10-14",
+          "strategy_equity": 232.0,
+          "benchmark_equity": 169.54,
+          "drawdown_pct": -4.11
+        },
+        {
+          "date": "2026-10-15",
+          "strategy_equity": 229.51,
+          "benchmark_equity": 172.17,
+          "drawdown_pct": -5.13
+        },
+        {
+          "date": "2026-10-19",
+          "strategy_equity": 227.12,
+          "benchmark_equity": 171.17,
+          "drawdown_pct": -6.12
+        },
+        {
+          "date": "2026-10-22",
+          "strategy_equity": 217.69,
+          "benchmark_equity": 171.39,
+          "drawdown_pct": -10.02
+        },
+        {
+          "date": "2026-10-23",
+          "strategy_equity": 208.73,
+          "benchmark_equity": 170.51,
+          "drawdown_pct": -13.72
+        },
+        {
+          "date": "2026-10-26",
+          "strategy_equity": 206.58,
+          "benchmark_equity": 171.25,
+          "drawdown_pct": -14.61
+        },
+        {
+          "date": "2026-10-30",
+          "strategy_equity": 198.1,
+          "benchmark_equity": 169.7,
+          "drawdown_pct": -18.12
+        },
+        {
+          "date": "2026-11-05",
+          "strategy_equity": 196.06,
+          "benchmark_equity": 169.63,
+          "drawdown_pct": -18.96
+        },
+        {
+          "date": "2026-11-12",
+          "strategy_equity": 197.48,
+          "benchmark_equity": 172.17,
+          "drawdown_pct": -18.37
+        },
+        {
+          "date": "2026-11-13",
+          "strategy_equity": 195.43,
+          "benchmark_equity": 172.02,
+          "drawdown_pct": -19.22
+        },
+        {
+          "date": "2026-11-16",
+          "strategy_equity": 172.28,
+          "benchmark_equity": 170.19,
+          "drawdown_pct": -28.79
+        },
+        {
+          "date": "2026-11-17",
+          "strategy_equity": 170.44,
+          "benchmark_equity": 168.25,
+          "drawdown_pct": -29.55
+        },
+        {
+          "date": "2026-11-18",
+          "strategy_equity": 161.51,
+          "benchmark_equity": 164.74,
+          "drawdown_pct": -33.24
+        },
+        {
+          "date": "2026-11-19",
+          "strategy_equity": 151.6,
+          "benchmark_equity": 162.12,
+          "drawdown_pct": -37.34
+        },
+        {
+          "date": "2026-11-20",
+          "strategy_equity": 139.38,
+          "benchmark_equity": 158.13,
+          "drawdown_pct": -42.39
+        },
+        {
+          "date": "2026-11-25",
+          "strategy_equity": 129.42,
+          "benchmark_equity": 162.84,
+          "drawdown_pct": -46.51
+        },
+        {
+          "date": "2026-11-27",
+          "strategy_equity": 128.09,
+          "benchmark_equity": 165.99,
+          "drawdown_pct": -47.06
+        },
+        {
+          "date": "2026-12-09",
+          "strategy_equity": 130.79,
+          "benchmark_equity": 169.99,
+          "drawdown_pct": -45.94
+        },
+        {
+          "date": "2026-12-14",
+          "strategy_equity": 130.97,
+          "benchmark_equity": 163.86,
+          "drawdown_pct": -45.86
+        },
+        {
+          "date": "2026-12-15",
+          "strategy_equity": 139.66,
+          "benchmark_equity": 163.59,
+          "drawdown_pct": -42.27
+        }
+      ],
+      "win_rate_20d_pct": 46.5,
+      "avg_ret_20d_pct": 1.78,
+      "median_ret_20d_pct": 0.0,
+      "profit_factor_20d": 1.2,
+      "avg_max_dd_20d_pct": -47.06
+    },
+    "vol_breakout_50sma": {
+      "key": "vol_breakout_50sma",
+      "label": "RelVol >= 2.0x + Cross > 50 SMA",
+      "short_name": "Vol Breakout 50 SMA",
+      "side": "long",
+      "sample_size": 161,
+      "n": 161,
+      "low_sample_warning": false,
+      "win_rate": 45.3,
+      "win_rate_pct": 45.3,
+      "gross_win_rate_pct": 45.3,
+      "profit_factor": 1.06,
+      "gross_profit_factor": 1.31,
+      "expectancy_r": 0.037,
+      "gross_expectancy_r": 0.172,
+      "payoff_ratio": 1.28,
+      "avg_days_held": 15.1,
+      "avg_net_return_pct": -0.03,
+      "avg_gross_return_pct": 1.42,
+      "median_net_return_pct": -9.16,
+      "total_strategy_return_pct": 4.64,
+      "max_drawdown_pct": 17.97,
+      "sharpe_ratio": 0.21,
+      "sortino_ratio": 0.34,
+      "profit_factor_ex_top3": 0.98,
+      "expectancy_ex_top3": -0.01,
+      "robustness_flag": "Outlier-Dependent",
+      "oos_validation": {
+        "in_sample": {
+          "n": 104,
+          "win_rate_pct": 47.1,
+          "expectancy_r": 0.012,
+          "profit_factor": 1.02,
+          "payoff_ratio": 1.14
+        },
+        "out_of_sample": {
+          "n": 57,
+          "win_rate_pct": 42.1,
+          "expectancy_r": 0.084,
+          "profit_factor": 1.14,
+          "payoff_ratio": 1.56
+        },
+        "oos_retention_pct": 700.0
+      },
+      "regime_matrix": {
+        "Bull": {
+          "n": 154,
+          "win_rate_pct": 46.1,
+          "expectancy_r": 0.06,
+          "profit_factor": 1.1,
+          "payoff_ratio": 1.28
+        },
+        "Sideways": {
+          "n": 5,
+          "win_rate_pct": 20.0,
+          "expectancy_r": -0.739,
+          "profit_factor": 0.18,
+          "payoff_ratio": 0.72
+        },
+        "Bear": {
+          "n": 2,
+          "win_rate_pct": 50.0,
+          "expectancy_r": 0.209,
+          "profit_factor": 2.65,
+          "payoff_ratio": 2.65
+        }
+      },
+      "mc_dd95": 28.0,
+      "mc_p5_return": -20.36,
+      "mc_median_return": 4.3,
+      "quarter_kelly_risk_pct": 0.64,
+      "exit_reason_counts": {
+        "SL Hit": 87,
+        "3R Target": 32,
+        "BE Stop": 13,
+        "20 SMA Trail": 27,
+        "Time Exit": 2
+      },
+      "equity_curve": [
+        {
+          "date": "2024-03-01",
+          "strategy_equity": 100.0,
+          "benchmark_equity": 100.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-03-05",
+          "strategy_equity": 98.87,
+          "benchmark_equity": 99.88,
+          "drawdown_pct": -1.13
+        },
+        {
+          "date": "2024-03-06",
+          "strategy_equity": 97.6,
+          "benchmark_equity": 100.19,
+          "drawdown_pct": -2.4
+        },
+        {
+          "date": "2024-03-07",
+          "strategy_equity": 96.28,
+          "benchmark_equity": 101.12,
+          "drawdown_pct": -3.72
+        },
+        {
+          "date": "2024-03-13",
+          "strategy_equity": 95.26,
+          "benchmark_equity": 101.94,
+          "drawdown_pct": -4.74
+        },
+        {
+          "date": "2024-03-15",
+          "strategy_equity": 95.67,
+          "benchmark_equity": 101.38,
+          "drawdown_pct": -4.33
+        },
+        {
+          "date": "2024-04-01",
+          "strategy_equity": 94.45,
+          "benchmark_equity": 102.94,
+          "drawdown_pct": -5.55
+        },
+        {
+          "date": "2024-04-02",
+          "strategy_equity": 98.34,
+          "benchmark_equity": 102.43,
+          "drawdown_pct": -1.66
+        },
+        {
+          "date": "2024-04-04",
+          "strategy_equity": 97.26,
+          "benchmark_equity": 102.32,
+          "drawdown_pct": -2.74
+        },
+        {
+          "date": "2024-04-11",
+          "strategy_equity": 96.23,
+          "benchmark_equity": 102.59,
+          "drawdown_pct": -3.77
+        },
+        {
+          "date": "2024-04-16",
+          "strategy_equity": 96.86,
+          "benchmark_equity": 100.42,
+          "drawdown_pct": -3.14
+        },
+        {
+          "date": "2024-04-18",
+          "strategy_equity": 97.41,
+          "benchmark_equity": 100.72,
+          "drawdown_pct": -2.59
+        },
+        {
+          "date": "2024-04-29",
+          "strategy_equity": 98.53,
+          "benchmark_equity": 102.13,
+          "drawdown_pct": -1.47
+        },
+        {
+          "date": "2024-05-09",
+          "strategy_equity": 97.41,
+          "benchmark_equity": 103.82,
+          "drawdown_pct": -2.59
+        },
+        {
+          "date": "2024-05-10",
+          "strategy_equity": 96.4,
+          "benchmark_equity": 103.51,
+          "drawdown_pct": -3.6
+        },
+        {
+          "date": "2024-05-14",
+          "strategy_equity": 95.2,
+          "benchmark_equity": 103.21,
+          "drawdown_pct": -4.8
+        },
+        {
+          "date": "2024-05-23",
+          "strategy_equity": 94.08,
+          "benchmark_equity": 103.01,
+          "drawdown_pct": -5.92
+        },
+        {
+          "date": "2024-05-24",
+          "strategy_equity": 93.1,
+          "benchmark_equity": 103.57,
+          "drawdown_pct": -6.9
+        },
+        {
+          "date": "2024-05-27",
+          "strategy_equity": 92.11,
+          "benchmark_equity": 103.81,
+          "drawdown_pct": -7.89
+        },
+        {
+          "date": "2024-06-05",
+          "strategy_equity": 91.14,
+          "benchmark_equity": 102.75,
+          "drawdown_pct": -8.86
+        },
+        {
+          "date": "2024-06-07",
+          "strategy_equity": 90.2,
+          "benchmark_equity": 102.11,
+          "drawdown_pct": -9.8
+        },
+        {
+          "date": "2024-06-13",
+          "strategy_equity": 89.01,
+          "benchmark_equity": 100.68,
+          "drawdown_pct": -10.99
+        },
+        {
+          "date": "2024-06-14",
+          "strategy_equity": 87.94,
+          "benchmark_equity": 100.4,
+          "drawdown_pct": -12.06
+        },
+        {
+          "date": "2024-06-19",
+          "strategy_equity": 86.08,
+          "benchmark_equity": 99.84,
+          "drawdown_pct": -13.92
+        },
+        {
+          "date": "2024-06-25",
+          "strategy_equity": 86.99,
+          "benchmark_equity": 101.1,
+          "drawdown_pct": -13.01
+        },
+        {
+          "date": "2024-07-09",
+          "strategy_equity": 88.93,
+          "benchmark_equity": 102.27,
+          "drawdown_pct": -11.07
+        },
+        {
+          "date": "2024-07-12",
+          "strategy_equity": 87.89,
+          "benchmark_equity": 105.2,
+          "drawdown_pct": -12.11
+        },
+        {
+          "date": "2024-07-17",
+          "strategy_equity": 85.93,
+          "benchmark_equity": 106.03,
+          "drawdown_pct": -14.07
+        },
+        {
+          "date": "2024-07-23",
+          "strategy_equity": 86.4,
+          "benchmark_equity": 105.85,
+          "drawdown_pct": -13.6
+        },
+        {
+          "date": "2024-08-02",
+          "strategy_equity": 87.61,
+          "benchmark_equity": 103.13,
+          "drawdown_pct": -12.39
+        },
+        {
+          "date": "2024-08-06",
+          "strategy_equity": 85.87,
+          "benchmark_equity": 101.98,
+          "drawdown_pct": -14.13
+        },
+        {
+          "date": "2024-08-19",
+          "strategy_equity": 86.4,
+          "benchmark_equity": 107.26,
+          "drawdown_pct": -13.6
+        },
+        {
+          "date": "2024-08-28",
+          "strategy_equity": 86.74,
+          "benchmark_equity": 107.31,
+          "drawdown_pct": -13.26
+        },
+        {
+          "date": "2024-09-05",
+          "strategy_equity": 86.15,
+          "benchmark_equity": 106.66,
+          "drawdown_pct": -13.85
+        },
+        {
+          "date": "2024-09-18",
+          "strategy_equity": 85.05,
+          "benchmark_equity": 109.47,
+          "drawdown_pct": -14.95
+        },
+        {
+          "date": "2024-09-24",
+          "strategy_equity": 83.59,
+          "benchmark_equity": 111.13,
+          "drawdown_pct": -16.41
+        },
+        {
+          "date": "2024-10-04",
+          "strategy_equity": 82.69,
+          "benchmark_equity": 112.11,
+          "drawdown_pct": -17.31
+        },
+        {
+          "date": "2024-10-08",
+          "strategy_equity": 83.55,
+          "benchmark_equity": 111.69,
+          "drawdown_pct": -16.45
+        },
+        {
+          "date": "2024-10-16",
+          "strategy_equity": 87.22,
+          "benchmark_equity": 113.96,
+          "drawdown_pct": -12.78
+        },
+        {
+          "date": "2024-10-21",
+          "strategy_equity": 89.12,
+          "benchmark_equity": 114.71,
+          "drawdown_pct": -10.88
+        },
+        {
+          "date": "2024-10-31",
+          "strategy_equity": 90.07,
+          "benchmark_equity": 112.08,
+          "drawdown_pct": -9.93
+        },
+        {
+          "date": "2024-11-04",
+          "strategy_equity": 91.11,
+          "benchmark_equity": 112.54,
+          "drawdown_pct": -8.89
+        },
+        {
+          "date": "2024-11-05",
+          "strategy_equity": 91.05,
+          "benchmark_equity": 113.16,
+          "drawdown_pct": -8.95
+        },
+        {
+          "date": "2024-11-12",
+          "strategy_equity": 89.91,
+          "benchmark_equity": 115.64,
+          "drawdown_pct": -10.09
+        },
+        {
+          "date": "2024-11-19",
+          "strategy_equity": 88.85,
+          "benchmark_equity": 116.05,
+          "drawdown_pct": -11.15
+        },
+        {
+          "date": "2024-12-02",
+          "strategy_equity": 89.5,
+          "benchmark_equity": 118.74,
+          "drawdown_pct": -10.5
+        },
+        {
+          "date": "2024-12-16",
+          "strategy_equity": 88.32,
+          "benchmark_equity": 116.68,
+          "drawdown_pct": -11.68
+        },
+        {
+          "date": "2024-12-17",
+          "strategy_equity": 87.25,
+          "benchmark_equity": 116.55,
+          "drawdown_pct": -12.75
+        },
+        {
+          "date": "2024-12-18",
+          "strategy_equity": 86.27,
+          "benchmark_equity": 113.94,
+          "drawdown_pct": -13.73
+        },
+        {
+          "date": "2024-12-19",
+          "strategy_equity": 85.24,
+          "benchmark_equity": 113.28,
+          "drawdown_pct": -14.76
+        },
+        {
+          "date": "2024-12-30",
+          "strategy_equity": 85.69,
+          "benchmark_equity": 114.24,
+          "drawdown_pct": -14.31
+        },
+        {
+          "date": "2025-01-07",
+          "strategy_equity": 83.72,
+          "benchmark_equity": 115.67,
+          "drawdown_pct": -16.28
+        },
+        {
+          "date": "2025-01-08",
+          "strategy_equity": 82.69,
+          "benchmark_equity": 116.24,
+          "drawdown_pct": -17.31
+        },
+        {
+          "date": "2025-01-16",
+          "strategy_equity": 82.24,
+          "benchmark_equity": 115.28,
+          "drawdown_pct": -17.76
+        },
+        {
+          "date": "2025-01-17",
+          "strategy_equity": 83.06,
+          "benchmark_equity": 116.31,
+          "drawdown_pct": -16.94
+        },
+        {
+          "date": "2025-01-22",
+          "strategy_equity": 82.03,
+          "benchmark_equity": 117.44,
+          "drawdown_pct": -17.97
+        },
+        {
+          "date": "2025-01-24",
+          "strategy_equity": 83.72,
+          "benchmark_equity": 118.17,
+          "drawdown_pct": -16.28
+        },
+        {
+          "date": "2025-01-29",
+          "strategy_equity": 82.86,
+          "benchmark_equity": 118.19,
+          "drawdown_pct": -17.14
+        },
+        {
+          "date": "2025-01-30",
+          "strategy_equity": 84.66,
+          "benchmark_equity": 119.75,
+          "drawdown_pct": -15.34
+        },
+        {
+          "date": "2025-02-06",
+          "strategy_equity": 86.29,
+          "benchmark_equity": 118.48,
+          "drawdown_pct": -13.71
+        },
+        {
+          "date": "2025-02-10",
+          "strategy_equity": 88.04,
+          "benchmark_equity": 119.05,
+          "drawdown_pct": -11.96
+        },
+        {
+          "date": "2025-02-11",
+          "strategy_equity": 86.95,
+          "benchmark_equity": 118.93,
+          "drawdown_pct": -13.05
+        },
+        {
+          "date": "2025-02-25",
+          "strategy_equity": 87.4,
+          "benchmark_equity": 116.94,
+          "drawdown_pct": -12.6
+        },
+        {
+          "date": "2025-03-04",
+          "strategy_equity": 86.48,
+          "benchmark_equity": 114.01,
+          "drawdown_pct": -13.52
+        },
+        {
+          "date": "2025-03-10",
+          "strategy_equity": 89.81,
+          "benchmark_equity": 113.12,
+          "drawdown_pct": -10.19
+        },
+        {
+          "date": "2025-03-20",
+          "strategy_equity": 88.7,
+          "benchmark_equity": 116.28,
+          "drawdown_pct": -11.3
+        },
+        {
+          "date": "2025-03-21",
+          "strategy_equity": 87.65,
+          "benchmark_equity": 115.85,
+          "drawdown_pct": -12.35
+        },
+        {
+          "date": "2025-03-24",
+          "strategy_equity": 85.72,
+          "benchmark_equity": 117.41,
+          "drawdown_pct": -14.28
+        },
+        {
+          "date": "2025-03-25",
+          "strategy_equity": 86.81,
+          "benchmark_equity": 117.57,
+          "drawdown_pct": -13.19
+        },
+        {
+          "date": "2025-04-03",
+          "strategy_equity": 85.91,
+          "benchmark_equity": 112.91,
+          "drawdown_pct": -14.09
+        },
+        {
+          "date": "2025-04-04",
+          "strategy_equity": 86.52,
+          "benchmark_equity": 107.61,
+          "drawdown_pct": -13.48
+        },
+        {
+          "date": "2025-04-07",
+          "strategy_equity": 85.48,
+          "benchmark_equity": 106.06,
+          "drawdown_pct": -14.52
+        },
+        {
+          "date": "2025-04-21",
+          "strategy_equity": 84.55,
+          "benchmark_equity": 111.4,
+          "drawdown_pct": -15.45
+        },
+        {
+          "date": "2025-04-30",
+          "strategy_equity": 83.55,
+          "benchmark_equity": 115.26,
+          "drawdown_pct": -16.45
+        },
+        {
+          "date": "2025-05-01",
+          "strategy_equity": 84.11,
+          "benchmark_equity": 115.05,
+          "drawdown_pct": -15.89
+        },
+        {
+          "date": "2025-05-15",
+          "strategy_equity": 84.8,
+          "benchmark_equity": 120.16,
+          "drawdown_pct": -15.2
+        },
+        {
+          "date": "2025-05-20",
+          "strategy_equity": 83.86,
+          "benchmark_equity": 120.89,
+          "drawdown_pct": -16.14
+        },
+        {
+          "date": "2025-06-11",
+          "strategy_equity": 84.44,
+          "benchmark_equity": 123.07,
+          "drawdown_pct": -15.56
+        },
+        {
+          "date": "2025-06-16",
+          "strategy_equity": 84.94,
+          "benchmark_equity": 123.27,
+          "drawdown_pct": -15.06
+        },
+        {
+          "date": "2025-06-17",
+          "strategy_equity": 85.82,
+          "benchmark_equity": 123.15,
+          "drawdown_pct": -14.18
+        },
+        {
+          "date": "2025-06-20",
+          "strategy_equity": 86.52,
+          "benchmark_equity": 122.95,
+          "drawdown_pct": -13.48
+        },
+        {
+          "date": "2025-06-23",
+          "strategy_equity": 87.4,
+          "benchmark_equity": 123.46,
+          "drawdown_pct": -12.6
+        },
+        {
+          "date": "2025-06-27",
+          "strategy_equity": 88.77,
+          "benchmark_equity": 123.85,
+          "drawdown_pct": -11.23
+        },
+        {
+          "date": "2025-07-07",
+          "strategy_equity": 90.6,
+          "benchmark_equity": 125.37,
+          "drawdown_pct": -9.4
+        },
+        {
+          "date": "2025-07-09",
+          "strategy_equity": 90.37,
+          "benchmark_equity": 125.15,
+          "drawdown_pct": -9.63
+        },
+        {
+          "date": "2025-07-11",
+          "strategy_equity": 89.27,
+          "benchmark_equity": 125.38,
+          "drawdown_pct": -10.73
+        },
+        {
+          "date": "2025-07-14",
+          "strategy_equity": 90.97,
+          "benchmark_equity": 126.2,
+          "drawdown_pct": -9.03
+        },
+        {
+          "date": "2025-07-17",
+          "strategy_equity": 92.86,
+          "benchmark_equity": 127.07,
+          "drawdown_pct": -7.14
+        },
+        {
+          "date": "2025-07-21",
+          "strategy_equity": 94.71,
+          "benchmark_equity": 126.75,
+          "drawdown_pct": -5.29
+        },
+        {
+          "date": "2025-07-30",
+          "strategy_equity": 93.71,
+          "benchmark_equity": 126.99,
+          "drawdown_pct": -6.29
+        },
+        {
+          "date": "2025-08-05",
+          "strategy_equity": 95.77,
+          "benchmark_equity": 127.92,
+          "drawdown_pct": -4.23
+        },
+        {
+          "date": "2025-08-11",
+          "strategy_equity": 96.35,
+          "benchmark_equity": 128.87,
+          "drawdown_pct": -3.65
+        },
+        {
+          "date": "2025-08-15",
+          "strategy_equity": 95.24,
+          "benchmark_equity": 129.48,
+          "drawdown_pct": -4.76
+        },
+        {
+          "date": "2025-08-27",
+          "strategy_equity": 97.18,
+          "benchmark_equity": 131.92,
+          "drawdown_pct": -2.82
+        },
+        {
+          "date": "2025-09-08",
+          "strategy_equity": 97.76,
+          "benchmark_equity": 134.68,
+          "drawdown_pct": -2.24
+        },
+        {
+          "date": "2025-09-11",
+          "strategy_equity": 99.73,
+          "benchmark_equity": 136.45,
+          "drawdown_pct": -0.27
+        },
+        {
+          "date": "2025-09-12",
+          "strategy_equity": 101.78,
+          "benchmark_equity": 135.87,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-09-24",
+          "strategy_equity": 103.86,
+          "benchmark_equity": 138.07,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-09-25",
+          "strategy_equity": 102.77,
+          "benchmark_equity": 137.95,
+          "drawdown_pct": -1.05
+        },
+        {
+          "date": "2025-09-29",
+          "strategy_equity": 104.87,
+          "benchmark_equity": 139.07,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-10-01",
+          "strategy_equity": 106.9,
+          "benchmark_equity": 139.7,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2025-10-07",
+          "strategy_equity": 105.7,
+          "benchmark_equity": 140.83,
+          "drawdown_pct": -1.12
+        },
+        {
+          "date": "2025-10-17",
+          "strategy_equity": 104.59,
+          "benchmark_equity": 139.7,
+          "drawdown_pct": -2.15
+        },
+        {
+          "date": "2025-10-21",
+          "strategy_equity": 103.52,
+          "benchmark_equity": 138.68,
+          "drawdown_pct": -3.16
+        },
+        {
+          "date": "2025-11-13",
+          "strategy_equity": 102.45,
+          "benchmark_equity": 140.37,
+          "drawdown_pct": -4.16
+        },
+        {
+          "date": "2025-11-20",
+          "strategy_equity": 100.35,
+          "benchmark_equity": 138.76,
+          "drawdown_pct": -6.13
+        },
+        {
+          "date": "2025-12-09",
+          "strategy_equity": 102.54,
+          "benchmark_equity": 144.97,
+          "drawdown_pct": -4.07
+        },
+        {
+          "date": "2025-12-16",
+          "strategy_equity": 104.05,
+          "benchmark_equity": 145.06,
+          "drawdown_pct": -2.67
+        },
+        {
+          "date": "2025-12-29",
+          "strategy_equity": 102.95,
+          "benchmark_equity": 148.0,
+          "drawdown_pct": -3.7
+        },
+        {
+          "date": "2026-01-05",
+          "strategy_equity": 107.53,
+          "benchmark_equity": 149.5,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-15",
+          "strategy_equity": 107.92,
+          "benchmark_equity": 153.25,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-16",
+          "strategy_equity": 108.98,
+          "benchmark_equity": 153.3,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-19",
+          "strategy_equity": 107.82,
+          "benchmark_equity": 153.54,
+          "drawdown_pct": -1.07
+        },
+        {
+          "date": "2026-01-26",
+          "strategy_equity": 106.71,
+          "benchmark_equity": 153.55,
+          "drawdown_pct": -2.09
+        },
+        {
+          "date": "2026-01-27",
+          "strategy_equity": 108.11,
+          "benchmark_equity": 153.56,
+          "drawdown_pct": -0.81
+        },
+        {
+          "date": "2026-02-04",
+          "strategy_equity": 110.47,
+          "benchmark_equity": 151.13,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-05",
+          "strategy_equity": 111.96,
+          "benchmark_equity": 155.95,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-03-13",
+          "strategy_equity": 110.81,
+          "benchmark_equity": 150.99,
+          "drawdown_pct": -1.03
+        },
+        {
+          "date": "2026-03-16",
+          "strategy_equity": 109.58,
+          "benchmark_equity": 152.54,
+          "drawdown_pct": -2.13
+        },
+        {
+          "date": "2026-03-18",
+          "strategy_equity": 108.45,
+          "benchmark_equity": 149.93,
+          "drawdown_pct": -3.14
+        },
+        {
+          "date": "2026-03-19",
+          "strategy_equity": 107.98,
+          "benchmark_equity": 147.8,
+          "drawdown_pct": -3.56
+        },
+        {
+          "date": "2026-05-05",
+          "strategy_equity": 106.87,
+          "benchmark_equity": 155.75,
+          "drawdown_pct": -4.55
+        },
+        {
+          "date": "2026-05-15",
+          "strategy_equity": 107.63,
+          "benchmark_equity": 156.98,
+          "drawdown_pct": -3.87
+        },
+        {
+          "date": "2026-05-19",
+          "strategy_equity": 105.4,
+          "benchmark_equity": 156.55,
+          "drawdown_pct": -5.86
+        },
+        {
+          "date": "2026-05-21",
+          "strategy_equity": 106.18,
+          "benchmark_equity": 159.66,
+          "drawdown_pct": -5.17
+        },
+        {
+          "date": "2026-05-28",
+          "strategy_equity": 105.07,
+          "benchmark_equity": 160.16,
+          "drawdown_pct": -6.15
+        },
+        {
+          "date": "2026-06-05",
+          "strategy_equity": 102.9,
+          "benchmark_equity": 159.67,
+          "drawdown_pct": -8.1
+        },
+        {
+          "date": "2026-06-08",
+          "strategy_equity": 101.83,
+          "benchmark_equity": 159.98,
+          "drawdown_pct": -9.05
+        },
+        {
+          "date": "2026-06-10",
+          "strategy_equity": 100.69,
+          "benchmark_equity": 158.46,
+          "drawdown_pct": -10.07
+        },
+        {
+          "date": "2026-06-24",
+          "strategy_equity": 99.64,
+          "benchmark_equity": 161.17,
+          "drawdown_pct": -11.0
+        },
+        {
+          "date": "2026-07-07",
+          "strategy_equity": 98.62,
+          "benchmark_equity": 163.66,
+          "drawdown_pct": -11.92
+        },
+        {
+          "date": "2026-07-17",
+          "strategy_equity": 97.6,
+          "benchmark_equity": 163.62,
+          "drawdown_pct": -12.83
+        },
+        {
+          "date": "2026-08-10",
+          "strategy_equity": 99.62,
+          "benchmark_equity": 169.16,
+          "drawdown_pct": -11.02
+        },
+        {
+          "date": "2026-08-14",
+          "strategy_equity": 101.82,
+          "benchmark_equity": 170.42,
+          "drawdown_pct": -9.06
+        },
+        {
+          "date": "2026-08-21",
+          "strategy_equity": 103.98,
+          "benchmark_equity": 169.91,
+          "drawdown_pct": -7.13
+        },
+        {
+          "date": "2026-08-24",
+          "strategy_equity": 107.05,
+          "benchmark_equity": 170.35,
+          "drawdown_pct": -4.39
+        },
+        {
+          "date": "2026-09-02",
+          "strategy_equity": 109.4,
+          "benchmark_equity": 167.46,
+          "drawdown_pct": -2.29
+        },
+        {
+          "date": "2026-09-16",
+          "strategy_equity": 110.55,
+          "benchmark_equity": 164.67,
+          "drawdown_pct": -1.26
+        },
+        {
+          "date": "2026-09-17",
+          "strategy_equity": 109.41,
+          "benchmark_equity": 166.45,
+          "drawdown_pct": -2.28
+        },
+        {
+          "date": "2026-10-01",
+          "strategy_equity": 108.26,
+          "benchmark_equity": 163.11,
+          "drawdown_pct": -3.3
+        },
+        {
+          "date": "2026-10-21",
+          "strategy_equity": 107.02,
+          "benchmark_equity": 168.54,
+          "drawdown_pct": -4.41
+        },
+        {
+          "date": "2026-11-02",
+          "strategy_equity": 105.91,
+          "benchmark_equity": 166.11,
+          "drawdown_pct": -5.41
+        },
+        {
+          "date": "2026-11-18",
+          "strategy_equity": 104.64,
+          "benchmark_equity": 160.44,
+          "drawdown_pct": -6.54
+        }
+      ],
+      "win_rate_20d_pct": 45.3,
+      "avg_ret_20d_pct": -0.03,
+      "median_ret_20d_pct": 3.65,
+      "profit_factor_20d": 1.06,
+      "avg_max_dd_20d_pct": -17.97
+    },
+    "tax_loss_seasonality": {
+      "key": "tax_loss_seasonality",
+      "label": "Tax-Loss Seasonality (Dec 12-22, <= -35% High)",
+      "short_name": "Tax-Loss Seasonality",
+      "side": "long",
+      "sample_size": 54,
+      "n": 54,
+      "low_sample_warning": false,
+      "win_rate": 46.3,
+      "win_rate_pct": 46.3,
+      "gross_win_rate_pct": 48.1,
+      "profit_factor": 1.22,
+      "gross_profit_factor": 1.6,
+      "expectancy_r": 0.075,
+      "gross_expectancy_r": 0.172,
+      "payoff_ratio": 1.42,
+      "avg_days_held": 11.4,
+      "avg_net_return_pct": 1.04,
+      "avg_gross_return_pct": 2.16,
+      "median_net_return_pct": -0.5,
+      "total_strategy_return_pct": 3.83,
+      "max_drawdown_pct": 10.06,
+      "sharpe_ratio": 0.37,
+      "sortino_ratio": 0.64,
+      "profit_factor_ex_top3": 0.83,
+      "expectancy_ex_top3": -0.059,
+      "robustness_flag": "Outlier-Dependent",
+      "oos_validation": {
+        "in_sample": {
+          "n": 35,
+          "win_rate_pct": 45.7,
+          "expectancy_r": 0.103,
+          "profit_factor": 1.21,
+          "payoff_ratio": 1.44
+        },
+        "out_of_sample": {
+          "n": 19,
+          "win_rate_pct": 47.4,
+          "expectancy_r": 0.023,
+          "profit_factor": 1.36,
+          "payoff_ratio": 1.52
+        },
+        "oos_retention_pct": 22.3
+      },
+      "regime_matrix": {
+        "Bull": {
+          "n": 25,
+          "win_rate_pct": 48.0,
+          "expectancy_r": 0.173,
+          "profit_factor": 1.28,
+          "payoff_ratio": 1.38
+        },
+        "Sideways": {
+          "n": 29,
+          "win_rate_pct": 44.8,
+          "expectancy_r": -0.009,
+          "profit_factor": 0.89,
+          "payoff_ratio": 1.09
+        },
+        "Bear": {
+          "n": 0,
+          "win_rate_pct": 0.0,
+          "expectancy_r": 0.0,
+          "profit_factor": null,
+          "payoff_ratio": null
+        }
+      },
+      "mc_dd95": 11.86,
+      "mc_p5_return": -8.49,
+      "mc_median_return": 3.69,
+      "quarter_kelly_risk_pct": 2.12,
+      "exit_reason_counts": {
+        "SL Hit": 13,
+        "3R Target": 7,
+        "20 SMA Trail": 3,
+        "Time Exit": 31
+      },
+      "equity_curve": [
+        {
+          "date": "2024-12-13",
+          "strategy_equity": 98.79,
+          "benchmark_equity": 100.0,
+          "drawdown_pct": -1.21
+        },
+        {
+          "date": "2024-12-16",
+          "strategy_equity": 96.3,
+          "benchmark_equity": 99.5,
+          "drawdown_pct": -3.7
+        },
+        {
+          "date": "2024-12-18",
+          "strategy_equity": 94.31,
+          "benchmark_equity": 97.16,
+          "drawdown_pct": -5.69
+        },
+        {
+          "date": "2024-12-19",
+          "strategy_equity": 91.93,
+          "benchmark_equity": 96.6,
+          "drawdown_pct": -8.07
+        },
+        {
+          "date": "2024-12-23",
+          "strategy_equity": 90.93,
+          "benchmark_equity": 97.92,
+          "drawdown_pct": -9.07
+        },
+        {
+          "date": "2025-01-08",
+          "strategy_equity": 89.94,
+          "benchmark_equity": 99.12,
+          "drawdown_pct": -10.06
+        },
+        {
+          "date": "2025-01-09",
+          "strategy_equity": 91.79,
+          "benchmark_equity": 99.21,
+          "drawdown_pct": -8.21
+        },
+        {
+          "date": "2025-01-10",
+          "strategy_equity": 93.17,
+          "benchmark_equity": 98.0,
+          "drawdown_pct": -6.83
+        },
+        {
+          "date": "2025-01-22",
+          "strategy_equity": 93.89,
+          "benchmark_equity": 100.15,
+          "drawdown_pct": -6.11
+        },
+        {
+          "date": "2025-01-27",
+          "strategy_equity": 92.65,
+          "benchmark_equity": 100.06,
+          "drawdown_pct": -7.35
+        },
+        {
+          "date": "2025-01-29",
+          "strategy_equity": 91.45,
+          "benchmark_equity": 100.79,
+          "drawdown_pct": -8.55
+        },
+        {
+          "date": "2025-01-30",
+          "strategy_equity": 93.22,
+          "benchmark_equity": 102.11,
+          "drawdown_pct": -6.78
+        },
+        {
+          "date": "2025-02-05",
+          "strategy_equity": 94.99,
+          "benchmark_equity": 101.17,
+          "drawdown_pct": -5.01
+        },
+        {
+          "date": "2025-02-24",
+          "strategy_equity": 96.31,
+          "benchmark_equity": 99.51,
+          "drawdown_pct": -3.69
+        },
+        {
+          "date": "2025-02-28",
+          "strategy_equity": 94.93,
+          "benchmark_equity": 100.47,
+          "drawdown_pct": -5.07
+        },
+        {
+          "date": "2025-03-10",
+          "strategy_equity": 97.21,
+          "benchmark_equity": 96.46,
+          "drawdown_pct": -2.79
+        },
+        {
+          "date": "2025-03-12",
+          "strategy_equity": 97.48,
+          "benchmark_equity": 96.63,
+          "drawdown_pct": -2.52
+        },
+        {
+          "date": "2025-03-19",
+          "strategy_equity": 98.46,
+          "benchmark_equity": 99.19,
+          "drawdown_pct": -1.54
+        },
+        {
+          "date": "2026-01-05",
+          "strategy_equity": 100.62,
+          "benchmark_equity": 127.48,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-06",
+          "strategy_equity": 102.72,
+          "benchmark_equity": 128.22,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-26",
+          "strategy_equity": 105.26,
+          "benchmark_equity": 130.94,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2026-01-30",
+          "strategy_equity": 104.12,
+          "benchmark_equity": 126.31,
+          "drawdown_pct": -1.08
+        },
+        {
+          "date": "2026-12-15",
+          "strategy_equity": 103.83,
+          "benchmark_equity": 135.86,
+          "drawdown_pct": -1.35
+        }
+      ],
+      "win_rate_20d_pct": 46.3,
+      "avg_ret_20d_pct": 1.04,
+      "median_ret_20d_pct": 1.25,
+      "profit_factor_20d": 1.22,
+      "avg_max_dd_20d_pct": -10.06
+    },
+    "short_overbought_headwind": {
+      "key": "short_overbought_headwind",
+      "label": "Short Overbought (RSI >= 68 + Metal < 50 SMA)",
+      "short_name": "Short OB + Headwind",
+      "side": "short",
+      "sample_size": 60,
+      "n": 60,
+      "low_sample_warning": false,
+      "win_rate": 36.7,
+      "win_rate_pct": 36.7,
+      "gross_win_rate_pct": 36.7,
+      "profit_factor": 0.52,
+      "gross_profit_factor": 0.71,
+      "expectancy_r": -0.359,
+      "gross_expectancy_r": -0.19,
+      "payoff_ratio": 0.91,
+      "avg_days_held": 14.3,
+      "avg_net_return_pct": -3.35,
+      "avg_gross_return_pct": -1.59,
+      "median_net_return_pct": -8.82,
+      "total_strategy_return_pct": -19.71,
+      "max_drawdown_pct": 26.92,
+      "sharpe_ratio": -1.43,
+      "sortino_ratio": -1.7,
+      "profit_factor_ex_top3": 0.4,
+      "expectancy_ex_top3": -0.477,
+      "robustness_flag": "Outlier-Dependent",
+      "oos_validation": {
+        "in_sample": {
+          "n": 39,
+          "win_rate_pct": 25.6,
+          "expectancy_r": -0.627,
+          "profit_factor": 0.31,
+          "payoff_ratio": 0.9
+        },
+        "out_of_sample": {
+          "n": 21,
+          "win_rate_pct": 57.1,
+          "expectancy_r": 0.139,
+          "profit_factor": 1.3,
+          "payoff_ratio": 0.97
+        },
+        "oos_retention_pct": null
+      },
+      "regime_matrix": {
+        "Bull": {
+          "n": 59,
+          "win_rate_pct": 37.3,
+          "expectancy_r": -0.346,
+          "profit_factor": 0.54,
+          "payoff_ratio": 0.9
+        },
+        "Sideways": {
+          "n": 0,
+          "win_rate_pct": 0.0,
+          "expectancy_r": 0.0,
+          "profit_factor": null,
+          "payoff_ratio": null
+        },
+        "Bear": {
+          "n": 1,
+          "win_rate_pct": 0.0,
+          "expectancy_r": -1.101,
+          "profit_factor": 0.0,
+          "payoff_ratio": 0.0
+        }
+      },
+      "mc_dd95": 31.19,
+      "mc_p5_return": -30.57,
+      "mc_median_return": -19.6,
+      "quarter_kelly_risk_pct": 0.0,
+      "exit_reason_counts": {
+        "SL Hit": 38,
+        "3R Target": 2,
+        "20 SMA Trail": 18,
+        "BE Stop": 1,
+        "Time Exit": 1
+      },
+      "equity_curve": [
+        {
+          "date": "2024-01-10",
+          "strategy_equity": 100.0,
+          "benchmark_equity": 100.0,
+          "drawdown_pct": 0.0
+        },
+        {
+          "date": "2024-01-15",
+          "strategy_equity": 98.67,
+          "benchmark_equity": 100.35,
+          "drawdown_pct": -1.33
+        },
+        {
+          "date": "2024-01-18",
+          "strategy_equity": 97.47,
+          "benchmark_equity": 98.89,
+          "drawdown_pct": -2.53
+        },
+        {
+          "date": "2024-01-24",
+          "strategy_equity": 96.35,
+          "benchmark_equity": 100.17,
+          "drawdown_pct": -3.65
+        },
+        {
+          "date": "2024-03-06",
+          "strategy_equity": 95.26,
+          "benchmark_equity": 102.88,
+          "drawdown_pct": -4.74
+        },
+        {
+          "date": "2024-04-03",
+          "strategy_equity": 93.91,
+          "benchmark_equity": 105.35,
+          "drawdown_pct": -6.09
+        },
+        {
+          "date": "2024-05-01",
+          "strategy_equity": 92.53,
+          "benchmark_equity": 103.52,
+          "drawdown_pct": -7.47
+        },
+        {
+          "date": "2024-05-22",
+          "strategy_equity": 94.38,
+          "benchmark_equity": 106.47,
+          "drawdown_pct": -5.62
+        },
+        {
+          "date": "2024-06-17",
+          "strategy_equity": 92.69,
+          "benchmark_equity": 102.85,
+          "drawdown_pct": -7.31
+        },
+        {
+          "date": "2024-07-05",
+          "strategy_equity": 91.71,
+          "benchmark_equity": 105.1,
+          "drawdown_pct": -8.29
+        },
+        {
+          "date": "2024-07-17",
+          "strategy_equity": 90.59,
+          "benchmark_equity": 108.87,
+          "drawdown_pct": -9.41
+        },
+        {
+          "date": "2024-07-31",
+          "strategy_equity": 91.4,
+          "benchmark_equity": 110.11,
+          "drawdown_pct": -8.6
+        },
+        {
+          "date": "2024-08-21",
+          "strategy_equity": 92.5,
+          "benchmark_equity": 110.16,
+          "drawdown_pct": -7.5
+        },
+        {
+          "date": "2024-09-10",
+          "strategy_equity": 93.89,
+          "benchmark_equity": 109.59,
+          "drawdown_pct": -6.11
+        },
+        {
+          "date": "2024-09-30",
+          "strategy_equity": 92.6,
+          "benchmark_equity": 114.35,
+          "drawdown_pct": -7.4
+        },
+        {
+          "date": "2024-11-07",
+          "strategy_equity": 93.42,
+          "benchmark_equity": 118.37,
+          "drawdown_pct": -6.58
+        },
+        {
+          "date": "2024-11-15",
+          "strategy_equity": 92.26,
+          "benchmark_equity": 118.59,
+          "drawdown_pct": -7.74
+        },
+        {
+          "date": "2025-01-06",
+          "strategy_equity": 93.5,
+          "benchmark_equity": 119.11,
+          "drawdown_pct": -6.5
+        },
+        {
+          "date": "2025-01-10",
+          "strategy_equity": 92.48,
+          "benchmark_equity": 118.0,
+          "drawdown_pct": -7.52
+        },
+        {
+          "date": "2025-01-27",
+          "strategy_equity": 91.42,
+          "benchmark_equity": 120.49,
+          "drawdown_pct": -8.58
+        },
+        {
+          "date": "2025-02-10",
+          "strategy_equity": 90.3,
+          "benchmark_equity": 122.25,
+          "drawdown_pct": -9.7
+        },
+        {
+          "date": "2025-03-13",
+          "strategy_equity": 89.57,
+          "benchmark_equity": 115.31,
+          "drawdown_pct": -10.43
+        },
+        {
+          "date": "2025-04-09",
+          "strategy_equity": 90.51,
+          "benchmark_equity": 113.04,
+          "drawdown_pct": -9.49
+        },
+        {
+          "date": "2025-04-11",
+          "strategy_equity": 91.23,
+          "benchmark_equity": 112.38,
+          "drawdown_pct": -8.77
+        },
+        {
+          "date": "2025-05-21",
+          "strategy_equity": 90.23,
+          "benchmark_equity": 123.11,
+          "drawdown_pct": -9.77
+        },
+        {
+          "date": "2025-06-02",
+          "strategy_equity": 89.24,
+          "benchmark_equity": 125.73,
+          "drawdown_pct": -10.76
+        },
+        {
+          "date": "2025-07-15",
+          "strategy_equity": 87.99,
+          "benchmark_equity": 128.89,
+          "drawdown_pct": -12.01
+        },
+        {
+          "date": "2025-07-21",
+          "strategy_equity": 86.88,
+          "benchmark_equity": 130.15,
+          "drawdown_pct": -13.12
+        },
+        {
+          "date": "2025-08-05",
+          "strategy_equity": 85.95,
+          "benchmark_equity": 131.35,
+          "drawdown_pct": -14.05
+        },
+        {
+          "date": "2025-08-15",
+          "strategy_equity": 84.93,
+          "benchmark_equity": 132.95,
+          "drawdown_pct": -15.07
+        },
+        {
+          "date": "2025-08-20",
+          "strategy_equity": 85.6,
+          "benchmark_equity": 132.82,
+          "drawdown_pct": -14.4
+        },
+        {
+          "date": "2025-08-25",
+          "strategy_equity": 83.77,
+          "benchmark_equity": 134.21,
+          "drawdown_pct": -16.23
+        },
+        {
+          "date": "2025-08-29",
+          "strategy_equity": 82.82,
+          "benchmark_equity": 136.09,
+          "drawdown_pct": -17.18
+        },
+        {
+          "date": "2025-09-11",
+          "strategy_equity": 81.78,
+          "benchmark_equity": 140.11,
+          "drawdown_pct": -18.22
+        },
+        {
+          "date": "2025-09-15",
+          "strategy_equity": 79.85,
+          "benchmark_equity": 140.22,
+          "drawdown_pct": -20.15
+        },
+        {
+          "date": "2025-09-22",
+          "strategy_equity": 78.08,
+          "benchmark_equity": 142.73,
+          "drawdown_pct": -21.92
+        },
+        {
+          "date": "2025-09-24",
+          "strategy_equity": 76.4,
+          "benchmark_equity": 141.77,
+          "drawdown_pct": -23.6
+        },
+        {
+          "date": "2025-09-29",
+          "strategy_equity": 75.56,
+          "benchmark_equity": 142.8,
+          "drawdown_pct": -24.44
+        },
+        {
+          "date": "2025-10-01",
+          "strategy_equity": 74.71,
+          "benchmark_equity": 143.44,
+          "drawdown_pct": -25.29
+        },
+        {
+          "date": "2025-10-09",
+          "strategy_equity": 75.56,
+          "benchmark_equity": 144.22,
+          "drawdown_pct": -24.44
+        },
+        {
+          "date": "2025-11-05",
+          "strategy_equity": 76.35,
+          "benchmark_equity": 143.42,
+          "drawdown_pct": -23.65
+        },
+        {
+          "date": "2025-12-19",
+          "strategy_equity": 75.54,
+          "benchmark_equity": 151.29,
+          "drawdown_pct": -24.46
+        },
+        {
+          "date": "2026-04-20",
+          "strategy_equity": 74.74,
+          "benchmark_equity": 163.7,
+          "drawdown_pct": -25.26
+        },
+        {
+          "date": "2026-04-28",
+          "strategy_equity": 73.86,
+          "benchmark_equity": 160.01,
+          "drawdown_pct": -26.14
+        },
+        {
+          "date": "2026-05-14",
+          "strategy_equity": 73.08,
+          "benchmark_equity": 163.26,
+          "drawdown_pct": -26.92
+        },
+        {
+          "date": "2026-05-29",
+          "strategy_equity": 73.91,
+          "benchmark_equity": 165.65,
+          "drawdown_pct": -26.09
+        },
+        {
+          "date": "2026-06-15",
+          "strategy_equity": 76.88,
+          "benchmark_equity": 168.06,
+          "drawdown_pct": -23.12
+        },
+        {
+          "date": "2026-06-17",
+          "strategy_equity": 77.61,
+          "benchmark_equity": 167.35,
+          "drawdown_pct": -22.39
+        },
+        {
+          "date": "2026-07-03",
+          "strategy_equity": 78.66,
+          "benchmark_equity": 167.93,
+          "drawdown_pct": -21.34
+        },
+        {
+          "date": "2026-10-30",
+          "strategy_equity": 80.34,
+          "benchmark_equity": 169.7,
+          "drawdown_pct": -19.66
+        },
+        {
+          "date": "2026-11-06",
+          "strategy_equity": 80.92,
+          "benchmark_equity": 170.51,
+          "drawdown_pct": -19.08
+        },
+        {
+          "date": "2026-11-16",
+          "strategy_equity": 80.01,
+          "benchmark_equity": 170.19,
+          "drawdown_pct": -19.99
+        },
+        {
+          "date": "2026-12-15",
+          "strategy_equity": 80.29,
+          "benchmark_equity": 163.59,
+          "drawdown_pct": -19.71
+        }
+      ],
+      "win_rate_20d_pct": 36.7,
+      "avg_ret_20d_pct": -3.35,
+      "median_ret_20d_pct": -8.33,
+      "profit_factor_20d": 0.52,
+      "avg_max_dd_20d_pct": -26.92
+    }
+  }
+}
