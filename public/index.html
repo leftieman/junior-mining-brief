@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,67 +8,120 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    :root,
+    :root[data-theme="obsidian"] {
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      /* Stepped 4-step dark luminance system */
-      --bg-canvas: #0B0E14;
-      --bg-surface: #111622;
-      --bg-elevated: #171E2E;
-      --bg-hover: #1E273B;
-      --border-hairline: rgba(255, 255, 255, 0.06);
-      --text-primary: #E8EDF5;
-      --text-secondary: #8F9BB3;
-      --text-muted: #5C677D;
+      /* Stepped OKLCH Obsidian palette (default) */
+      --bg-canvas: oklch(0.14 0.012 260);
+      --bg-surface: oklch(0.18 0.014 260);
+      --bg-elevated: oklch(0.22 0.016 260);
+      --bg-hover: oklch(0.26 0.016 260);
+      --bg-chrome-active: oklch(0.27 0.012 260);
+      --border-hairline: oklch(1 0 0 / 0.07);
+      --border-strong: oklch(1 0 0 / 0.14);
+      --border-row: oklch(1 0 0 / 0.045);
+      --text-primary: oklch(0.93 0.008 260);
+      --text-bright: oklch(0.95 0.005 260);
+      --text-secondary: oklch(0.71 0.016 260);
+      --text-muted: oklch(0.55 0.015 260);
       --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+      --surface-machined: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 
-      /* Semantic aliases preserved for existing rules */
+      /* OKLCH Market Signal Tokens (reserved strictly for price action, confluence & risk) */
+      --green: oklch(0.72 0.16 155);
+      --green-bar: oklch(0.68 0.17 155);
+      --green-bg: oklch(0.72 0.16 155 / 0.12);
+      --green-border: oklch(0.72 0.16 155 / 0.28);
+      --red: oklch(0.67 0.19 18);
+      --red-bar: oklch(0.63 0.20 18);
+      --red-bg: oklch(0.67 0.19 18 / 0.12);
+      --red-border: oklch(0.67 0.19 18 / 0.28);
+      --amber: oklch(0.78 0.15 75);
+      --amber-bar: oklch(0.73 0.16 75);
+      --amber-bg: oklch(0.78 0.15 75 / 0.12);
+      --amber-border: oklch(0.78 0.15 75 / 0.28);
+      --accent: oklch(0.76 0.12 230);
+      --accent-bg: oklch(0.76 0.12 230 / 0.12);
+      --accent-border: oklch(0.76 0.12 230 / 0.26);
+      --purple: oklch(0.78 0.14 300);
+      --purple-bg: oklch(0.78 0.14 300 / 0.12);
+      --purple-border: oklch(0.78 0.14 300 / 0.26);
+      --slate-bg: oklch(0.71 0.016 260 / 0.10);
+
+      /* Semantic aliases preserved cleanly */
       --bg: var(--bg-canvas);
       --surface: var(--bg-surface);
       --surface-alt: var(--bg-elevated);
       --surface-elevated: var(--bg-hover);
       --border: var(--border-hairline);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --border-row: rgba(255, 255, 255, 0.045);
       --text: var(--text-primary);
       --muted: var(--text-muted);
-      --accent: #38BDF8;
-      --accent-bg: rgba(56, 189, 248, 0.12);
-      --accent-border: rgba(56, 189, 248, 0.25);
-      --green: #34D399;
-      --green-bar: #10B981;
-      --green-bg: rgba(16, 185, 129, 0.12);
-      --green-border: rgba(16, 185, 129, 0.25);
-      --red: #FB7185;
-      --red-bar: #F43F5E;
-      --red-bg: rgba(244, 63, 94, 0.12);
-      --red-border: rgba(244, 63, 94, 0.25);
-      --amber: #FBBF24;
-      --amber-bar: #F59E0B;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.25);
-      --purple: #D8B4FE;
-      --purple-bg: rgba(192, 132, 252, 0.12);
-      --purple-border: rgba(192, 132, 252, 0.25);
-      --slate-bg: rgba(148, 163, 184, 0.10);
-      --mode-accent: #10B981;
-      --mode-accent-text: #34D399;
-      --mode-accent-bg: rgba(16, 185, 129, 0.12);
-      --mode-accent-border: rgba(16, 185, 129, 0.30);
-      --mode-accent-ring: rgba(16, 185, 129, 0.38);
-      --mode-accent-glow: rgba(16, 185, 129, 0.06);
+      --mode-accent: var(--green-bar);
+      --mode-accent-text: var(--text-bright);
+      --mode-accent-bg: var(--bg-chrome-active);
+      --mode-accent-border: var(--border-strong);
+      --mode-accent-ring: oklch(1 0 0 / 0.18);
+      --mode-accent-glow: transparent;
+    }
+
+    :root[data-theme="graphite"] {
+      --bg-canvas: oklch(0.15 0.004 260);
+      --bg-surface: oklch(0.19 0.005 260);
+      --bg-elevated: oklch(0.23 0.006 260);
+      --bg-hover: oklch(0.27 0.006 260);
+      --bg-chrome-active: oklch(0.29 0.006 260);
+      --text-primary: oklch(0.93 0.004 260);
+      --text-secondary: oklch(0.72 0.008 260);
+      --text-muted: oklch(0.56 0.008 260);
+    }
+
+    :root[data-theme="terminal"] {
+      --bg-canvas: oklch(0.12 0.006 250);
+      --bg-surface: oklch(0.16 0.008 250);
+      --bg-elevated: oklch(0.20 0.009 250);
+      --bg-hover: oklch(0.24 0.010 250);
+      --bg-chrome-active: oklch(0.26 0.012 80);
+      --text-primary: oklch(0.94 0.006 85);
+      --text-secondary: oklch(0.73 0.014 85);
+      --text-muted: oklch(0.57 0.014 85);
+      --accent: oklch(0.80 0.15 78);
+      --accent-bg: oklch(0.80 0.15 78 / 0.14);
+      --accent-border: oklch(0.80 0.15 78 / 0.34);
     }
 
     body.mode-short {
-      --mode-accent: #F43F5E;
-      --mode-accent-text: #FB7185;
-      --mode-accent-bg: rgba(244, 63, 94, 0.12);
-      --mode-accent-border: rgba(244, 63, 94, 0.30);
-      --mode-accent-ring: rgba(244, 63, 94, 0.38);
-      --mode-accent-glow: rgba(244, 63, 94, 0.07);
+      --mode-accent: var(--red-bar);
+      --mode-accent-text: var(--text-bright);
+      --mode-accent-bg: var(--bg-chrome-active);
+      --mode-accent-border: var(--border-strong);
+      --mode-accent-ring: oklch(1 0 0 / 0.18);
+      --mode-accent-glow: transparent;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
     html {
       scroll-behavior: smooth;
@@ -77,11 +130,8 @@
     body {
       margin: 0;
       padding: 0 0 32px 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 380px at 50% -90px, var(--mode-accent-glow), transparent 72%),
-        radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.045), transparent 46%);
-      color: var(--text);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -89,7 +139,7 @@
     }
 
     :is(button, a, input, [tabindex="0"]):focus-visible {
-      outline: 2px solid var(--mode-accent);
+      outline: 2px solid rgba(255, 255, 255, 0.28);
       outline-offset: 2px;
     }
 
@@ -98,12 +148,11 @@
       top: 0;
       z-index: 50;
       min-height: 52px;
-      background: rgba(11, 14, 20, 0.88);
+      background: color-mix(in oklch, var(--bg-canvas) 88%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 2px solid var(--mode-accent);
       border-bottom: 1px solid var(--border-hairline);
-      transition: border-top-color 150ms var(--ease-snappy);
+      transition: background-color 150ms var(--ease-snappy);
     }
 
     .sticky-nav-inner {
@@ -159,9 +208,10 @@
     }
 
     .density-btn.active {
-      background: var(--mode-accent-bg);
-      color: var(--mode-accent-text);
-      border-color: var(--mode-accent-border);
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
 
     .nav-links {
@@ -212,20 +262,10 @@
       align-items: center;
       gap: 16px;
       padding: 20px 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-radius: 14px;
-    }
-
-    header.top-bar::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--mode-accent) 0%, rgba(255, 255, 255, 0) 65%);
-      transition: background 0.2s ease;
+      box-shadow: var(--surface-machined);
     }
 
     .title-group h1 {
@@ -289,14 +329,15 @@
     }
 
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-radius: 12px;
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--surface-machined);
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy);
     }
 
     .kpi-card:hover {
@@ -388,8 +429,8 @@
     }
 
     .metal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-left: 3px solid var(--border-strong);
       border-radius: 12px;
       padding: 13px 14px 11px;
@@ -397,16 +438,14 @@
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--surface-machined);
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy), transform 150ms var(--ease-snappy);
     }
 
     .metal-card:hover {
-      background: var(--surface-alt);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
-      border-top-color: var(--mode-accent-border);
-      border-right-color: var(--mode-accent-border);
-      border-bottom-color: var(--mode-accent-border);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
     }
 
     .metal-card.tailwind { border-left-color: #10B981; }
@@ -568,18 +607,30 @@
       background: var(--surface-elevated);
     }
 
-    .mode-btn.active.long-mode {
-      background: rgba(16, 185, 129, 0.14);
-      color: #34D399;
-      border-color: rgba(16, 185, 129, 0.36);
-      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+    .mode-btn.active.long-mode,
+    .mode-btn.active.short-mode {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
 
-    .mode-btn.active.short-mode {
-      background: rgba(244, 63, 94, 0.14);
-      color: #FB7185;
-      border-color: rgba(244, 63, 94, 0.36);
-      box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.14);
+    .mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background-color 150ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
+    }
+
+    .mode-btn.active.long-mode .mode-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green-border);
+    }
+
+    .mode-btn.active.short-mode .mode-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red-border);
     }
 
     .mode-view {
@@ -651,6 +702,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 3px solid var(--border-strong);
+      box-shadow: var(--surface-machined);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -864,16 +916,12 @@
       background: var(--surface-elevated);
     }
 
-    .filter-btn.active {
-      background: var(--mode-accent-bg);
-      color: var(--mode-accent-text);
-      border-color: var(--mode-accent-border);
-    }
-
+    .filter-btn.active,
     .conviction-btn.active {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: var(--green-border);
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
 
     .search-row {
@@ -1199,9 +1247,10 @@
     }
 
     .val-text {
-      font-weight: 600;
+      font-weight: 500;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
     }
 
     .val-green { color: var(--green); }
@@ -1209,26 +1258,13 @@
     .val-amber { color: var(--amber); }
     .val-purple { color: var(--purple); }
     .val-red { color: var(--red); }
-    .val-muted { color: var(--muted); }
-
-    tbody tr {
-      transition: background-color 0.14s ease;
-    }
-
-    tbody tr.clickable-row {
-      cursor: pointer;
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-
-    td.num,
-    td.num * {
-      font-variant-numeric: tabular-nums;
-    }
+    .val-muted { color: var(--text-muted); }
 
     td.num {
       text-align: right;
       font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
     .sparkline-cell {
@@ -1312,22 +1348,13 @@
       background: var(--surface-elevated);
     }
 
-    .tab-btn.active.hc-tab {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: var(--green-border);
-    }
-
-    .tab-btn.active.wo-tab {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-
+    .tab-btn.active.hc-tab,
+    .tab-btn.active.wo-tab,
     .tab-btn.active.short-hc-tab {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: var(--red-border);
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
 
     .tab-panel.hidden {
@@ -1663,16 +1690,17 @@
     .unified-alert-card {
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-left: 3px solid var(--border-strong);
+      box-shadow: var(--surface-machined);
       display: flex;
       flex-direction: column;
       gap: 8px;
       min-width: 0;
       max-width: 100%;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 150ms var(--ease-snappy), background-color 150ms var(--ease-snappy), transform 150ms var(--ease-snappy);
     }
 
     .alert-card-row1 {
@@ -1762,8 +1790,8 @@
       bottom: 0;
       width: min(560px, 100vw);
       background: var(--bg-surface);
-      border-left: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.60);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-machined), -16px 0 48px rgba(0, 0, 0, 0.62);
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -2178,10 +2206,21 @@
       text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
     }
 
-    .star-filter-btn.active {
-      background: rgba(245, 158, 11, 0.14);
-      color: #FBBF24;
-      border-color: rgba(245, 158, 11, 0.36);
+    .star-filter-btn.active,
+    .sniper-filter-btn.active,
+    .ma-filter-btn.active,
+    .gdxj-filter-btn.active,
+    .rs-filter-btn.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .copy-tv-btn.copied {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
     }
 
     .search-actions {
@@ -2195,26 +2234,14 @@
       cursor: pointer;
       padding: 7px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
       color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 0.79rem;
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .copy-tv-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface-elevated);
-    }
-
-    .copy-tv-btn.copied {
-      background: var(--green-bg);
-      color: var(--green);
-      border-color: var(--green-border);
+      transition: all 150ms var(--ease-snappy);
     }
 
     .pos-sizer-inputs {
@@ -2669,50 +2696,29 @@
 
     .ev-peer-main {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
     .ev-peer-diff {
       font-family: var(--font-mono);
       font-size: 0.67rem;
-    }
-
-    .ma-filter-btn.active {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6EE7B7;
-      border-color: rgba(16, 185, 129, 0.42);
-    }
-
-    .gdxj-filter-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7DD3FC;
-      border-color: rgba(56, 189, 248, 0.44);
-    }
-
-    .rs-filter-btn.active {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34D399;
-      border-color: rgba(16, 185, 129, 0.46);
-    }
-
-    .catalyst-cal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 10px;
+      font-weight: 500;
     }
 
     .catalyst-cal-card {
       cursor: pointer;
-      background: rgba(9, 13, 22, 0.56);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       text-align: left;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      box-shadow: var(--surface-machined);
+      transition: border-color 150ms var(--ease-snappy), background-color 150ms var(--ease-snappy);
     }
 
     .catalyst-cal-card:hover {
@@ -2774,19 +2780,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-bg);
-      color: var(--accent);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: filter 0.15s ease, transform 0.15s ease;
+      font-size: 0.77rem;
+      font-weight: 500;
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy);
     }
 
     .book-nav-btn:hover {
-      filter: brightness(1.12);
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
     }
 
     .drawer.book-drawer {
@@ -3048,6 +3055,7 @@
       background: rgba(9, 13, 22, 0.58);
       border: 1px solid var(--border);
       border-radius: 10px;
+      box-shadow: var(--surface-machined);
       padding: 11px 12px;
       display: flex;
       flex-direction: column;
@@ -3547,7 +3555,7 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 14px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -3666,7 +3674,7 @@
       color: var(--text-primary);
       font-size: 0.79rem;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 150ms var(--ease-snappy), transform 150ms var(--ease-snappy);
@@ -3675,6 +3683,125 @@
     .toast-item.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .ws-pill.active,
+    .view-tab-btn.active,
+    .preset-chip.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    /* v13 Visual Craft: Unit separation, Micro-bars, Heat-tinting & Theme Switcher */
+    .unit {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.91em;
+    }
+
+    .alpha-cell-wrap,
+    .rsi-cell-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      min-width: 44px;
+    }
+
+    .alpha-score-num {
+      font-family: var(--font-mono);
+      font-size: 0.80rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: help;
+      line-height: 1.1;
+    }
+
+    .alpha-score-num.tier-emerald { color: var(--green); }
+    .alpha-score-num.tier-amber { color: var(--amber); }
+    .alpha-score-num.tier-muted { color: var(--text-secondary); }
+
+    .micro-bar-track {
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .micro-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 150ms var(--ease-snappy);
+    }
+
+    .micro-bar-fill.tier-emerald { background: var(--green); }
+    .micro-bar-fill.tier-amber { background: var(--amber); }
+    .micro-bar-fill.tier-muted { background: var(--text-muted); }
+
+    .rsi-gauge-track {
+      position: relative;
+      width: 42px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .rsi-gauge-dot {
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--text-secondary);
+    }
+
+    .rsi-gauge-dot.zone-oversold { background: var(--green); }
+    .rsi-gauge-dot.zone-overbought { background: var(--red); }
+    .rsi-gauge-dot.zone-warn { background: var(--amber); }
+
+    .pct-heat-cell {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+
+    .theme-cycle-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy);
+    }
+
+    .theme-cycle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .theme-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--bg-elevated) 50%, var(--accent) 50%);
     }
 
     .toast-item.toast-green {
@@ -3708,12 +3835,14 @@
         </button>
         <div class="mode-tabs" role="tablist" aria-label="Setup Mode">
           <button type="button" role="tab" aria-selected="true" class="mode-btn long-mode active" data-mode="long">
+            <span class="mode-dot" aria-hidden="true"></span>
             <span>Long Setups</span>
-            <span id="mode-long-count" class="badge badge-green">0</span>
+            <span id="mode-long-count" class="badge badge-neutral">0</span>
           </button>
           <button type="button" role="tab" aria-selected="false" class="mode-btn short-mode" data-mode="short">
+            <span class="mode-dot" aria-hidden="true"></span>
             <span>Short Setups</span>
-            <span id="mode-short-count" class="badge badge-red">0</span>
+            <span id="mode-short-count" class="badge badge-neutral">0</span>
           </button>
         </div>
         <span class="nav-divider" aria-hidden="true"></span>
@@ -3723,6 +3852,10 @@
         </div>
         <button type="button" id="active-book-btn" class="book-nav-btn" aria-haspopup="dialog" title="Private localStorage Risk & P&L Drawer (never leaves your browser)">
           My Book (<span id="active-book-count">0</span>)
+        </button>
+        <button type="button" id="theme-cycle-btn" class="theme-cycle-btn" title="Switch Theme: Obsidian / Graphite / Terminal" aria-label="Cycle color theme">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Obsidian</span>
         </button>
       </div>
     </div>
@@ -4198,6 +4331,121 @@
         }, 2200);
       }
 
+      // v13 OKLCH Theme Manager (obsidian / graphite / terminal)
+      const THEME_STORAGE_KEY = "jmb_theme";
+      const THEME_ORDER = ["obsidian", "graphite", "terminal"];
+      const THEME_LABELS = { obsidian: "Obsidian", graphite: "Graphite", terminal: "Terminal" };
+      const themeBtnEl = document.getElementById("theme-cycle-btn");
+      const themeLabelEl = document.getElementById("theme-cycle-label");
+      let currentTheme = "obsidian";
+      function applyTheme(themeName, persist) {
+        const valid = THEME_ORDER.includes(themeName) ? themeName : "obsidian";
+        currentTheme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        if (themeLabelEl) themeLabelEl.textContent = THEME_LABELS[valid] || valid;
+        if (themeBtnEl) themeBtnEl.title = "Theme: " + (THEME_LABELS[valid] || valid) + " (click to cycle)";
+        if (persist) {
+          try { window.localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (err) {}
+        }
+      }
+      function cycleTheme() {
+        const idx = THEME_ORDER.indexOf(currentTheme);
+        const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+        applyTheme(next, true);
+        showToast("Theme: " + (THEME_LABELS[next] || next));
+      }
+      let initialTheme = "obsidian";
+      try {
+        const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (storedTheme && THEME_ORDER.includes(storedTheme)) initialTheme = storedTheme;
+      } catch (err) {}
+      applyTheme(initialTheme, false);
+      if (themeBtnEl) {
+        themeBtnEl.addEventListener("click", cycleTheme);
+      }
+
+      // v13 Value vs. Unit Typographic Separation & Visual Data Helpers
+      let svgGradSeq = 0;
+      const UNIT_TOKEN_RE = /(US\$|C\$|\$|\/oz\s*AuEq|\/lb\s*CuEq|\/lb\s*U3O8|\/oz|\/lb|% peer|m runway|d DTC|%|(?<=\d)x\b|(?<=\d)d\b|(?<=\d)m\b)/g;
+      function appendUnitizedText(el, rawText) {
+        const str = String(rawText === undefined || rawText === null ? "" : rawText);
+        if (!str || str === "N/A" || str === "Pre-PEA" || str === "Pre-MRE" || str === "—") {
+          el.textContent = str;
+          return el;
+        }
+        UNIT_TOKEN_RE.lastIndex = 0;
+        let lastIdx = 0;
+        let match;
+        while ((match = UNIT_TOKEN_RE.exec(str)) !== null) {
+          if (match.index > lastIdx) {
+            el.appendChild(document.createTextNode(str.slice(lastIdx, match.index)));
+          }
+          el.appendChild(makeEl("span", "unit", match[0]));
+          lastIdx = match.index + match[0].length;
+        }
+        if (lastIdx < str.length) {
+          el.appendChild(document.createTextNode(str.slice(lastIdx)));
+        }
+        return el;
+      }
+
+      function makeUnitizedEl(tag, className, rawText) {
+        const el = makeEl(tag, className);
+        return appendUnitizedText(el, rawText);
+      }
+
+      function buildDailyHeatEl(val, prefixText) {
+        const num = Number(val);
+        if (val === null || val === undefined || Number.isNaN(num) || Math.abs(num) < 0.005) {
+          return makeUnitizedEl("span", "badge badge-neutral", (prefixText || "") + fmtPct(val));
+        }
+        const mag = Math.min(Math.abs(num) / 10, 1);
+        const bgAlpha = (0.06 + mag * 0.20).toFixed(3);
+        const bdAlpha = (0.16 + mag * 0.26).toFixed(3);
+        const oklchBase = num > 0 ? "0.72 0.16 155" : "0.67 0.19 18";
+        const span = makeUnitizedEl("span", "pct-heat-cell", (prefixText || "") + fmtPct(num));
+        span.style.background = "oklch(" + oklchBase + " / " + bgAlpha + ")";
+        span.style.borderColor = "oklch(" + oklchBase + " / " + bdAlpha + ")";
+        span.style.color = num > 0 ? "var(--green)" : "var(--red)";
+        return span;
+      }
+
+      function buildRsiGaugeCell(rsiVal, isShort) {
+        const wrap = makeEl("div", "rsi-cell-wrap");
+        const numVal = Number(rsiVal);
+        const clamped = Math.max(2, Math.min(98, numVal));
+        let numCls = "val-text";
+        let dotCls = "rsi-gauge-dot";
+        if (isShort) {
+          if (numVal >= 68) {
+            numCls = "val-text val-green";
+            dotCls += " zone-oversold";
+            wrap.title = "Overbought (RSI >= 68) — Prime short entry zone";
+          } else if (numVal <= 35) {
+            numCls = "val-text val-amber";
+            dotCls += " zone-warn";
+            wrap.title = "Oversold (RSI <= 35) — Do not chase short";
+          }
+        } else {
+          if (numVal <= 35) {
+            numCls = "val-text val-green";
+            dotCls += " zone-oversold";
+            wrap.title = "Oversold pullback zone (RSI <= 35)";
+          } else if (numVal >= 68) {
+            numCls = "val-text val-red";
+            dotCls += " zone-overbought";
+            wrap.title = "Extended / Overbought (RSI >= 68)";
+          }
+        }
+        wrap.appendChild(makeEl("span", numCls, numVal.toFixed(1)));
+        const track = makeEl("div", "rsi-gauge-track");
+        const dot = makeEl("span", dotCls);
+        dot.style.left = clamped.toFixed(1) + "%";
+        track.appendChild(dot);
+        wrap.appendChild(track);
+        return wrap;
+      }
+
       const METAL_TV_EMBED_MAP = {
         "GC=F": "COMEX:GC1!",
         "SI=F": "COMEX:SI1!",
@@ -4549,11 +4797,11 @@
         const mainCls = diff !== null && diff !== undefined
           ? (diff <= -15 ? "ev-peer-main val-green" : diff >= 25 ? "ev-peer-main val-amber" : "ev-peer-main")
           : "ev-peer-main";
-        wrap.appendChild(makeEl("span", mainCls, fmtEvUnitPrice(evUnit, evObj.unit_label)));
+        wrap.appendChild(makeUnitizedEl("span", mainCls, fmtEvUnitPrice(evUnit, evObj.unit_label)));
         if (diff !== null && diff !== undefined && (evObj.peer_count || 0) >= 2) {
           const sign = diff > 0 ? "+" : "";
           const diffCls = diff <= -15 ? "ev-peer-diff val-green" : diff >= 25 ? "ev-peer-diff val-amber" : "ev-peer-diff val-muted";
-          wrap.appendChild(makeEl("span", diffCls, sign + Number(diff).toFixed(0) + "% peer"));
+          wrap.appendChild(makeUnitizedEl("span", diffCls, sign + Number(diff).toFixed(0) + "% peer"));
         }
         const tipParts = [
           "EV (USD): " + (evObj.ev_usd_m !== null && evObj.ev_usd_m !== undefined ? ("$" + Number(evObj.ev_usd_m).toFixed(1) + "M") : "N/A"),
@@ -4625,19 +4873,27 @@
       }
 
       function buildAlphaPill(row) {
-        const score = (row && row.alpha_score !== null && row.alpha_score !== undefined) ? row.alpha_score : 0;
-        const pill = makeEl("span", alphaTierCls(score), String(score));
-        pill.tabIndex = 0;
-        pill.setAttribute("aria-label", "Alpha Score " + score + " out of 100");
-        pill.addEventListener("mouseenter", () => showAlphaTooltip(pill, row));
-        pill.addEventListener("mouseleave", () => {
-          if (alphaTooltipAnchor === pill) hideAlphaTooltip();
+        const rawScore = (row && row.alpha_score !== null && row.alpha_score !== undefined) ? Number(row.alpha_score) : 0;
+        const clamped = Math.max(0, Math.min(100, Math.round(rawScore)));
+        const tierCls = clamped >= 75 ? "tier-emerald" : clamped >= 55 ? "tier-amber" : "tier-muted";
+        const wrap = makeEl("div", "alpha-cell-wrap");
+        wrap.tabIndex = 0;
+        wrap.setAttribute("aria-label", "Alpha Score " + clamped + " out of 100");
+        wrap.appendChild(makeEl("span", "alpha-score-num " + tierCls, String(clamped)));
+        const track = makeEl("div", "micro-bar-track");
+        const fill = makeEl("div", "micro-bar-fill " + tierCls);
+        fill.style.width = clamped + "%";
+        track.appendChild(fill);
+        wrap.appendChild(track);
+        wrap.addEventListener("mouseenter", () => showAlphaTooltip(wrap, row));
+        wrap.addEventListener("mouseleave", () => {
+          if (alphaTooltipAnchor === wrap) hideAlphaTooltip();
         });
-        pill.addEventListener("focus", () => showAlphaTooltip(pill, row));
-        pill.addEventListener("blur", () => {
-          if (alphaTooltipAnchor === pill) hideAlphaTooltip();
+        wrap.addEventListener("focus", () => showAlphaTooltip(wrap, row));
+        wrap.addEventListener("blur", () => {
+          if (alphaTooltipAnchor === wrap) hideAlphaTooltip();
         });
-        return pill;
+        return wrap;
       }
 
       window.addEventListener("scroll", hideAlphaTooltip, { passive: true });
@@ -4834,7 +5090,8 @@
           ? lastClose
           : pts[pts.length - 1];
         const isBull = hasSma ? (lastPt >= sma50) : (lastPt >= pts[0]);
-        const strokeColor = isBull ? "#10B981" : "#F43F5E";
+        const strokeColor = isBull ? "oklch(0.72 0.16 155)" : "oklch(0.67 0.19 18)";
+        const gradId = "jmb-spk-grad-" + (++svgGradSeq);
 
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", "0 0 " + width + " " + height);
@@ -4843,6 +5100,37 @@
         svg.setAttribute("class", "sparkline-svg");
         svg.setAttribute("aria-hidden", "true");
 
+        const defs = document.createElementNS(SVG_NS, "defs");
+        const grad = document.createElementNS(SVG_NS, "linearGradient");
+        grad.setAttribute("id", gradId);
+        grad.setAttribute("x1", "0");
+        grad.setAttribute("y1", "0");
+        grad.setAttribute("x2", "0");
+        grad.setAttribute("y2", "1");
+        const stopTop = document.createElementNS(SVG_NS, "stop");
+        stopTop.setAttribute("offset", "0%");
+        stopTop.setAttribute("stop-color", strokeColor);
+        stopTop.setAttribute("stop-opacity", "0.22");
+        const stopBot = document.createElementNS(SVG_NS, "stop");
+        stopBot.setAttribute("offset", "100%");
+        stopBot.setAttribute("stop-color", strokeColor);
+        stopBot.setAttribute("stop-opacity", "0");
+        grad.appendChild(stopTop);
+        grad.appendChild(stopBot);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        const polyCoords = pts.map((v, i) => mapX(i).toFixed(2) + "," + mapY(v).toFixed(2));
+        const areaCoords = [
+          mapX(0).toFixed(2) + "," + (height - padY).toFixed(2),
+          ...polyCoords,
+          mapX(pts.length - 1).toFixed(2) + "," + (height - padY).toFixed(2),
+        ].join(" ");
+        const areaPoly = document.createElementNS(SVG_NS, "polygon");
+        areaPoly.setAttribute("fill", "url(#" + gradId + ")");
+        areaPoly.setAttribute("points", areaCoords);
+        svg.appendChild(areaPoly);
+
         if (hasSma) {
           const smaY = mapY(sma50).toFixed(2);
           const refLine = document.createElementNS(SVG_NS, "line");
@@ -4850,14 +5138,14 @@
           refLine.setAttribute("x2", String(width - padX));
           refLine.setAttribute("y1", smaY);
           refLine.setAttribute("y2", smaY);
-          refLine.setAttribute("stroke", "#64748b");
+          refLine.setAttribute("stroke", "oklch(0.55 0.015 260)");
           refLine.setAttribute("stroke-width", "1");
           refLine.setAttribute("stroke-dasharray", "2.5 2");
-          refLine.setAttribute("opacity", "0.78");
+          refLine.setAttribute("opacity", "0.75");
           svg.appendChild(refLine);
         }
 
-        const polyPts = pts.map((v, i) => mapX(i).toFixed(2) + "," + mapY(v).toFixed(2)).join(" ");
+        const polyPts = polyCoords.join(" ");
         const polyline = document.createElementNS(SVG_NS, "polyline");
         polyline.setAttribute("fill", "none");
         polyline.setAttribute("stroke", strokeColor);
@@ -4870,7 +5158,7 @@
         const dot = document.createElementNS(SVG_NS, "circle");
         dot.setAttribute("cx", mapX(pts.length - 1).toFixed(2));
         dot.setAttribute("cy", mapY(pts[pts.length - 1]).toFixed(2));
-        dot.setAttribute("r", "1.8");
+        dot.setAttribute("r", "2.5");
         dot.setAttribute("fill", strokeColor);
         svg.appendChild(dot);
 
@@ -5731,10 +6019,10 @@
         head.appendChild(makeEl("span", "kpi-symbol", kpi.symbol));
 
         const body = makeEl("div", "kpi-body");
-        body.appendChild(makeEl("span", "kpi-value", fmtNum(kpi.value, 2)));
+        body.appendChild(makeUnitizedEl("span", "kpi-value", fmtNum(kpi.value, 2)));
 
         const pct = kpi.daily_pct_change;
-        body.appendChild(makeEl("span", dailyPctBadgeCls(pct), fmtPct(pct)));
+        body.appendChild(buildDailyHeatEl(pct));
 
         const noteParts = [];
         if (kpi.five_day_pct_change !== null && kpi.five_day_pct_change !== undefined) {
@@ -5909,13 +6197,33 @@
           ? lastPrice
           : pts[pts.length - 1];
         const isBull = has50 ? (lastPt >= sma50) : (lastPt >= pts[0]);
-        const strokeColor = isBull ? "#10B981" : "#F43F5E";
-        const fillColor = isBull ? "rgba(16, 185, 129, 0.12)" : "rgba(244, 63, 94, 0.12)";
+        const strokeColor = isBull ? "oklch(0.72 0.16 155)" : "oklch(0.67 0.19 18)";
+        const metalGradId = "jmb-mtl-grad-" + (++svgGradSeq);
 
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", "0 0 " + width + " " + height);
         svg.setAttribute("class", "metal-chart-svg");
         svg.setAttribute("aria-hidden", "true");
+
+        const defs = document.createElementNS(SVG_NS, "defs");
+        const grad = document.createElementNS(SVG_NS, "linearGradient");
+        grad.setAttribute("id", metalGradId);
+        grad.setAttribute("x1", "0");
+        grad.setAttribute("y1", "0");
+        grad.setAttribute("x2", "0");
+        grad.setAttribute("y2", "1");
+        const mStopTop = document.createElementNS(SVG_NS, "stop");
+        mStopTop.setAttribute("offset", "0%");
+        mStopTop.setAttribute("stop-color", strokeColor);
+        mStopTop.setAttribute("stop-opacity", "0.22");
+        const mStopBot = document.createElementNS(SVG_NS, "stop");
+        mStopBot.setAttribute("offset", "100%");
+        mStopBot.setAttribute("stop-color", strokeColor);
+        mStopBot.setAttribute("stop-opacity", "0");
+        grad.appendChild(mStopTop);
+        grad.appendChild(mStopBot);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
 
         const polyCoords = pts.map((v, i) => mapX(i).toFixed(2) + "," + mapY(v).toFixed(2));
         const areaCoords = [
@@ -5924,7 +6232,7 @@
           mapX(pts.length - 1).toFixed(2) + "," + (height - padY).toFixed(2),
         ].join(" ");
         const areaPoly = document.createElementNS(SVG_NS, "polygon");
-        areaPoly.setAttribute("fill", fillColor);
+        areaPoly.setAttribute("fill", "url(#" + metalGradId + ")");
         areaPoly.setAttribute("points", areaCoords);
         svg.appendChild(areaPoly);
 
@@ -5951,8 +6259,8 @@
           svg.appendChild(lbl);
         };
 
-        if (has200) addRefLine(sma200, "#38BDF8", "200 SMA");
-        if (has50) addRefLine(sma50, "#F59E0B", "50 SMA");
+        if (has200) addRefLine(sma200, "oklch(0.76 0.12 225)", "200 SMA");
+        if (has50) addRefLine(sma50, "oklch(0.78 0.15 75)", "50 SMA");
 
         const polyline = document.createElementNS(SVG_NS, "polyline");
         polyline.setAttribute("fill", "none");
@@ -5966,7 +6274,7 @@
         const dot = document.createElementNS(SVG_NS, "circle");
         dot.setAttribute("cx", mapX(pts.length - 1).toFixed(2));
         dot.setAttribute("cy", mapY(pts[pts.length - 1]).toFixed(2));
-        dot.setAttribute("r", "3");
+        dot.setAttribute("r", "2.5");
         dot.setAttribute("fill", strokeColor);
         svg.appendChild(dot);
 
@@ -6809,7 +7117,7 @@
               : r.p_nav <= 0.50
                 ? "val-text val-blue"
                 : "val-text val-muted";
-            const pnavSpan = makeEl("span", pnavCls, Number(r.p_nav).toFixed(2) + "x");
+            const pnavSpan = makeUnitizedEl("span", pnavCls, Number(r.p_nav).toFixed(2) + "x");
             if (r.npv_m !== null) {
               pnavSpan.title = "NPV: " + r.npv_m + "M" + (r.npv_assumptions ? (" (" + r.npv_assumptions + ")") : "");
             }
@@ -6826,7 +7134,7 @@
           const tdIrr = makeEl("td", "num");
           if (r.irr_pct !== null) {
             const irrCls = r.irr_pct >= 20 ? "val-text val-green" : "val-text val-muted";
-            const irrSpan = makeEl("span", irrCls, Number(r.irr_pct).toFixed(1) + "%");
+            const irrSpan = makeUnitizedEl("span", irrCls, Number(r.irr_pct).toFixed(1) + "%");
             if (r.npv_assumptions) irrSpan.title = r.npv_assumptions;
             tdIrr.appendChild(irrSpan);
           } else {
@@ -6835,7 +7143,7 @@
           tr.appendChild(tdIrr);
 
           // Close
-          const tdClose = makeEl("td", "num", fmtNum(r.last_close, 3));
+          const tdClose = makeUnitizedEl("td", "num", "C$" + fmtNum(r.last_close, 3));
           if (r.five_day_pct_change !== null) {
             tdClose.title = "5-day change: " + fmtPct(r.five_day_pct_change);
           }
@@ -6843,7 +7151,7 @@
 
           // Daily %
           const tdPct = makeEl("td", "num");
-          tdPct.appendChild(makeEl("span", dailyPctBadgeCls(r.daily_pct_change), fmtPct(r.daily_pct_change)));
+          tdPct.appendChild(buildDailyHeatEl(r.daily_pct_change));
           tr.appendChild(tdPct);
 
           // 60d Trend Sparkline
@@ -6859,8 +7167,8 @@
           if (r.relative_volume !== null) {
             const rvText = Number(r.relative_volume).toFixed(2) + "x";
             const rvEl = r.relative_volume >= 2.0
-              ? makeEl("span", "badge badge-purple", rvText)
-              : makeEl("span", "val-text val-muted", rvText);
+              ? makeUnitizedEl("span", "badge badge-purple", rvText)
+              : makeUnitizedEl("span", "val-text val-muted", rvText);
             if (r.avg_volume_20d !== null) {
               rvEl.title = "20d avg vol: " + Math.round(r.avg_volume_20d).toLocaleString();
             }
@@ -6873,14 +7181,7 @@
           // 14-day RSI
           const tdRsi = makeEl("td", "num");
           if (r.rsi_14 !== null) {
-            const rsiText = r.rsi_14.toFixed(1);
-            if (r.rsi_14 <= 35) {
-              tdRsi.appendChild(makeEl("span", "badge badge-green", rsiText));
-            } else if (r.rsi_14 >= 68) {
-              tdRsi.appendChild(makeEl("span", "badge badge-red", rsiText));
-            } else {
-              tdRsi.appendChild(makeEl("span", "val-text", rsiText));
-            }
+            tdRsi.appendChild(buildRsiGaugeCell(r.rsi_14, false));
           } else {
             tdRsi.appendChild(makeEl("span", "ticker-sub", "N/A"));
           }
@@ -6920,7 +7221,7 @@
             makeEl("div", "", fmtNum(r.fib_38_2, 3) + " / " + fmtNum(r.fib_61_8, 3))
           );
           if (r.distance_from_61_8_pct !== null) {
-            tdFib.appendChild(makeEl("div", "ticker-sub", fmtPct(r.distance_from_61_8_pct) + " vs 61.8%"));
+            tdFib.appendChild(makeUnitizedEl("div", "ticker-sub", fmtPct(r.distance_from_61_8_pct) + " vs 61.8%"));
           }
           tr.appendChild(tdFib);
 
@@ -6975,7 +7276,7 @@
       function addMetricChip(grid, label, value, valCls, extraChipCls) {
         const chip = makeEl("div", extraChipCls ? ("metric-chip " + extraChipCls) : "metric-chip");
         chip.appendChild(makeEl("span", "metric-chip-label", label));
-        chip.appendChild(makeEl("span", valCls ? ("metric-chip-val " + valCls) : "metric-chip-val", value));
+        chip.appendChild(makeUnitizedEl("span", valCls ? ("metric-chip-val " + valCls) : "metric-chip-val", value));
         grid.appendChild(chip);
       }
 
@@ -7620,7 +7921,7 @@
             discWrap.appendChild(makeEl("span", "status-quiet", "Aligned / N/A"));
           }
           const pnavTxt = r.p_nav !== null ? ("P/NAV " + Number(r.p_nav).toFixed(2) + "x") : "Pre-PEA / No Study";
-          const discSub = makeEl("span", "ticker-sub short-disc-sub", pnavTxt);
+          const discSub = makeUnitizedEl("span", "ticker-sub short-disc-sub", pnavTxt);
           if (r.npv_assumptions) discWrap.title = r.npv_assumptions;
           discWrap.appendChild(discSub);
           tdDisc.appendChild(discWrap);
@@ -7637,7 +7938,7 @@
           const runwayTxt = formatCompactCashStatus(r.cash_runway_months, r.cash_status);
           const runwayTooltip = r.cash_status || runwayTxt;
           finWrap.title = runwayTooltip;
-          const runwaySub = makeEl("span", "ticker-sub cash-runway-sub", runwayTxt);
+          const runwaySub = makeUnitizedEl("span", "ticker-sub cash-runway-sub", runwayTxt);
           runwaySub.title = runwayTooltip;
           finWrap.appendChild(runwaySub);
           tdFin.appendChild(finWrap);
@@ -7666,17 +7967,17 @@
             ? (Number(r.days_to_cover).toFixed(1) + "d DTC")
             : "CSPR N/A";
           if (r.short_interest_note) sqWrap.title = r.short_interest_note;
-          sqWrap.appendChild(makeEl("span", "ticker-sub", dtcTxt));
+          sqWrap.appendChild(makeUnitizedEl("span", "ticker-sub", dtcTxt));
           tdSq.appendChild(sqWrap);
           tr.appendChild(tdSq);
 
           // 8. Close
-          const tdClose = makeEl("td", "num", fmtNum(r.last_close, 2));
+          const tdClose = makeUnitizedEl("td", "num", "C$" + fmtNum(r.last_close, 2));
           tr.appendChild(tdClose);
 
           // 9. Daily %
           const tdPct = makeEl("td", "num");
-          tdPct.appendChild(makeEl("span", dailyPctBadgeCls(r.daily_pct_change), fmtPct(r.daily_pct_change)));
+          tdPct.appendChild(buildDailyHeatEl(r.daily_pct_change));
           tr.appendChild(tdPct);
 
           // 10. 60d Trend Sparkline
@@ -7693,8 +7994,8 @@
             const rvText = Number(r.relative_volume).toFixed(2) + "x";
             tdRvol.appendChild(
               r.relative_volume >= 2.0
-                ? makeEl("span", "badge badge-purple", rvText)
-                : makeEl("span", "val-text val-muted", rvText)
+                ? makeUnitizedEl("span", "badge badge-purple", rvText)
+                : makeUnitizedEl("span", "val-text val-muted", rvText)
             );
           } else {
             tdRvol.appendChild(makeEl("span", "ticker-sub", "N/A"));
@@ -7705,18 +8006,7 @@
           const tdRsi = document.createElement("td");
           tdRsi.className = "num";
           if (r.rsi_14 !== null) {
-            const rsiText = r.rsi_14.toFixed(1);
-            if (r.rsi_14 >= 68) {
-              const rsiPill = makeEl("span", "badge badge-green", rsiText);
-              rsiPill.title = "Overbought (RSI >= 68) — Prime short entry zone";
-              tdRsi.appendChild(rsiPill);
-            } else if (r.rsi_14 <= 35) {
-              const rsiPill = makeEl("span", "badge badge-amber", rsiText);
-              rsiPill.title = "Oversold (RSI <= 35) — Do not chase short";
-              tdRsi.appendChild(rsiPill);
-            } else {
-              tdRsi.appendChild(makeEl("span", "val-text", rsiText));
-            }
+            tdRsi.appendChild(buildRsiGaugeCell(r.rsi_14, true));
           } else {
             tdRsi.appendChild(makeEl("span", "ticker-sub", "N/A"));
           }
@@ -7734,7 +8024,7 @@
             "38.2% Fib Res: " + fmtNum(r.fib_38_2_res, 2),
           ].join(" | ");
           resWrap.appendChild(makeEl("span", "", smaTxt));
-          resWrap.appendChild(makeEl("span", "ticker-sub", fibTxt));
+          resWrap.appendChild(makeUnitizedEl("span", "ticker-sub", fibTxt));
           tdRes.appendChild(resWrap);
           tr.appendChild(tdRes);
 
@@ -9638,6 +9928,7 @@
           { group: "Quick Actions", title: "View: Watchlist", sub: "Layout", run: () => setWorkspaceView("watchlist") },
           { group: "Quick Actions", title: "View: Filings & Edge", sub: "Layout", run: () => setWorkspaceView("filings") },
           { group: "Quick Actions", title: "View: All Sections", sub: "Layout", run: () => setWorkspaceView("all") },
+          { group: "Quick Actions", title: "Cycle Color Theme (Obsidian / Graphite / Terminal)", sub: "Theme", run: () => cycleTheme() },
           { group: "Quick Actions", title: "Open S&P 500 Powerbar Dashboard", sub: "/sp500.html", run: () => { window.location.href = "/sp500.html"; } },
         ];
         actions.forEach((a) => entries.push({ ...a, searchText: a.title + " " + a.sub }));
