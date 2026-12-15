@@ -4319,12 +4319,203 @@
 
     .drawer-lw-box {
       width: 100%;
-      height: 285px;
+      height: 310px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-hairline);
       background: var(--bg-canvas);
       position: relative;
+    }
+
+    /* v18 On-Chart 3-Confluence HUD, Alert Confluence Strip & Tradeable Gate Filter */
+    .drawer-lw-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      pointer-events: none;
+      max-width: calc(100% - 76px);
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: color-mix(in oklch, var(--bg-canvas) 78%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hud-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .hud-status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .hud-status-tradeable {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .hud-status-watch {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .hud-status-notrade {
+      background: var(--slate-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 0.67rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-mark {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .hud-mark.pass { color: var(--green); }
+    .hud-mark.miss { color: var(--red); }
+
+    .hud-lbl {
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .hud-reason {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-bright);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-conf-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .conf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      line-height: 1.25;
+      border: 1px solid transparent;
+    }
+
+    .conf-pill.pass {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .conf-pill.miss {
+      background: rgba(244, 63, 94, 0.08);
+      color: var(--red);
+      border-color: rgba(244, 63, 94, 0.24);
+      opacity: 0.92;
+    }
+
+    .conf-score-tag {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .conf-score-tag.gate-3 {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .conf-score-tag.gate-2 {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .conf-score-tag.gate-low {
+      background: var(--slate-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .tradeable-filter-btn.active {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .alpha-gate-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .gate-mini-pill {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .gate-mini-pill.gate-3 {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .gate-mini-pill.gate-2 {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .gate-mini-pill.gate-low {
+      background: var(--slate-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-hairline);
     }
 
     .drawer-lw-loading {
@@ -4655,6 +4846,7 @@
         <div class="search-row">
           <input id="search-input" class="search-input" type="search" placeholder="Search ticker, commodity, metal confluence, jurisdiction, or catalyst..." aria-label="Search junior watchlist" />
           <div class="search-actions">
+            <button type="button" id="long-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tradeable (0)</button>
             <button type="button" id="high-conviction-toggle" class="filter-btn conviction-btn" aria-pressed="false">High-Conviction Only (Strong Metal Tailwind)</button>
             <button type="button" id="tax-loss-sniper-toggle" class="filter-btn sniper-filter-btn adv-filter-ctrl" aria-pressed="false">Tax-Loss Sniper (0)</button>
             <button type="button" id="ma-targets-toggle" class="filter-btn ma-filter-btn adv-filter-ctrl" aria-pressed="false">M&amp;A Targets (0)</button>
@@ -4785,6 +4977,7 @@
           <div class="search-row">
             <input id="short-search-input" class="search-input" type="search" placeholder="Search short ticker, commodity, metal confluence, dilution risk, or CIRO / squeeze note..." aria-label="Search short watchlist" />
             <div class="search-actions">
+              <button type="button" id="short-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tradeable (0)</button>
               <button type="button" id="short-starred-toggle" class="filter-btn star-filter-btn" aria-pressed="false">&#9733; Starred Only (0)</button>
               <button type="button" id="short-more-filters-btn" class="filter-btn more-filters-btn" aria-expanded="false">More Filters &#9662;</button>
               <button type="button" id="short-copy-tv-btn" class="copy-tv-btn">Copy to TradingView</button>
@@ -4982,7 +5175,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script id="build-meta" type="application/json">{"build_version": "v17", "report_date": "2026-12-15", "last_updated": "2026-12-15T15:28:39-05:00"}</script>
+  <script id="build-meta" type="application/json">{"build_version": "v18", "report_date": "2026-12-15", "last_updated": "2026-12-15T15:28:39-05:00"}</script>
   <script id="dashboard-data" type="application/json">null</script>
   <script>
     (function () {
@@ -5154,7 +5347,7 @@
       const freshnessLabelEl = document.getElementById("freshness-label");
       function updateFreshnessBadge(isoRaw, buildVer) {
         if (!freshnessBadgeEl || !freshnessLabelEl) return;
-        const ver = buildVer || BUILD_META.build_version || "v17";
+        const ver = buildVer || BUILD_META.build_version || "v18";
         freshnessBadgeEl.classList.remove("fresh-live", "fresh-aging", "fresh-stale");
         if (!isoRaw) {
           freshnessLabelEl.textContent = "Unknown";
@@ -5447,6 +5640,69 @@
         };
       }
 
+      function getRowConfluences(row, side) {
+        if (!row || typeof row !== "object") {
+          return {
+            score: 0,
+            status: "NO_TRADE",
+            c1_metal: { passed: false, label: "Metal", reason: "Unverified" },
+            c2_fundamental: { passed: false, label: "Fund", reason: "Unverified" },
+            c3_technical: { passed: false, label: "Tech", reason: "Unverified" },
+            missing: ["Metal", "Fund", "Tech"],
+          };
+        }
+        const c = row.confluences;
+        if (c && typeof c === "object" && c.c1_metal && c.c2_fundamental && c.c3_technical) {
+          const score = Number.isFinite(Number(c.score))
+            ? Number(c.score)
+            : (Number(Boolean(c.c1_metal.passed)) + Number(Boolean(c.c2_fundamental.passed)) + Number(Boolean(c.c3_technical.passed)));
+          const status = c.status || row.trade_status || (score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE");
+          return {
+            score,
+            status,
+            c1_metal: c.c1_metal,
+            c2_fundamental: c.c2_fundamental,
+            c3_technical: c.c3_technical,
+            missing: Array.isArray(c.missing) ? c.missing : [],
+          };
+        }
+        const isShort = side === "short" || row.side === "short";
+        const confStr = String(row.metal_confluence || "Unverified");
+        const c1Pass = isShort ? (confStr === "Headwind") : (confStr === "Strong Tailwind" || Boolean(row.rs_breakout));
+        const c2Pass = isShort ? (Boolean(row.model_disconnect) && !Boolean(row.squeeze_trap)) : (Number(row.cash_runway_months || 0) >= 12 && !Boolean(row.unlock_warning));
+        const rsi = Number(row.rsi_14);
+        const c3Pass = isShort ? (Number.isFinite(rsi) && rsi >= 68) : (Number.isFinite(rsi) && rsi <= 35);
+        const score = Number(c1Pass) + Number(c2Pass) + Number(c3Pass);
+        return {
+          score,
+          status: score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE",
+          c1_metal: { passed: c1Pass, label: "Metal", reason: (row.commodity || "Metal") + ": " + confStr },
+          c2_fundamental: { passed: c2Pass, label: "Fund", reason: c2Pass ? "Fundamental gate passed" : "Fundamental gate missing" },
+          c3_technical: { passed: c3Pass, label: "Tech", reason: Number.isFinite(rsi) ? ("RSI " + rsi.toFixed(1)) : "No tech trigger" },
+          missing: [],
+        };
+      }
+
+      function buildAlertConfluenceStrip(rowOrItem, side) {
+        const g = getRowConfluences(rowOrItem, side);
+        const strip = makeEl("div", "alert-conf-strip");
+        const items = [
+          { label: "Metal", p: g.c1_metal },
+          { label: "Fund", p: g.c2_fundamental },
+          { label: "Tech", p: g.c3_technical },
+        ];
+        items.forEach((it) => {
+          const passed = Boolean(it.p && it.p.passed);
+          const pill = makeEl("span", passed ? "conf-pill pass" : "conf-pill miss", (passed ? "\u2713 " : "\u2715 ") + it.label);
+          pill.title = it.label + ": " + ((it.p && it.p.reason) || (passed ? "Passed" : "Missing"));
+          strip.appendChild(pill);
+        });
+        const tagCls = g.score === 3 ? "conf-score-tag gate-3" : g.score === 2 ? "conf-score-tag gate-2" : "conf-score-tag gate-low";
+        const tagTxt = g.score === 3 ? "3/3 TRADEABLE" : (g.score + "/3");
+        strip.appendChild(makeEl("span", tagCls, tagTxt));
+        return strip;
+      }
+
       function buildAlertRrBar(plan, side) {
         if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
           return null;
@@ -5524,8 +5780,34 @@
         let renderSeq = 0;
         let lwChart = null;
         let lwSeries = null;
+        let lwMarkers = null;
         let lwResizeObs = null;
         let activePriceLines = [];
+
+        const confGate = getRowConfluences(row, side);
+        const isTradeable = confGate.score === 3;
+
+        const pickTechRefLine = () => {
+          const closePx = Number(row.last_close !== undefined && row.last_close !== null ? row.last_close : row.close);
+          const candidates = [];
+          const pushCand = (val, lbl) => {
+            const n = Number(val);
+            if (Number.isFinite(n) && n > 0) {
+              const dist = Number.isFinite(closePx) && closePx > 0 ? Math.abs(n - closePx) : n;
+              candidates.push({ price: n, title: lbl, dist });
+            }
+          };
+          if (side === "short") {
+            pushCand(row.sma_50, "50 SMA");
+            pushCand(row.fib_61_8_res, "61.8% Fib Res");
+          } else {
+            pushCand(row.fib_61_8, "61.8% Fib");
+            pushCand(row.sma_50, "50 SMA");
+          }
+          if (!candidates.length) return null;
+          candidates.sort((a, b) => a.dist - b.dist);
+          return candidates[0];
+        };
 
         const syncLegend = (plan) => {
           if (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2)) {
@@ -5550,6 +5832,7 @@
             try { lwResizeObs.disconnect(); } catch (err) {}
             lwResizeObs = null;
           }
+          lwMarkers = null;
           activePriceLines = [];
           lwSeries = null;
           if (lwChart) {
@@ -5564,15 +5847,39 @@
             try { lwSeries.removePriceLine(pl); } catch (err) {}
           });
           activePriceLines = [];
+
+          const techRef = pickTechRefLine();
+          if (techRef) {
+            try {
+              activePriceLines.push(
+                lwSeries.createPriceLine({
+                  price: techRef.price,
+                  color: "rgba(148, 163, 184, 0.58)",
+                  lineWidth: 1,
+                  lineStyle: 1,
+                  axisLabelVisible: true,
+                  title: techRef.title,
+                })
+              );
+            } catch (err) {}
+          }
+
           if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
             return;
           }
-          const defs = [
-            { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
-            { price: Number(plan.tp1), color: "#f59e0b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1.5R)" },
-            { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry" },
-            { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
-          ];
+          const defs = isTradeable
+            ? [
+                { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
+                { price: Number(plan.tp1), color: "#f59e0b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1.5R)" },
+                { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry" },
+                { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
+              ]
+            : [
+                { price: Number(plan.tp2), color: "rgba(16, 185, 129, 0.52)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP2 3R (Preview)" },
+                { price: Number(plan.tp1), color: "rgba(245, 158, 11, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 1.5R (Preview)" },
+                { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.55)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry (Preview)" },
+                { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.55)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL (Preview)" },
+              ];
           defs.forEach((opt) => {
             try {
               activePriceLines.push(lwSeries.createPriceLine(opt));
@@ -5655,6 +5962,34 @@
           }
 
           const lwBox = makeEl("div", "drawer-lw-box");
+          const hud = makeEl("div", "drawer-lw-hud");
+          const hudHead = makeEl("div", "hud-head");
+          const statusCls = confGate.score === 3
+            ? "hud-status-badge hud-status-tradeable"
+            : confGate.score === 2
+              ? "hud-status-badge hud-status-watch"
+              : "hud-status-badge hud-status-notrade";
+          const statusLabel = confGate.score === 3
+            ? "3/3 TRADEABLE"
+            : confGate.score === 2
+              ? "2/3 WATCH ONLY"
+              : (confGate.score + "/3 NO TRADE");
+          hudHead.appendChild(makeEl("span", statusCls, statusLabel));
+          hud.appendChild(hudHead);
+          [
+            { num: "1. Metal:", p: confGate.c1_metal },
+            { num: "2. Fund:", p: confGate.c2_fundamental },
+            { num: "3. Tech:", p: confGate.c3_technical },
+          ].forEach((item) => {
+            const passed = Boolean(item.p && item.p.passed);
+            const rEl = makeEl("div", "hud-row");
+            rEl.appendChild(makeEl("span", passed ? "hud-mark pass" : "hud-mark miss", passed ? "\u2713" : "\u2715"));
+            rEl.appendChild(makeEl("span", "hud-lbl", item.num));
+            rEl.appendChild(makeEl("span", "hud-reason", (item.p && item.p.reason) || (passed ? "Confirmed" : "Missing")));
+            hud.appendChild(rEl);
+          });
+          lwBox.appendChild(hud);
+
           const loader = makeEl("div", "drawer-lw-loading", "Loading Trade Plan chart...");
           lwBox.appendChild(loader);
           wrap.appendChild(lwBox);
@@ -5670,7 +6005,7 @@
 
             lwChart = LWC.createChart(lwBox, {
               width: Math.max(lwBox.clientWidth || 460, 260),
-              height: 285,
+              height: 310,
               layout: {
                 background: { type: LWC.ColorType ? LWC.ColorType.Solid : "solid", color: pal.bg },
                 textColor: pal.text,
@@ -5687,7 +6022,7 @@
               },
               rightPriceScale: {
                 borderColor: pal.border,
-                scaleMargins: { top: 0.08, bottom: 0.08 },
+                scaleMargins: { top: 0.14, bottom: 0.08 },
               },
               timeScale: {
                 borderColor: pal.border,
@@ -5713,10 +6048,12 @@
                 const lvls = [currentPlan.stop_loss, currentPlan.entry, currentPlan.tp1, currentPlan.tp2]
                   .map((v) => Number(v))
                   .filter((v) => Number.isFinite(v) && v > 0);
+                const techRef = pickTechRefLine();
+                if (techRef && Number.isFinite(techRef.price)) lvls.push(techRef.price);
                 if (!lvls.length) return res;
                 let minV = Math.min(res.priceRange.minValue, ...lvls);
                 let maxV = Math.max(res.priceRange.maxValue, ...lvls);
-                const pad = Math.max((maxV - minV) * 0.04, lastC * 0.005);
+                const pad = Math.max((maxV - minV) * 0.05, lastC * 0.005);
                 return {
                   priceRange: {
                     minValue: Math.max(0.0001, minV - pad),
@@ -5728,6 +6065,20 @@
 
             lwSeries.setData(cleanBars);
             applyPriceLines(currentPlan);
+            if (isTradeable && cleanBars.length && typeof LWC.createSeriesMarkers === "function") {
+              try {
+                const lastBar = cleanBars[cleanBars.length - 1];
+                lwMarkers = LWC.createSeriesMarkers(lwSeries, [
+                  {
+                    time: lastBar.time,
+                    position: side === "short" ? "aboveBar" : "belowBar",
+                    color: side === "short" ? "#f43f5e" : "#10b981",
+                    shape: side === "short" ? "arrowDown" : "arrowUp",
+                    text: side === "short" ? "\u25BC 3/3" : "\u25B2 3/3",
+                  },
+                ]);
+              } catch (err) {}
+            }
             lwChart.timeScale().fitContent();
 
             if (typeof ResizeObserver === "function") {
@@ -6350,7 +6701,7 @@
       const lastUpdatedEl = document.getElementById("last-updated");
       lastUpdatedEl.textContent = fmtTimestamp(data.last_updated);
       if (data.last_updated) lastUpdatedEl.title = data.last_updated;
-      updateFreshnessBadge(data.last_updated, data.build_version || "v17");
+      updateFreshnessBadge(data.last_updated, data.build_version || "v18");
       document.getElementById("symbol-count").textContent =
         String(rows.length) + " Long · " + String(shortRows.length) + " Short";
       document.getElementById("spike-pill-count").textContent = String((legacyAlerts.volume_spikes || []).length);
@@ -6541,7 +6892,8 @@
       };
 
       function formatPineScript(row, side, plan) {
-        const tk = String(row.ticker || row.yf_symbol || "TICKER").replace(/"/g, "");
+        const cleanPineStr = (s) => String(s || "").replace(/\\/g, "/").replace(/"/g, "'");
+        const tk = cleanPineStr(row.ticker || row.yf_symbol || "TICKER");
         const isShort = side === "short" || (plan && plan.side === "short");
         const sideLbl = isShort ? "Short" : "Long";
         const resolved = (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2))
@@ -6557,23 +6909,49 @@
         const tp1Val = resolved ? fmtPineNum(resolved.tp1, "1.15") : "1.15";
         const tp2Val = resolved ? fmtPineNum(resolved.tp2, "1.30") : "1.30";
 
+        const g = getRowConfluences(row, side);
+        const isTradeable = g.score === 3;
+        const gateText = g.score === 3 ? "3/3 TRADEABLE" : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE");
+        const gateCol = g.score === 3 ? "#10b981" : g.score === 2 ? "#f59e0b" : "#94a3b8";
+        const lineStyleSolid = isTradeable ? "hline.style_solid" : "hline.style_dashed";
+        const lineW = isTradeable ? "2" : "1";
+        const pfx = isTradeable ? "" : " (Preview)";
+
+        const fmtCellRow = (idx, label, pObj) => {
+          const ok = Boolean(pObj && pObj.passed);
+          const col = ok ? "#10b981" : "#f43f5e";
+          const txt = cleanPineStr((ok ? "\u2713 " : "\u2715 ") + ((pObj && pObj.reason) || (ok ? "Passed" : "Missing")));
+          return [
+            '    table.cell(hud, 0, ' + idx + ', "' + label + '", text_color=color.new(#cbd5e1, 0), text_size=size.small, text_halign=text.align_left)',
+            '    table.cell(hud, 1, ' + idx + ', "' + txt + '", text_color=' + col + ', text_size=size.small, text_halign=text.align_right)',
+          ];
+        };
+
         return [
           "//@version=5",
-          'indicator("JMB Trade Plan — ' + tk + " (" + sideLbl + ')", overlay=true)',
+          'indicator("JMB Trade Plan \u2014 ' + tk + " (" + sideLbl + ')", overlay=true)',
           "",
           "entryPrice = input.float(" + eVal + ', "Entry Price", step=0.01)',
           "stopPrice  = input.float(" + slVal + ', "Stop Loss", step=0.01)',
           "tp1Price   = input.float(" + tp1Val + ', "TP1 (1.5R)", step=0.01)',
           "tp2Price   = input.float(" + tp2Val + ', "TP2 (3.0R)", step=0.01)',
           "",
-          'hTp2   = hline(tp2Price,   "TP2 (3.0R)", color=color.new(#10b981, 0),  linestyle=hline.style_solid,  linewidth=2)',
-          'hTp1   = hline(tp1Price,   "TP1 (1.5R)", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
-          'hEntry = hline(entryPrice, "Entry",      color=color.new(#e2e8f0, 0),  linestyle=hline.style_solid,  linewidth=1)',
-          'hStop  = hline(stopPrice,  "Stop Loss",  color=color.new(#f43f5e, 0),  linestyle=hline.style_solid,  linewidth=2)',
+          'hTp2   = hline(tp2Price,   "TP2 (3.0R)' + pfx + '", color=color.new(#10b981, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
+          'hTp1   = hline(tp1Price,   "TP1 (1.5R)' + pfx + '", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
+          'hEntry = hline(entryPrice, "Entry' + pfx + '",      color=color.new(#e2e8f0, 0),  linestyle=' + lineStyleSolid + ", linewidth=1)",
+          'hStop  = hline(stopPrice,  "Stop Loss' + pfx + '",  color=color.new(#f43f5e, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
           "",
           'fill(hEntry, hStop, color=color.new(#f43f5e, 86), title="Risk Zone (1R)")',
           'fill(hEntry, hTp1,  color=color.new(#10b981, 90), title="Reward Zone (0-1.5R)")',
           'fill(hTp1,   hTp2,  color=color.new(#10b981, 84), title="Reward Zone (1.5R-3.0R)")',
+          "",
+          "var table hud = table.new(position.top_right, 2, 4, bgcolor=color.new(#0f172a, 14), border_width=1, border_color=color.new(#94a3b8, 65))",
+          "if barstate.islast",
+          '    table.cell(hud, 0, 0, "3-CONFLUENCE", text_color=color.new(#94a3b8, 0), text_size=size.small, text_halign=text.align_left)',
+          '    table.cell(hud, 1, 0, "' + gateText + '", text_color=' + gateCol + ', text_size=size.small, text_halign=text.align_right)',
+          ...fmtCellRow(1, "1. Metal", g.c1_metal),
+          ...fmtCellRow(2, "2. Fund", g.c2_fundamental),
+          ...fmtCellRow(3, "3. Tech", g.c3_technical),
         ].join("\n");
       }
 
@@ -8085,6 +8463,7 @@
       let activeCommodity = "all";
       let activeStage = "all";
       let activeSetup = "all";
+      let longTradeableOnly = false;
       let highConvictionOnly = false;
       let taxLossSniperOnly = false;
       let maTargetsOnly = false;
@@ -8147,6 +8526,7 @@
         btn.textContent = btn.textContent + " (" + count + ")";
       });
 
+      const longTradeableToggle = document.getElementById("long-tradeable-toggle");
       const hcToggle = document.getElementById("high-conviction-toggle");
       const sniperToggle = document.getElementById("tax-loss-sniper-toggle");
       const maToggle = document.getElementById("ma-targets-toggle");
@@ -8154,6 +8534,22 @@
       const rsToggle = document.getElementById("rs-breakout-toggle");
       const longStarredToggle = document.getElementById("long-starred-toggle");
       const shortStarredToggle = document.getElementById("short-starred-toggle");
+      const shortTradeableToggle = document.getElementById("short-tradeable-toggle");
+
+      const longTradeableCount = rows.filter((r) => getRowConfluences(r, "long").score === 3).length;
+      if (longTradeableToggle) {
+        longTradeableToggle.textContent = "3/3 Tradeable (" + longTradeableCount + ")";
+        longTradeableToggle.title = "Filter to setups passing all 3 confluences (Metal + Fundamental + Technical)";
+        longTradeableToggle.addEventListener("click", () => {
+          longTradeableOnly = !longTradeableOnly;
+          activePresetId = "";
+          longTradeableToggle.classList.toggle("active", longTradeableOnly);
+          longTradeableToggle.setAttribute("aria-pressed", String(longTradeableOnly));
+          if (typeof renderPresetChips === "function") renderPresetChips();
+          renderTable();
+          if (typeof syncUrlHash === "function") syncUrlHash();
+        });
+      }
       const tailwindCount = rows.filter((r) => Boolean(r.is_strong_tailwind)).length;
       hcToggle.textContent = "High-Conviction Only (Strong Metal Tailwind) (" + tailwindCount + ")";
       hcToggle.addEventListener("click", () => {
@@ -8342,6 +8738,11 @@
         activeCommodity = "all";
         activeStage = "all";
         activeSetup = "all";
+        longTradeableOnly = false;
+        if (longTradeableToggle) {
+          longTradeableToggle.classList.remove("active");
+          longTradeableToggle.setAttribute("aria-pressed", "false");
+        }
         highConvictionOnly = false;
         hcToggle.classList.remove("active");
         hcToggle.setAttribute("aria-pressed", "false");
@@ -8417,6 +8818,7 @@
           if (activeCommodity !== "all" && r.commodity_bucket !== activeCommodity) return false;
           if (activeStage !== "all" && r.lassonde_key !== activeStage) return false;
           if (!matchesSetup(r, activeSetup)) return false;
+          if (longTradeableOnly && getRowConfluences(r, "long").score !== 3) return false;
           if (highConvictionOnly && !r.is_strong_tailwind) return false;
           if (taxLossSniperOnly && !r.tax_loss_sniper) return false;
           if (maTargetsOnly && !r.is_ma_target) return false;
@@ -8548,9 +8950,20 @@
           tdTicker.appendChild(makeEl("div", "ticker-sub", r.yf_symbol));
           tr.appendChild(tdTicker);
 
-          // Alpha Score
+          // Alpha Score + 3-Confluence Gate pill
           const tdAlpha = makeEl("td", "num");
-          tdAlpha.appendChild(buildAlphaPill(r));
+          const alphaStack = makeEl("div", "alpha-gate-stack");
+          alphaStack.appendChild(buildAlphaPill(r));
+          const longGate = getRowConfluences(r, "long");
+          const longGateCls = longGate.score === 3 ? "gate-mini-pill gate-3" : longGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
+          const longGatePill = makeEl("span", longGateCls, longGate.score + "/3");
+          longGatePill.title = [
+            "1. Metal: " + longGate.c1_metal.reason,
+            "2. Fund: " + longGate.c2_fundamental.reason,
+            "3. Tech: " + longGate.c3_technical.reason,
+          ].join(" | ");
+          alphaStack.appendChild(longGatePill);
+          tdAlpha.appendChild(alphaStack);
           tr.appendChild(tdAlpha);
 
           // Commodity
@@ -8874,8 +9287,10 @@
         }
         card.appendChild(metricsGrid);
 
+        const shortCardTarget = (foundShort && foundShort.row) ? foundShort.row : it;
+        card.appendChild(buildAlertConfluenceStrip(shortCardTarget, "short"));
         const shortRrBar = buildAlertRrBar(
-          resolveTradePlan((foundShort && foundShort.row) ? foundShort.row : it, "short"),
+          resolveTradePlan(shortCardTarget, "short"),
           "short"
         );
         if (shortRrBar) card.appendChild(shortRrBar);
@@ -9072,6 +9487,7 @@
       let activeShortCommodity = "all";
       let activeShortFundamental = "all";
       let activeShortTech = "all";
+      let shortTradeableOnly = false;
       let shortSearchQuery = "";
       let shortSortCol = "alpha_score";
       let shortSortDir = "desc";
@@ -9136,6 +9552,7 @@
             matchesShortCommodity(r, val)
             && matchesShortFundamental(r, activeShortFundamental)
             && matchesShortTech(r, activeShortTech)
+            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
@@ -9148,6 +9565,7 @@
             matchesShortCommodity(r, activeShortCommodity)
             && matchesShortFundamental(r, val)
             && matchesShortTech(r, activeShortTech)
+            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
@@ -9160,10 +9578,23 @@
             matchesShortCommodity(r, activeShortCommodity)
             && matchesShortFundamental(r, activeShortFundamental)
             && matchesShortTech(r, val)
+            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
           btn.textContent = (btn.dataset.baseLabel || btn.textContent) + " (" + cnt + ")";
+        });
+      }
+
+      const shortTradeableCount = shortRows.filter((r) => getRowConfluences(r, "short").score === 3).length;
+      if (shortTradeableToggle) {
+        shortTradeableToggle.textContent = "3/3 Tradeable (" + shortTradeableCount + ")";
+        shortTradeableToggle.title = "Filter to Short setups passing all 3 confluences (Headwind + Fundamental/Squeeze-Clear + Bearish Tech)";
+        shortTradeableToggle.addEventListener("click", () => {
+          shortTradeableOnly = !shortTradeableOnly;
+          shortTradeableToggle.classList.toggle("active", shortTradeableOnly);
+          shortTradeableToggle.setAttribute("aria-pressed", String(shortTradeableOnly));
+          renderShortTable();
         });
       }
 
@@ -9196,6 +9627,11 @@
         activeShortCommodity = "all";
         activeShortFundamental = "all";
         activeShortTech = "all";
+        shortTradeableOnly = false;
+        if (shortTradeableToggle) {
+          shortTradeableToggle.classList.remove("active");
+          shortTradeableToggle.setAttribute("aria-pressed", "false");
+        }
         shortStarredOnly = false;
         if (shortStarredToggle) {
           shortStarredToggle.classList.remove("active");
@@ -9287,6 +9723,7 @@
           if (!matchesShortCommodity(r, activeShortCommodity)) return false;
           if (!matchesShortFundamental(r, activeShortFundamental)) return false;
           if (!matchesShortTech(r, activeShortTech)) return false;
+          if (shortTradeableOnly && getRowConfluences(r, "short").score !== 3) return false;
           if (shortStarredOnly && !starredTickers.has(getStarKey(r))) return false;
           if (!matchesShortSearch(r, shortSearchQuery)) return false;
           return true;
@@ -9385,9 +9822,20 @@
           tdTicker.appendChild(makeEl("div", "ticker-sub", subParts.join(" · ")));
           tr.appendChild(tdTicker);
 
-          // 1b. Short Alpha Score
+          // 1b. Short Alpha Score + 3-Confluence Gate pill
           const tdAlpha = makeEl("td", "num");
-          tdAlpha.appendChild(buildAlphaPill(r));
+          const alphaStack = makeEl("div", "alpha-gate-stack");
+          alphaStack.appendChild(buildAlphaPill(r));
+          const shortGate = getRowConfluences(r, "short");
+          const shortGateCls = shortGate.score === 3 ? "gate-mini-pill gate-3" : shortGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
+          const shortGatePill = makeEl("span", shortGateCls, shortGate.score + "/3");
+          shortGatePill.title = [
+            "1. Metal: " + shortGate.c1_metal.reason,
+            "2. Fund: " + shortGate.c2_fundamental.reason,
+            "3. Tech: " + shortGate.c3_technical.reason,
+          ].join(" | ");
+          alphaStack.appendChild(shortGatePill);
+          tdAlpha.appendChild(alphaStack);
           tr.appendChild(tdAlpha);
 
           // 2. Commodity
@@ -9884,8 +10332,10 @@
           }
           card.appendChild(metricsGrid);
 
+          const longCardTarget = (matchedLongForAlert && matchedLongForAlert.row) ? matchedLongForAlert.row : rec;
+          card.appendChild(buildAlertConfluenceStrip(longCardTarget, "long"));
           const longRrBar = buildAlertRrBar(
-            resolveTradePlan((matchedLongForAlert && matchedLongForAlert.row) ? matchedLongForAlert.row : rec, "long"),
+            resolveTradePlan(longCardTarget, "long"),
             "long"
           );
           if (longRrBar) card.appendChild(longRrBar);
