@@ -12398,7 +12398,7 @@
 
         showLoadingSkeletons();
         try {
-          const resp = await fetch("./dashboard-data.json", { cache: "no-cache" });
+          const resp = await fetch("/dashboard-data.json", { cache: "no-cache" });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
           const jsonPayload = await resp.json();
           hydrateDashboard(jsonPayload);
@@ -12410,7 +12410,7 @@
               makeEl(
                 "div",
                 "data-load-error",
-                "Could not load ./dashboard-data.json (" + (err.message || "fetch blocked") + "). Serve via HTTP (Cloudflare / python -m http.server) or rebuild with --inline for standalone file:// use."
+                "Could not load /dashboard-data.json (" + (err.message || "fetch blocked") + "). Serve via HTTP (Cloudflare / python -m http.server) or open reports/junior-latest.html for standalone file:// use."
               )
             );
           }
