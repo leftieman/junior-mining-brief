@@ -4069,6 +4069,123 @@
     .toast-item.toast-green {
       border-color: rgba(16, 185, 129, 0.45);
     }
+
+    /* v15 Simple / Pro Mode & Guide Link */
+    .complexity-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      gap: 2px;
+    }
+
+    .complexity-btn {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transition: background-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy);
+    }
+
+    .complexity-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .complexity-btn.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .guide-nav-link {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy);
+    }
+
+    .guide-nav-link:hover {
+      background: var(--bg-hover);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+    }
+
+    .bt-simple-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-machined);
+    }
+
+    body:not(.view-simple) .bt-simple-cta,
+    body:not(.view-simple) .more-filters-btn {
+      display: none;
+    }
+
+    body.view-simple .filter-stack:not(.filters-expanded) .adv-filter-row,
+    body.view-simple .filter-stack:not(.filters-expanded) .adv-filter-ctrl {
+      display: none;
+    }
+
+    body.view-simple .alert-hist-edge,
+    body.view-simple #bt-setup-selector,
+    body.view-simple #bt-equity-chart-wrap,
+    body.view-simple #backtest-grid,
+    body.view-simple #bt-validation-grid,
+    body.view-simple #bt-trade-tape-section {
+      display: none;
+    }
+
+    /* Simple Mode: Long table keeps Star+Ticker(1), Alpha(2), Commodity(3), Confluence(4), Stage(6), P/NAV(7), Close(10), Daily%(11), Spark(12), RSI(14) */
+    body.view-simple #long-watchlist-table th:nth-child(5),
+    body.view-simple #long-watchlist-table td:nth-child(5),
+    body.view-simple #long-watchlist-table th:nth-child(8),
+    body.view-simple #long-watchlist-table td:nth-child(8),
+    body.view-simple #long-watchlist-table th:nth-child(9),
+    body.view-simple #long-watchlist-table td:nth-child(9),
+    body.view-simple #long-watchlist-table th:nth-child(13),
+    body.view-simple #long-watchlist-table td:nth-child(13),
+    body.view-simple #long-watchlist-table th:nth-child(15),
+    body.view-simple #long-watchlist-table td:nth-child(15),
+    body.view-simple #long-watchlist-table th:nth-child(16),
+    body.view-simple #long-watchlist-table td:nth-child(16) {
+      display: none;
+    }
+
+    /* Simple Mode: Short table keeps Star+Ticker(1), Alpha(2), Commodity(3), Confluence(4), NI43-101(5), Cash(6), ShortInt(8), Close(9), Daily%(10), Spark(11) */
+    body.view-simple #short-watchlist-table th:nth-child(7),
+    body.view-simple #short-watchlist-table td:nth-child(7),
+    body.view-simple #short-watchlist-table th:nth-child(12),
+    body.view-simple #short-watchlist-table td:nth-child(12),
+    body.view-simple #short-watchlist-table th:nth-child(13),
+    body.view-simple #short-watchlist-table td:nth-child(13),
+    body.view-simple #short-watchlist-table th:nth-child(14),
+    body.view-simple #short-watchlist-table td:nth-child(14) {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -4119,6 +4236,11 @@
           <span class="theme-swatch" aria-hidden="true"></span>
           <span id="theme-cycle-label">Obsidian</span>
         </button>
+        <div class="complexity-toggle" role="group" aria-label="View complexity">
+          <button type="button" class="complexity-btn active" data-view-mode="simple" aria-pressed="true">Simple</button>
+          <button type="button" class="complexity-btn" data-view-mode="pro" aria-pressed="false">Pro</button>
+        </div>
+        <a href="/guide.html" id="nav-guide-link" class="guide-nav-link" title="Open Playbook &amp; Glossary">? Guide</a>
       </div>
     </div>
   </nav>
@@ -4217,7 +4339,7 @@
           </div>
         </div>
 
-        <div class="filter-row">
+        <div class="filter-row adv-filter-row">
           <span class="filter-label">Lassonde Stage</span>
           <div id="stage-filters" class="filter-group">
             <button type="button" class="filter-btn active" data-stage="all">All</button>
@@ -4243,16 +4365,17 @@
           <input id="search-input" class="search-input" type="search" placeholder="Search ticker, commodity, metal confluence, jurisdiction, or catalyst..." aria-label="Search junior watchlist" />
           <div class="search-actions">
             <button type="button" id="high-conviction-toggle" class="filter-btn conviction-btn" aria-pressed="false">High-Conviction Only (Strong Metal Tailwind)</button>
-            <button type="button" id="tax-loss-sniper-toggle" class="filter-btn sniper-filter-btn" aria-pressed="false">Tax-Loss Sniper (0)</button>
-            <button type="button" id="ma-targets-toggle" class="filter-btn ma-filter-btn" aria-pressed="false">M&amp;A Targets (0)</button>
-            <button type="button" id="gdxj-radar-toggle" class="filter-btn gdxj-filter-btn" aria-pressed="false">GDXJ Radar (0)</button>
-            <button type="button" id="rs-breakout-toggle" class="filter-btn rs-filter-btn" aria-pressed="false">RS Breakout (0)</button>
+            <button type="button" id="tax-loss-sniper-toggle" class="filter-btn sniper-filter-btn adv-filter-ctrl" aria-pressed="false">Tax-Loss Sniper (0)</button>
+            <button type="button" id="ma-targets-toggle" class="filter-btn ma-filter-btn adv-filter-ctrl" aria-pressed="false">M&amp;A Targets (0)</button>
+            <button type="button" id="gdxj-radar-toggle" class="filter-btn gdxj-filter-btn adv-filter-ctrl" aria-pressed="false">GDXJ Radar (0)</button>
+            <button type="button" id="rs-breakout-toggle" class="filter-btn rs-filter-btn adv-filter-ctrl" aria-pressed="false">RS Breakout (0)</button>
             <button type="button" id="long-starred-toggle" class="filter-btn star-filter-btn" aria-pressed="false">&#9733; Starred Only (0)</button>
+            <button type="button" id="long-more-filters-btn" class="filter-btn more-filters-btn" aria-expanded="false">More Filters &#9662;</button>
             <button type="button" id="long-copy-tv-btn" class="copy-tv-btn">Copy to TradingView</button>
             <button type="button" id="reset-filters" class="reset-btn">Reset Filters</button>
           </div>
         </div>
-        <div class="preset-bar">
+        <div class="preset-bar adv-filter-row">
           <span class="filter-label">Presets</span>
           <div id="preset-chips" class="filter-group"></div>
           <button type="button" id="save-preset-btn" class="preset-save-btn">+ Save Preset</button>
@@ -4357,7 +4480,7 @@
             </div>
           </div>
 
-          <div class="filter-row">
+          <div class="filter-row adv-filter-row">
             <span class="filter-label">Short Tech Setup</span>
             <div id="short-tech-filters" class="filter-group">
               <button type="button" class="filter-btn active" data-short-tech="all">All</button>
@@ -4372,6 +4495,7 @@
             <input id="short-search-input" class="search-input" type="search" placeholder="Search short ticker, commodity, metal confluence, dilution risk, or CIRO / squeeze note..." aria-label="Search short watchlist" />
             <div class="search-actions">
               <button type="button" id="short-starred-toggle" class="filter-btn star-filter-btn" aria-pressed="false">&#9733; Starred Only (0)</button>
+              <button type="button" id="short-more-filters-btn" class="filter-btn more-filters-btn" aria-expanded="false">More Filters &#9662;</button>
               <button type="button" id="short-copy-tv-btn" class="copy-tv-btn">Copy to TradingView</button>
               <button type="button" id="short-reset-filters" class="reset-btn">Reset Short Filters</button>
             </div>
@@ -4448,6 +4572,10 @@
         <div id="backtest-header" class="backtest-header-bar"></div>
         <div id="bt-setup-selector" class="bt-lab-selector" role="tablist" aria-label="Backtest Setup Filter"></div>
         <div id="bt-lab-kpis" class="bt-kpi-strip"></div>
+        <div id="bt-simple-pro-cta" class="bt-simple-cta">
+          <span class="ticker-sub">Simple Mode shows the combined robustness summary. Switch to Pro Mode for equity curves, Monte Carlo DD95, OOS &amp; Regime Matrix, and Trade Tape.</span>
+          <button type="button" id="bt-switch-pro-btn" class="bt-setup-btn active">Switch to Pro Mode for Monte Carlo &amp; Regime Matrix &rarr;</button>
+        </div>
         <div id="bt-equity-chart-wrap" class="bt-chart-panel"></div>
         <div id="backtest-grid" class="backtest-grid"></div>
         <div id="bt-validation-grid" class="bt-validation-grid"></div>
@@ -4656,6 +4784,60 @@
       if (themeBtnEl) {
         themeBtnEl.addEventListener("click", cycleTheme);
       }
+
+      // v15 Simple / Pro View Complexity Toggle (jmb_view_mode, default "simple")
+      const VIEW_MODE_STORAGE_KEY = "jmb_view_mode";
+      const complexityBtns = Array.from(document.querySelectorAll(".complexity-btn"));
+      let currentViewMode = "simple";
+      function applyViewMode(mode, persist) {
+        const valid = mode === "pro" ? "pro" : "simple";
+        currentViewMode = valid;
+        document.body.classList.toggle("view-simple", valid === "simple");
+        document.body.classList.toggle("view-pro", valid === "pro");
+        complexityBtns.forEach((btn) => {
+          const isAct = btn.dataset.viewMode === valid;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", String(isAct));
+        });
+        if (persist) {
+          try { window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, valid); } catch (err) {}
+        }
+      }
+      let initialViewMode = "simple";
+      try {
+        const storedVm = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+        if (storedVm === "pro" || storedVm === "simple") initialViewMode = storedVm;
+      } catch (err) {}
+      applyViewMode(initialViewMode, false);
+      complexityBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetMode = btn.dataset.viewMode === "pro" ? "pro" : "simple";
+          if (targetMode === currentViewMode) return;
+          applyViewMode(targetMode, true);
+          showToast(targetMode === "pro" ? "Switched to Pro Mode" : "Switched to Simple Mode");
+        });
+      });
+
+      const btSwitchProBtn = document.getElementById("bt-switch-pro-btn");
+      if (btSwitchProBtn) {
+        btSwitchProBtn.addEventListener("click", () => {
+          applyViewMode("pro", true);
+          showToast("Switched to Pro Mode");
+        });
+      }
+
+      function bindMoreFiltersToggle(btnId, sectionSelector) {
+        const btn = document.getElementById(btnId);
+        const section = document.querySelector(sectionSelector + " .filter-stack");
+        if (!btn || !section) return;
+        btn.addEventListener("click", () => {
+          const expanded = section.classList.toggle("filters-expanded");
+          btn.setAttribute("aria-expanded", String(expanded));
+          btn.textContent = expanded ? "Fewer Filters \u25B4" : "More Filters \u25BE";
+        });
+      }
+      bindMoreFiltersToggle("long-more-filters-btn", "#long-watchlist");
+      bindMoreFiltersToggle("short-more-filters-btn", "#short-watchlist");
 
       // v13 Value vs. Unit Typographic Separation & Visual Data Helpers
       let svgGradSeq = 0;
@@ -10771,7 +10953,9 @@
           { group: "Quick Actions", title: "View: Watchlist", sub: "Layout", run: () => setWorkspaceView("watchlist") },
           { group: "Quick Actions", title: "View: Filings & Edge", sub: "Layout", run: () => setWorkspaceView("filings") },
           { group: "Quick Actions", title: "View: All Sections", sub: "Layout", run: () => setWorkspaceView("all") },
+          { group: "Quick Actions", title: "Toggle Simple / Pro View Mode", sub: "Complexity", run: () => { const next = currentViewMode === "simple" ? "pro" : "simple"; applyViewMode(next, true); showToast(next === "pro" ? "Switched to Pro Mode" : "Switched to Simple Mode"); } },
           { group: "Quick Actions", title: "Cycle Color Theme (Obsidian / Graphite / Terminal)", sub: "Theme", run: () => cycleTheme() },
+          { group: "Quick Actions", title: "Open Playbook & Glossary Guide", sub: "/guide.html", run: () => { window.location.href = "/guide.html"; } },
           { group: "Quick Actions", title: "Open S&P 500 Powerbar Dashboard", sub: "/sp500.html", run: () => { window.location.href = "/sp500.html"; } },
         ];
         actions.forEach((a) => entries.push({ ...a, searchText: a.title + " " + a.sub }));

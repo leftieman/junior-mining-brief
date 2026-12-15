@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Mining Brief — Playbook &amp; Glossary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    :root[data-theme="obsidian"] {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg-canvas: oklch(0.14 0.012 260);
+      --bg-surface: oklch(0.18 0.014 260);
+      --bg-elevated: oklch(0.22 0.016 260);
+      --bg-hover: oklch(0.26 0.016 260);
+      --bg-chrome-active: oklch(0.27 0.012 260);
+      --border-hairline: oklch(1 0 0 / 0.07);
+      --border-strong: oklch(1 0 0 / 0.14);
+      --text-primary: oklch(0.93 0.008 260);
+      --text-bright: oklch(0.95 0.005 260);
+      --text-secondary: oklch(0.71 0.016 260);
+      --text-muted: oklch(0.55 0.015 260);
+      --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+      --surface-machined: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+      --green: oklch(0.72 0.16 155);
+      --green-bg: oklch(0.72 0.16 155 / 0.12);
+      --green-border: oklch(0.72 0.16 155 / 0.28);
+      --red: oklch(0.67 0.19 18);
+      --red-bg: oklch(0.67 0.19 18 / 0.12);
+      --red-border: oklch(0.67 0.19 18 / 0.28);
+      --amber: oklch(0.78 0.15 75);
+      --amber-bg: oklch(0.78 0.15 75 / 0.12);
+      --amber-border: oklch(0.78 0.15 75 / 0.28);
+      --accent: oklch(0.76 0.12 230);
+      --accent-bg: oklch(0.76 0.12 230 / 0.12);
+      --accent-border: oklch(0.76 0.12 230 / 0.26);
+      --purple: oklch(0.78 0.14 300);
+      --purple-bg: oklch(0.78 0.14 300 / 0.12);
+      --purple-border: oklch(0.78 0.14 300 / 0.26);
+    }
+
+    :root[data-theme="graphite"] {
+      --bg-canvas: oklch(0.15 0.004 260);
+      --bg-surface: oklch(0.19 0.005 260);
+      --bg-elevated: oklch(0.23 0.006 260);
+      --bg-hover: oklch(0.27 0.006 260);
+      --bg-chrome-active: oklch(0.29 0.006 260);
+      --text-primary: oklch(0.93 0.004 260);
+      --text-secondary: oklch(0.72 0.008 260);
+      --text-muted: oklch(0.56 0.008 260);
+    }
+
+    :root[data-theme="terminal"] {
+      --bg-canvas: oklch(0.12 0.006 250);
+      --bg-surface: oklch(0.16 0.008 250);
+      --bg-elevated: oklch(0.20 0.009 250);
+      --bg-hover: oklch(0.24 0.010 250);
+      --bg-chrome-active: oklch(0.26 0.012 80);
+      --text-primary: oklch(0.94 0.006 85);
+      --text-secondary: oklch(0.73 0.014 85);
+      --text-muted: oklch(0.57 0.014 85);
+      --accent: oklch(0.80 0.15 78);
+      --accent-bg: oklch(0.80 0.15 78 / 0.14);
+      --accent-border: oklch(0.80 0.15 78 / 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+    }
+
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in oklch, var(--bg-canvas) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .sticky-nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-bright);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--surface-machined);
+      transition: background-color 150ms var(--ease-snappy);
+    }
+
+    .back-btn:hover { background: var(--bg-hover); }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: min(360px, 100%);
+    }
+
+    .guide-search {
+      width: 100%;
+      padding: 7px 66px 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      outline: none;
+      transition: border-color 150ms var(--ease-snappy), background-color 150ms var(--ease-snappy);
+    }
+
+    .guide-search:focus {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .search-kbd-hint {
+      position: absolute;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .theme-cycle-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      transition: background-color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy);
+    }
+
+    .theme-cycle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .theme-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, var(--bg-elevated) 50%, var(--accent) 50%);
+    }
+
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      box-shadow: var(--surface-machined);
+      padding: 14px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .toc-heading {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 500;
+      transition: background-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy);
+    }
+
+    .toc-link:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .toc-sub {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      box-shadow: var(--surface-machined);
+      padding: 22px 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 78ch;
+    }
+
+    .hero-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .pill-green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .pill-red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .pill-blue { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+    .pill-purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+
+    .guide-section {
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      letter-spacing: -0.01em;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 11px;
+      box-shadow: var(--surface-machined);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .example-box {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .example-box strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .pillar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .pillar-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .pillar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .pillar-fill.short { background: var(--red); }
+    .pillar-fill.bonus { background: var(--purple); }
+
+    .pillar-note {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .lassonde-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .lassonde-node {
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.74rem;
+    }
+
+    .lassonde-node strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-bright);
+      margin-bottom: 2px;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--surface-machined);
+      font-size: 0.80rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    .callout strong { color: var(--text-bright); }
+
+    .formula-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      color: var(--text-bright);
+    }
+
+    .group-subhead {
+      margin: 18px 0 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .is-hidden { display: none !important; }
+
+    .empty-search {
+      text-align: center;
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    .clear-btn {
+      margin-top: 10px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1120px) {
+      .routine-grid,
+      .card-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 16px; }
+      .toc-sidebar {
+        position: static;
+        max-height: none;
+      }
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .routine-grid,
+      .card-grid-2,
+      .card-grid-3,
+      .lassonde-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="sticky-nav" aria-label="Playbook navigation">
+    <div class="sticky-nav-inner">
+      <div class="nav-left">
+        <a href="/" id="back-to-dashboard" class="back-btn">&larr; Back to Dashboard</a>
+        <span class="brand-title">Junior Mining Brief · Playbook &amp; Glossary</span>
+      </div>
+      <div class="nav-right">
+        <div class="search-box-wrap">
+          <input type="search" id="guide-search" class="guide-search" placeholder="Search concepts, formulas, or flags..." aria-label="Search playbook and glossary" />
+          <span id="guide-search-count" class="search-kbd-hint">/</span>
+        </div>
+        <button type="button" id="theme-cycle-btn" class="theme-cycle-btn" title="Cycle color theme" aria-label="Cycle color theme">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span id="theme-cycle-label">Obsidian</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+      <h2 class="toc-heading">Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#morning-routine" class="toc-link active"><span class="toc-num">01</span><span>60-Second Morning Routine</span></a></li>
+        <li><a href="#alpha-score" class="toc-link"><span class="toc-num">02</span><span>How Alpha Score Works</span></a></li>
+        <li><a href="#edge-glossary" class="toc-link"><span class="toc-num">03</span><span>Junior Mining Edge &amp; Glossary</span></a></li>
+        <li><a href="#execution-risk" class="toc-link"><span class="toc-num">04</span><span>Execution, Sizing &amp; Risk</span></a></li>
+        <li><a href="#backtest-lab" class="toc-link"><span class="toc-num">05</span><span>Reading the Quant Backtest Lab</span></a></li>
+      </ul>
+      <p class="toc-sub">
+        Theme preference (<span class="mono">jmb_theme</span>) stays synced automatically with the main dashboard. Last built 2026-12-15.
+      </p>
+    </aside>
+
+    <main class="content">
+      <header class="hero">
+        <h1>Canadian Junior Mining Playbook &amp; Alpha Engine Guide</h1>
+        <p>
+          A plain-English field manual for operating the daily dashboard without drowning in mining jargon. Start in <strong>Simple Mode</strong> for fast morning scans, then flip to <strong>Pro Mode</strong> whenever you want full capital-structure traps, peer EV/oz valuation, and the 3-year Quant Backtest Lab.
+        </p>
+        <div class="hero-meta">
+          <span class="pill pill-green">Alpha &ge; 75 Top Conviction</span>
+          <span class="pill pill-amber">55&ndash;74 Constructive Watch</span>
+          <span class="pill pill-red">Short Squeeze Cap &le; 30</span>
+          <span class="pill pill-blue">100% Private Browser Book</span>
+        </div>
+      </header>
+
+      <div id="guide-empty-state" class="empty-search is-hidden">
+        <div>No playbook cards match your search query.</div>
+        <button type="button" id="guide-clear-btn" class="clear-btn">Clear Search</button>
+      </div>
+
+      <!-- SECTION 1: 60-SECOND MORNING ROUTINE -->
+      <section id="morning-routine" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>1. The 60-Second Morning Routine</h2>
+          <span class="section-kicker">Daily Workflow</span>
+        </div>
+
+        <div class="routine-grid">
+          <article class="card" data-searchable>
+            <span class="step-badge">STEP 01 · 10s</span>
+            <h3>Check Metal Confluence</h3>
+            <p>Start at the <strong>Metal Health Matrix</strong>. Only swing-long aggressive pullbacks when the underlying metal shows <strong>Strong Tailwind</strong> (both price above 50 SMA and supportive supply/demand). If a metal is in <strong>Headwind</strong>, treat oversold bounces as watchlist-only.</p>
+            <div class="example-box"><strong>Rule:</strong> Backtest shows RSI &le; 35 with Metal Tailwind has a 1.44 Net PF vs. Headwind which stays Outlier-Dependent.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <span class="step-badge">STEP 02 · 15s</span>
+            <h3>Scan Unified Alerts</h3>
+            <p>Open the <strong>High-Conviction</strong> alert tab first. Cards here pair an oversold pullback, 61.8% Fib test, or &ge;2x volume breakout with aligned metal tailwinds, or flag a fresh <strong>Tier-1 Drill Intercept</strong> (&ge;100 g&middot;m Au).</p>
+            <div class="example-box"><strong>Focus:</strong> Sort tables by <strong>Alpha Score</strong> descending—75+ names combine cheap valuation, clean financing, and smart money.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <span class="step-badge">STEP 03 · 20s</span>
+            <h3>Inspect Overhang &amp; Size</h3>
+            <p>Click any row or alert card to open its <strong>Slide-Over Drawer</strong>. Check <strong>Warrant Strike Walls</strong>, any upcoming <strong>4-Month Hold Unlock</strong> within 14 days, SEDI insider buying, then verify share count &amp; <strong>Days to Exit</strong> in the Position Sizer.</p>
+            <div class="example-box"><strong>Red Flag:</strong> Avoid chasing if a huge warrant strike sits 5&ndash;10% overhead or a Standard PP unlocks next week.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <span class="step-badge">STEP 04 · 15s</span>
+            <h3>Check My Book for Trims</h3>
+            <p>Open <strong>My Book</strong> in the sticky nav bar. Confirm single-metal concentration stays &le;50% and watch for bright <strong>TRIM / TAKE PROFIT</strong> banners when held stocks stretch parabolically above their 50 SMA or hit climax volume into overhang.</p>
+            <div class="example-box"><strong>Privacy:</strong> All share counts, cost basis, and stops stay strictly inside your browser (<span class="mono">jmb_active_book</span>).</div>
+          </article>
+        </div>
+
+        <div class="callout" data-searchable>
+          <strong>Simple Mode vs. Pro Mode &amp; Shortcuts:</strong> First-time visitors start in <strong>Simple Mode</strong>, hiding dense columns (EV/oz, IRR, SMA distances, Fib decimals), advanced filter rows, and multi-panel backtest grids while keeping every single data point one click away inside each ticker's Slide-Over Drawer. Keyboard shortcuts: <span class="kbd">Cmd+K</span> / <span class="kbd">Ctrl+K</span> / <span class="kbd">/</span> opens the Command Palette, <span class="kbd">j</span> / <span class="kbd">k</span> steps rows, <span class="kbd">Enter</span> opens the drawer, <span class="kbd">s</span> stars a ticker, and <span class="kbd">Esc</span> closes modals.
+        </div>
+      </section>
+
+      <!-- SECTION 2: HOW ALPHA SCORE WORKS -->
+      <section id="alpha-score" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>2. How the Alpha Score (0&ndash;100) Works</h2>
+          <span class="section-kicker">Transparent Pillar Scoring</span>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="card" data-searchable>
+            <h3>Long Alpha Score (0&ndash;100) <span class="pill pill-green">&ge; 75 Top Setup</span></h3>
+            <p>Measures multi-factor asymmetry on Long candidates. Built on 5 core dimensions (Valuation, Metal Confluence, Capital Safety, Smart Money, Technicals) refined in v11 to explicitly score M&amp;A Takeout probability, RS vs. Metal leadership, and G&amp;A efficiency:</p>
+            <div class="pillar-list">
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Valuation &amp; Study Risk (0.25x P/NAV + IRR bonus)</span><span class="mono">20 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 80%"></div></div>
+                <div class="pillar-note">Rewards &le;0.25x P/NAV or &ge;40% peer EV discount; penalizes stale PEAs at Capex Shock Risk.</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Metal Confluence (Tailwind / Mixed / Headwind)</span><span class="mono">20 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 80%"></div></div>
+                <div class="pillar-note">Strong Tailwind = 20, Mixed = 10, Headwind = 0.</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>M&amp;A Takeout Score (Mill &lt; 50km + Strategic Stake)</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 60%"></div></div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>SEDI Insider Buying &amp; Catalyst Quality</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 60%"></div></div>
+                <div class="pillar-note">High-Conviction PP take-up / 90d cluster buys + Tier-1 drill hole or permitting milestone.</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Financing Runway, Low Overhang &amp; Hold Cliff</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 60%"></div></div>
+                <div class="pillar-note">&ge;12m cash + &lt;15% warrants + Tier-1 jurisdiction; steep penalty if cash &lt;6m or PP unlock imminent.</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Technical Setup (Oversold RSI / 61.8% Fib / RelVol &ge; 2x)</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill" style="width: 60%"></div></div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>v11 Overlay: RS Breakout Leading Metal / G&amp;A Trap</span><span class="mono">+8 / -10</span></div>
+                <div class="pillar-bar"><div class="pillar-fill bonus" style="width: 32%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Short Alpha Score (0&ndash;100) <span class="pill pill-red">Squeeze Cap &le; 30</span></h3>
+            <p>Designed to avoid shorting quality miners in secular bull runs. High scores require a fragile balance sheet or stale economic study combined with a bearish underlying metal:</p>
+            <div class="pillar-list">
+              <div class="pillar-row">
+                <div class="pillar-top"><span>NI 43-101 Model Disconnect &amp; Capex Shock Risk</span><span class="mono">25 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 100%"></div></div>
+                <div class="pillar-note">Triggered when study metal price assumptions or outdated capex fail reality checks.</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Metal Headwind (Bearish Spot &amp; 50 SMA)</span><span class="mono">25 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 100%"></div></div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Financing Runway (&lt; 9m Cash), Hold Cliff &amp; Marginable</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 60%"></div></div>
+                <div class="pillar-note">Hard-capped at &le;30 total score if CIRO Short Interest Days-to-Cover &gt; 5 days (Squeeze Trap).</div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>Bearish Technicals (RSI &ge; 70 / 50 SMA Breakdown Vol)</span><span class="mono">15 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 60%"></div></div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>M&amp;A Takeout Shield (Low Buyout Risk)</span><span class="mono">10 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 40%"></div></div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-top"><span>SEDI Insider Selling / Zero Participation</span><span class="mono">10 pts</span></div>
+                <div class="pillar-bar"><div class="pillar-fill short" style="width: 40%"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: JUNIOR MINING EDGE & GLOSSARY -->
+      <section id="edge-glossary" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>3. Junior Mining Edge &amp; Glossary</h2>
+          <span class="section-kicker">Searchable Domain Playbook</span>
+        </div>
+
+        <h3 class="group-subhead">Macro Backdrop &amp; Lassonde Lifecycle</h3>
+        <div class="card-grid-2">
+          <article class="card" data-searchable>
+            <h3>Metal Confluence &amp; Flip Triggers</h3>
+            <p>Each miner is paired with its metal proxy (<span class="mono">GC=F</span>, <span class="mono">SI=F</span>, <span class="mono">HG=F</span>, <span class="mono">URNM</span>, <span class="mono">LIT</span>, <span class="mono">REMX</span>). <strong>Strong Tailwind</strong> requires bullish metal technicals plus supportive supply/demand. Watchlist alerts highlight exact <strong>Flip Triggers</strong>—the price level where a Headwind flips back to Mixed or Tailwind.</p>
+            <div class="example-box"><strong>Example:</strong> Copper reclaims US$4.35/lb above its 50 SMA while inventories fall &rarr; alerts automatically promote Copper juniors from Watch Only to High Conviction.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Lassonde Curve Stages</h3>
+            <p>Junior miners trade differently depending on where their flagship deposit sits along Pierre Lassonde's lifecycle curve:</p>
+            <div class="lassonde-strip">
+              <div class="lassonde-node"><strong>1. Discovery</strong>Drill-stage excitement; driven by g&middot;m assays.</div>
+              <div class="lassonde-node"><strong>2. Orphan Period</strong>Post-MRE slump while engineering/permitting drags; steepest P/NAV discounts.</div>
+              <div class="lassonde-node"><strong>3. Dev / Permit</strong>FS/EIA milestones &amp; project debt financing de-risking.</div>
+              <div class="lassonde-node"><strong>4. Producer</strong>Cash-flow re-rating &amp; M&amp;A scarcity multiple.</div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="group-subhead">Valuation Metrics</h3>
+        <div class="card-grid-3">
+          <article class="card" data-searchable>
+            <h3>P/NAV Ratio</h3>
+            <p>Current Market Cap divided by the after-tax Net Present Value (NPV) from the company's NI 43-101 study. Lower means cheaper per dollar of project value.</p>
+            <div class="example-box"><strong>Example:</strong> A C\$120M developer holding a C\$600M after-tax NPV trades at <strong>0.20x P/NAV</strong> (deep discount; tier-1 buy zone &le;0.25x).</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>After-Tax IRR %</h3>
+            <p>Internal Rate of Return measures how quickly upfront mine Capex pays back and compounds. Projects under 15% IRR struggle to get built unless metal prices surge.</p>
+            <div class="example-box"><strong>Benchmark:</strong> Look for <strong>IRR &ge; 20%</strong> at conservative metal prices so the asset survives cost inflation.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>EV/oz &amp; EV/lb Peer Discounts</h3>
+            <p>Enterprise Value (<span class="mono">Market Cap - Cash + Debt</span>) divided by total M&amp;I+Inferred ounces or pounds lets you compare Pre-PEA explorers that lack a P/NAV study.</p>
+            <div class="example-box"><strong>Example:</strong> Explorer X trades at <strong>\$18/oz AuEq</strong> vs. gold peer median \$32/oz = <strong>-44% peer discount</strong>.</div>
+          </article>
+        </div>
+
+        <h3 class="group-subhead">Capital Structure Traps &amp; Dilution Mechanics</h3>
+        <div class="card-grid-2">
+          <article class="card" data-searchable>
+            <h3>LIFE vs. Standard 4-Month Hold Cliff</h3>
+            <p>In Canada, a standard Private Placement (PP) carries a mandatory <strong>4-month + 1 day statutory hold</strong>. Four to two weeks before that unlock date, funds often clip warrants and dump the free-trading shares. By contrast, a <strong>LIFE offering</strong> (Listed Issuer Financing Exemption) carries <strong>no hold</strong>—pricing pressure clears immediately.</p>
+            <div class="example-box"><strong>Warning Flag:</strong> <span class="pill pill-amber">UNLOCK</span> warns automatically whenever <span class="mono">days_to_unlock</span> hits 0&ndash;14 days on a Standard PP.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Flow-Through (FTS) Liquidity Window</h3>
+            <p>Canadian Flow-Through shares are sold at a tax-deductible premium to CEE funds that rarely hold long-term. Between <strong>4 and 6 months post-closing</strong> (as tax-deduction / hold windows clear), mechanical charity/FTS selling often creates artificial bottoms in quality explorers.</p>
+            <div class="example-box"><strong>Strategy:</strong> Pair <span class="pill pill-blue">FTS Flush Window</span> with oversold RSI &le; 35 to front-run the end of forced tax-fund selling.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Warrant Strike Walls</h3>
+            <p>Half- or full-warrants attached to financings create known supply ceilings. As a stock rallies into a large tranche of in-the-money warrants, funds exercise warrants and short/sell the common stock to lock risk-free spread.</p>
+            <div class="example-box"><strong>Example:</strong> Price at C\$0.78 facing an <strong>18M @ C\$0.85</strong> warrant wall (+9% overhead) flags a caution inside the Stock Drawer.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>G&amp;A "Lifestyle Company" Filter</h3>
+            <p>Inspects MD&amp;A exploration vs. management overhead spending. Explorers spending &gt;70% of cash into the ground earn <span class="pill pill-green">Clean (&gt;70% Ground)</span>; executives burning cash on salaries &amp; marketing get <strong>Lifestyle Risk (-10 pts Alpha penalty)</strong>.</p>
+            <div class="example-box"><strong>Rule:</strong> Never average down into a Lifestyle Risk explorer before checking treasury burn.</div>
+          </article>
+        </div>
+
+        <h3 class="group-subhead">Smart Money, M&amp;A &amp; Seasonality Catalysts</h3>
+        <div class="card-grid-3">
+          <article class="card" data-searchable>
+            <h3>SEDI "Skin in the Round"</h3>
+            <p>Tracks Canadian SEDI insider filings over 90 days plus exact management participation in the latest private placement. Open-market cluster buys by 2+ insiders signal asymmetric valuation conviction.</p>
+            <div class="example-box"><strong>Thresholds:</strong> PP Take-Up &ge; 10% = Strong; <strong>&ge; 25% = High Conviction</strong> aligned management.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Hungry Mill M&amp;A Takeout Screen</h3>
+            <p>Scores 0&ndash;100 buyout probability by combining Tier-1 jurisdiction, deep &le;0.35x P/NAV discount, a producing mill within <strong>&lt; 50 km</strong> needing ore feed, and an existing major strategic equity stake (e.g., 9.9% Agnico Eagle).</p>
+            <div class="example-box"><strong>Badge:</strong> Green <span class="pill pill-green">M&amp;A</span> pill highlights top bolt-on acquisition candidates scoring &ge; 70.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Gram-Meters &amp; True Width Audit</h3>
+            <p>Drill headline quality normalized by <span class="mono">grade (g/t Au) &times; width (m)</span>. Tier-1 holes are <strong>&ge; 100 g&middot;m Au</strong> or <strong>&ge; 50 %&middot;m CuEq</strong>. Always check whether the release quotes <strong>True Width</strong> vs. deceptive <strong>Core Length Only</strong> (down-hole smears).</p>
+            <div class="example-box"><strong>Example:</strong> 12.5m @ 9.6 g/t Au (True Width) = <strong>120 g&middot;m Au</strong> (Tier-1 emerald highlight).</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>TSX-V Tax-Loss Seasonality</h3>
+            <p>Canadian retail investors systematically sell beaten-down juniors between mid-November and Canada's <strong>T+1 tax-loss cutoff (Dec 30, 2026)</strong>, followed by the "January Effect" snapback when well-funded names stop seeing forced tax selling.</p>
+            <div class="example-box"><strong>Sniper Criteria:</strong> Active Nov 15&ndash;Jan 10 if down &ge;35% from 52w high, RSI &le;38, and cash runway &ge;12 months.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>GDXJ Rebalance Radar</h3>
+            <p>Junior ETFs enforce strict liquidity minimums before forced passive buying can start. Flagged <strong>Eligible / Approaching</strong> when 3-month Average Daily Dollar Volume (ADTV) reaches <strong>&ge; US\$750K</strong> and minimum monthly volume stays &ge;200k shares ahead of Mar/Jun/Sep/Dec rebalances.</p>
+            <div class="example-box"><strong>Why it matters:</strong> Index inclusion triggers multi-million-dollar passive inflows regardless of daily headlines.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Short Gates: Disconnect, Margin &amp; Squeeze</h3>
+            <p>Three mandatory safety gates on Shorts: <strong>NI 43-101 Model Disconnect</strong> (study assumes unrealistically high metal price or outdated Capex), <strong>Marginability</strong> (TSXV/CSE stocks under C\$2.00 often carry 100%+ margin &amp; hard-to-borrow locates), and <strong>CIRO Squeeze Traps</strong> (<span class="mono">Days-to-Cover &gt; 5d</span>).</p>
+            <div class="example-box"><strong>Safety Cap:</strong> Any Short showing &gt;5d Days-to-Cover is automatically capped at Alpha &le; 30.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 4: EXECUTION, SIZING & RISK MANAGEMENT -->
+      <section id="execution-risk" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>4. Execution, Sizing &amp; Risk Management</h2>
+          <span class="section-kicker">Capital Preservation</span>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="card" data-searchable>
+            <h3>Slide-Over Position Sizer</h3>
+            <p>Never size micro-caps by gut feel. Inside every ticker's Slide-Over Drawer, enter your Account Equity, Risk % (typically 0.5%&ndash;1.0%), Entry, and Stop Loss to calculate exact share size so every stop-out costs the exact same dollar risk.</p>
+            <div class="formula-bar">Shares = (Account_Equity * Risk_Pct) / |Entry - Stop_Price|</div>
+            <div class="example-box"><strong>Worked Example:</strong> On a C\$100,000 account risking 1% (C\$1,000), buying at C\$1.20 with a C\$1.00 stop gives exact size of <strong>5,000 shares (C\$6,000 position = 6% of book)</strong>.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Days-to-Exit Liquidity Guardrail</h3>
+            <p>Venture juniors gap violently on thin order books. The dashboard calculates your institutional exit footprint assuming you can trade no more than <strong>10% of the 20-day Average Daily Dollar Volume (ADTV)</strong> without pushing the tape against yourself.</p>
+            <div class="formula-bar">Days_to_Exit = Position_Value_CAD / (0.10 * ADTV_20d_CAD)</div>
+            <div class="example-box"><strong>Warning:</strong> If Days to Exit exceeds <strong>2.0 days</strong>, cut position size or wait for higher liquidity.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Private "My Active Book" (100% Browser-Only)</h3>
+            <p>Track open Shares, Average Cost, and Stop Losses for your starred tickers from the sticky nav bar. All data is persisted strictly in your local browser <span class="mono">localStorage</span> (<span class="mono">jmb_active_book</span>)—<strong>zero portfolio data is ever sent to any server</strong>.</p>
+            <div class="example-box"><strong>Live Risk Guardrails:</strong> Warns automatically if any single metal exceeds <strong>&gt; 50% of book value</strong>, splits Tier-1 vs. High-Risk jurisdiction weight, and sums exact <strong>C\$ Portfolio Risk at Stop</strong>.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Automated Trim / Take-Profit Alerts</h3>
+            <p>Juniors mean-revert brutally after parabolic spikes. Both the Stock Drawer and My Active Book fire a prominent <strong>TRIM / TAKE PROFIT</strong> alert (plus Discord/Telegram webhook ping) when two exhaustion criteria trigger:</p>
+            <div class="example-box"><strong>Triggers:</strong> (1) <strong>Parabolic Extension:</strong> RSI &ge; 75 AND price &ge; +35% above its 50 SMA, or (2) <strong>Climax into Overhang:</strong> RelVol &ge; 4.0x on a &ge; +12% green day within 10% of a Warrant Wall.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: READING THE QUANT BACKTEST LAB -->
+      <section id="backtest-lab" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>5. Reading the Quant Backtest Lab</h2>
+          <span class="section-kicker">Statistical Validation (Pro Mode)</span>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card" data-searchable>
+            <h3>Zero Look-Ahead &amp; Net vs. Gross PF</h3>
+            <p>Signals trigger strictly on today's Close and enter at <strong>tomorrow's Open (t+1 Open)</strong>. Simulated trades deduct ADTV-tiered slippage (25 bps to 150 bps per side) plus an 8% annual short borrow fee. <strong>Net Profit Factor</strong> = Net Winning Dollars &divide; Net Losing Dollars (&gt;1.3 is healthy).</p>
+            <div class="example-box"><strong>Reality Check:</strong> High-turnover setups often drop from 1.6 Gross PF down near 1.05 Net PF after venture spreads.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Expectancy (R-Multiple) &amp; Path Rules</h3>
+            <p>Every trade defines <span class="mono">1R</span> initial risk at <span class="mono">2.0 &times; ATR(14)</span> (capped at 15%). Half (50%) comes off at <strong>+1.5R</strong> moving the stop to Break-Even (0R), while the runner targets <strong>+3.0R</strong>, a <strong>20 SMA</strong> close cross, or Day 60. Expectancy tells you average R earned per trade.</p>
+            <div class="example-box"><strong>Example:</strong> Expectancy of <strong>+0.23R</strong> risking 1% means +0.23% expected account growth per trade over large samples.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Ex-Top-3 Outlier Stress Test</h3>
+            <p>Micro-cap backtests can look great solely because two stocks tripled. Removing the 3 biggest winners tests structural repeatability: setups keeping <strong>Ex-Top-3 PF &ge; 1.20</strong> earn <span class="pill pill-green">Robust</span>; below 1.20 flags <span class="pill pill-amber">Outlier-Dependent</span>.</p>
+            <div class="example-box"><strong>Proof:</strong> Only <em>Oversold RSI + Metal Tailwind</em> stays Robust after removing its top 3 outliers.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Out-of-Sample (OOS) Retention</h3>
+            <p>Splits the 3-year history chronologically into the first <strong>65% In-Sample</strong> and most recent <strong>35% Out-of-Sample</strong> to test if recent edge decayed. Retention &ge; 70% means the setup held up in modern tape; low retention signals regime shift.</p>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Regime Matrix (^GSPTSE vs 200 SMA)</h3>
+            <p>Breaks down Win % and Expectancy across <strong>Bull</strong> (&gt;+1.5% above TSX 200 SMA), <strong>Sideways</strong> (&plusmn;1.5%), and <strong>Bear</strong> (&lt;-1.5%) regimes so you avoid running bull-only setups during broad equity downturns.</p>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>Monte Carlo DD95 &amp; Quarter-Kelly</h3>
+            <p>Runs <strong>1,000 random bootstrap resamples</strong> of trade sequences at 1% risk per trade. <strong>MC DD95</strong> is the 95th-percentile worst drawdown you should prepare for psychologically. <strong>Quarter-Kelly Risk %</strong> gives a conservative risk-per-trade ceiling.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Sync OKLCH Theme with main dashboard via localStorage key jmb_theme
+      const THEME_STORAGE_KEY = "jmb_theme";
+      const THEME_ORDER = ["obsidian", "graphite", "terminal"];
+      const THEME_LABELS = { obsidian: "Obsidian", graphite: "Graphite", terminal: "Terminal" };
+      const themeBtnEl = document.getElementById("theme-cycle-btn");
+      const themeLabelEl = document.getElementById("theme-cycle-label");
+      let currentTheme = "obsidian";
+
+      function applyTheme(name, persist) {
+        const valid = THEME_ORDER.includes(name) ? name : "obsidian";
+        currentTheme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        if (themeLabelEl) themeLabelEl.textContent = THEME_LABELS[valid] || valid;
+        if (persist) {
+          try { window.localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (err) {}
+        }
+      }
+
+      let initTheme = "obsidian";
+      try {
+        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored && THEME_ORDER.includes(stored)) initTheme = stored;
+      } catch (err) {}
+      applyTheme(initTheme, false);
+
+      if (themeBtnEl) {
+        themeBtnEl.addEventListener("click", () => {
+          const next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
+          applyTheme(next, true);
+        });
+      }
+
+      // Live search across Playbook & Glossary cards
+      const searchInput = document.getElementById("guide-search");
+      const searchCountEl = document.getElementById("guide-search-count");
+      const emptyEl = document.getElementById("guide-empty-state");
+      const clearBtn = document.getElementById("guide-clear-btn");
+      const searchableNodes = Array.from(document.querySelectorAll("[data-searchable]"));
+      const sectionNodes = Array.from(document.querySelectorAll("[data-section]"));
+
+      function runGuideSearch() {
+        const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        let shown = 0;
+
+        searchableNodes.forEach((node) => {
+          if (!q) {
+            node.classList.remove("is-hidden");
+            shown += 1;
+            return;
+          }
+          const txt = (node.textContent || "").toLowerCase();
+          const hit = q.split(/\s+/).every((tok) => txt.includes(tok));
+          node.classList.toggle("is-hidden", !hit);
+          if (hit) shown += 1;
+        });
+
+        sectionNodes.forEach((sec) => {
+          const visibleInside = sec.querySelectorAll("[data-searchable]:not(.is-hidden)").length;
+          sec.classList.toggle("is-hidden", Boolean(q) && visibleInside === 0);
+        });
+
+        if (emptyEl) {
+          emptyEl.classList.toggle("is-hidden", !(q && shown === 0));
+        }
+        if (searchCountEl) {
+          searchCountEl.textContent = q ? (shown + " match" + (shown === 1 ? "" : "es")) : "/";
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", runGuideSearch);
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            searchInput.value = "";
+            runGuideSearch();
+            searchInput.blur();
+          }
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          runGuideSearch();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+          e.preventDefault();
+          if (searchInput) searchInput.focus();
+        }
+      });
+
+      // Scroll-spy highlighting for Sidebar TOC
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      if ("IntersectionObserver" in window && tocLinks.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((lnk) => {
+                lnk.classList.toggle("active", lnk.getAttribute("href") === ("#" + id));
+              });
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px" });
+        sectionNodes.forEach((sec) => obs.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
