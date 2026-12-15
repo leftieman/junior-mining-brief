@@ -1831,18 +1831,22 @@
 
     .drawer-header-actions {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .tv-link-btn {
+      cursor: pointer;
+      font-family: var(--font-sans);
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-bg);
@@ -4275,6 +4279,204 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* v17 Visual SL/TP Trade-Plan Chart, Alert R:R Bar & Pine Script Export */
+    .chart-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      gap: 2px;
+    }
+
+    .chart-mode-btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.70rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: normal;
+      padding: 3px 9px;
+      border-radius: 6px;
+      transition: background-color 150ms var(--ease-snappy), color 150ms var(--ease-snappy), border-color 150ms var(--ease-snappy);
+    }
+
+    .chart-mode-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .chart-mode-btn.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .drawer-lw-box {
+      width: 100%;
+      height: 285px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      position: relative;
+    }
+
+    .drawer-lw-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-canvas);
+    }
+
+    .drawer-lw-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .lw-lvl-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid var(--border-hairline);
+      min-width: 0;
+    }
+
+    .lw-lvl-k {
+      font-size: 0.63rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lw-lvl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lw-lvl-v {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-rr-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(9, 13, 22, 0.42);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .alert-rr-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: visible;
+    }
+
+    .alert-rr-risk {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 25%;
+      border-radius: 999px 0 0 999px;
+      background: oklch(0.67 0.19 18 / 0.78);
+    }
+
+    .alert-rr-reward {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 25%;
+      width: 75%;
+      border-radius: 0 999px 999px 0;
+      background: linear-gradient(90deg, oklch(0.78 0.15 75 / 0.68) 0%, oklch(0.72 0.16 155 / 0.85) 100%);
+    }
+
+    .alert-rr-entry-dot {
+      position: absolute;
+      top: 50%;
+      left: 25%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1.5px solid #0f172a;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+      z-index: 2;
+    }
+
+    .alert-rr-tp1-tick {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      left: 62.5%;
+      width: 2px;
+      background: rgba(245, 158, 11, 0.95);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .alert-rr-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.67rem;
+      line-height: 1.25;
+    }
+
+    .alert-rr-lbl {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-rr-lbl.is-sl { color: var(--red); font-weight: 600; }
+    .alert-rr-lbl.is-entry { color: var(--text-bright); font-weight: 600; }
+    .alert-rr-lbl.is-tp1 { color: var(--amber); font-weight: 600; }
+    .alert-rr-lbl.is-tp2 { color: var(--green); font-weight: 600; }
+
+    @media (max-width: 520px) {
+      .drawer-lw-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .alert-rr-labels {
+        font-size: 0.63rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4734,6 +4936,7 @@
         <p id="drawer-subtitle" class="drawer-subtitle"></p>
       </div>
       <div class="drawer-header-actions">
+        <button type="button" id="drawer-copy-pine-btn" class="tv-link-btn hidden" title="Copy TradingView Pine Script overlay with current SL/Entry/TP1/TP2">Copy Pine Script</button>
         <button type="button" id="drawer-copy-brief-btn" class="tv-link-btn hidden" title="Copy Markdown brief for Discord or chat">Copy Brief</button>
         <a id="drawer-tv-link" class="tv-link-btn" href="#" target="_blank" rel="noopener noreferrer">Open in TradingView &#8599;</a>
         <button type="button" id="drawer-close" class="drawer-close" aria-label="Close detail drawer">&times;</button>
@@ -4779,7 +4982,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script id="build-meta" type="application/json">{"build_version": "v16", "report_date": "2026-12-15", "last_updated": "2026-12-15T12:04:58-05:00"}</script>
+  <script id="build-meta" type="application/json">{"build_version": "v17", "report_date": "2026-12-15", "last_updated": "2026-12-15T15:28:39-05:00"}</script>
   <script id="dashboard-data" type="application/json">null</script>
   <script>
     (function () {
@@ -4789,6 +4992,7 @@
       } catch (err) {}
 
       let onViewModeAppliedHook = null;
+      let onThemeAppliedHook = null;
 
       const fmtNum = (val, decimals = 2) => {
         if (val === null || val === undefined || Number.isNaN(val)) return "N/A";
@@ -4872,6 +5076,7 @@
         if (persist) {
           try { window.localStorage.setItem(THEME_STORAGE_KEY, valid); } catch (err) {}
         }
+        if (typeof onThemeAppliedHook === "function") onThemeAppliedHook(valid);
       }
       function cycleTheme() {
         const idx = THEME_ORDER.indexOf(currentTheme);
@@ -4949,7 +5154,7 @@
       const freshnessLabelEl = document.getElementById("freshness-label");
       function updateFreshnessBadge(isoRaw, buildVer) {
         if (!freshnessBadgeEl || !freshnessLabelEl) return;
-        const ver = buildVer || BUILD_META.build_version || "v16";
+        const ver = buildVer || BUILD_META.build_version || "v17";
         freshnessBadgeEl.classList.remove("fresh-live", "fresh-aging", "fresh-stale");
         if (!isoRaw) {
           freshnessLabelEl.textContent = "Unknown";
@@ -5098,6 +5303,500 @@
         if (yf.endsWith(".CN")) return "CSE:" + yf.slice(0, -3).replace(/-/g, ".");
         if (yf.endsWith(".NE")) return "NEO:" + yf.slice(0, -3).replace(/-/g, ".");
         return tv || yf;
+      }
+
+      const LW_CHARTS_CDN = "https://cdn.jsdelivr.net/npm/lightweight-charts@5.4.0/dist/lightweight-charts.standalone.production.js";
+      const LW_THEME_PALETTES = {
+        obsidian: {
+          bg: "#0b0f19",
+          text: "#9ca3af",
+          grid: "rgba(255, 255, 255, 0.05)",
+          border: "rgba(255, 255, 255, 0.12)",
+          crosshair: "rgba(148, 163, 184, 0.45)",
+          labelBg: "#1e293b",
+        },
+        graphite: {
+          bg: "#101216",
+          text: "#a1a1aa",
+          grid: "rgba(255, 255, 255, 0.05)",
+          border: "rgba(255, 255, 255, 0.12)",
+          crosshair: "rgba(161, 161, 170, 0.45)",
+          labelBg: "#27272a",
+        },
+        terminal: {
+          bg: "#090c12",
+          text: "#b4b0a2",
+          grid: "rgba(255, 220, 140, 0.05)",
+          border: "rgba(255, 220, 140, 0.14)",
+          crosshair: "rgba(245, 158, 11, 0.45)",
+          labelBg: "#1f1c14",
+        },
+      };
+      let lwChartsLoadPromise = null;
+      function ensureLightweightCharts() {
+        if (window.LightweightCharts && typeof window.LightweightCharts.createChart === "function") {
+          return Promise.resolve(window.LightweightCharts);
+        }
+        if (lwChartsLoadPromise) return lwChartsLoadPromise;
+        lwChartsLoadPromise = new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[data-lw-charts="v5"]');
+          if (existing) {
+            existing.addEventListener("load", () => {
+              if (window.LightweightCharts) resolve(window.LightweightCharts);
+              else {
+                lwChartsLoadPromise = null;
+                reject(new Error("LightweightCharts unavailable"));
+              }
+            }, { once: true });
+            existing.addEventListener("error", () => {
+              lwChartsLoadPromise = null;
+              reject(new Error("Failed to load Lightweight Charts CDN"));
+            }, { once: true });
+            return;
+          }
+          const sc = document.createElement("script");
+          sc.src = LW_CHARTS_CDN;
+          sc.async = true;
+          sc.setAttribute("data-lw-charts", "v5");
+          sc.onload = () => {
+            if (window.LightweightCharts && typeof window.LightweightCharts.createChart === "function") {
+              resolve(window.LightweightCharts);
+            } else {
+              lwChartsLoadPromise = null;
+              reject(new Error("LightweightCharts global missing"));
+            }
+          };
+          sc.onerror = () => {
+            lwChartsLoadPromise = null;
+            reject(new Error("Failed to load Lightweight Charts CDN"));
+          };
+          document.head.appendChild(sc);
+        });
+        return lwChartsLoadPromise;
+      }
+
+      function fmtCompactPlanPrice(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return "N/A";
+        return "$" + (n < 1 ? n.toFixed(3) : n.toFixed(2));
+      }
+
+      function resolveTradePlan(row, side) {
+        if (!row || typeof row !== "object") return null;
+        const isShort = side === "short" || row.side === "short";
+        const tp = row.trade_plan;
+        if (tp && typeof tp === "object") {
+          const e = Number(tp.entry);
+          const sl = Number(tp.stop_loss);
+          const t1 = Number(tp.tp1);
+          const t2 = Number(tp.tp2);
+          const validDir = isShort ? (sl > e) : (sl < e);
+          if (Number.isFinite(e) && e > 0 && Number.isFinite(sl) && sl > 0 && validDir && Number.isFinite(t1) && t1 > 0 && Number.isFinite(t2) && t2 > 0) {
+            const risk = isShort ? (sl - e) : (e - sl);
+            return {
+              side: isShort ? "short" : "long",
+              entry: e,
+              stop_loss: sl,
+              tp1: t1,
+              tp2: t2,
+              atr_14: Number.isFinite(Number(tp.atr_14)) ? Number(tp.atr_14) : null,
+              stop_pct: ((sl - e) / e) * 100.0,
+              risk_per_share: risk,
+            };
+          }
+        }
+        const entry = Number(row.last_close !== undefined && row.last_close !== null ? row.last_close : row.close);
+        if (!Number.isFinite(entry) || entry <= 0) return null;
+        const atr14 = Number.isFinite(Number(row.atr_14)) && Number(row.atr_14) > 0 ? Number(row.atr_14) : null;
+        let stopLoss = null;
+        if (isShort) {
+          const sma50 = Number.isFinite(Number(row.sma_50)) ? Number(row.sma_50) : null;
+          const fibRes = Number.isFinite(Number(row.fib_61_8_res)) ? Number(row.fib_61_8_res) : null;
+          const resLvl = (sma50 !== null && sma50 > entry) ? sma50 : ((fibRes !== null && fibRes > entry) ? fibRes : null);
+          const atrStop = atr14 !== null ? (entry + 2.0 * atr14) : null;
+          const cands = [resLvl, atrStop].filter((x) => x !== null && x > entry);
+          const rawStop = cands.length ? Math.max(...cands) : (entry * 1.08);
+          stopLoss = Math.min(rawStop, entry * 1.15);
+          const risk = stopLoss - entry;
+          return {
+            side: "short",
+            entry,
+            stop_loss: stopLoss,
+            tp1: Math.max(0.0001, entry - 1.5 * risk),
+            tp2: Math.max(0.0001, entry - 3.0 * risk),
+            atr_14: atr14,
+            stop_pct: ((stopLoss - entry) / entry) * 100.0,
+            risk_per_share: risk,
+          };
+        }
+        const fibSup = Number.isFinite(Number(row.fib_61_8)) ? Number(row.fib_61_8) : null;
+        const atrStop = atr14 !== null ? (entry - 2.0 * atr14) : null;
+        const cands = [fibSup, atrStop].filter((x) => x !== null && x > 0 && x < entry);
+        const rawStop = cands.length ? Math.min(...cands) : (entry * 0.92);
+        stopLoss = Math.max(rawStop, entry * 0.85);
+        const risk = entry - stopLoss;
+        return {
+          side: "long",
+          entry,
+          stop_loss: stopLoss,
+          tp1: entry + 1.5 * risk,
+          tp2: entry + 3.0 * risk,
+          atr_14: atr14,
+          stop_pct: ((stopLoss - entry) / entry) * 100.0,
+          risk_per_share: risk,
+        };
+      }
+
+      function buildAlertRrBar(plan, side) {
+        if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
+          return null;
+        }
+        const isShort = side === "short" || plan.side === "short";
+        const riskPct = ((plan.stop_loss - plan.entry) / plan.entry) * 100.0;
+        const wrap = makeEl("div", "alert-rr-wrap");
+        wrap.title = (isShort ? "Short" : "Long")
+          + " Trade Plan · SL " + fmtCompactPlanPrice(plan.stop_loss)
+          + " (" + (riskPct >= 0 ? "+" : "") + riskPct.toFixed(1) + "%) · Entry " + fmtCompactPlanPrice(plan.entry)
+          + " · 1.5R " + fmtCompactPlanPrice(plan.tp1)
+          + " · 3.0R " + fmtCompactPlanPrice(plan.tp2);
+
+        const track = makeEl("div", "alert-rr-track");
+        track.appendChild(makeEl("div", "alert-rr-risk"));
+        track.appendChild(makeEl("div", "alert-rr-reward"));
+        track.appendChild(makeEl("span", "alert-rr-tp1-tick"));
+        track.appendChild(makeEl("span", "alert-rr-entry-dot"));
+        wrap.appendChild(track);
+
+        const labels = makeEl("div", "alert-rr-labels");
+        labels.appendChild(makeEl("span", "alert-rr-lbl is-sl", "SL " + fmtCompactPlanPrice(plan.stop_loss)));
+        labels.appendChild(makeEl("span", "alert-rr-lbl is-entry", "\u25CF " + fmtCompactPlanPrice(plan.entry)));
+        labels.appendChild(makeEl("span", "alert-rr-lbl is-tp1", "1.5R " + fmtCompactPlanPrice(plan.tp1)));
+        labels.appendChild(makeEl("span", "alert-rr-lbl is-tp2", "3R " + fmtCompactPlanPrice(plan.tp2)));
+        wrap.appendChild(labels);
+        return wrap;
+      }
+
+      function buildStockTradePlanChartSection(row, side, initialPlan) {
+        const tvSym = resolveTvEmbedSymbol(row, false);
+        const tkLabel = row.ticker || row.yf_symbol || "Ticker";
+        const sec = makeEl("section", "drawer-section");
+        const hdr = makeEl("h3", "drawer-section-title", tkLabel + " · Trade Plan Chart");
+
+        const toggleWrap = makeEl("div", "chart-mode-toggle");
+        toggleWrap.setAttribute("role", "tablist");
+        const planBtn = makeEl("button", "chart-mode-btn active", "Trade Plan (SL/TP)");
+        planBtn.type = "button";
+        planBtn.setAttribute("aria-selected", "true");
+        const tvBtn = makeEl("button", "chart-mode-btn", "Live TradingView");
+        tvBtn.type = "button";
+        tvBtn.setAttribute("aria-selected", "false");
+        toggleWrap.appendChild(planBtn);
+        toggleWrap.appendChild(tvBtn);
+        hdr.appendChild(toggleWrap);
+        sec.appendChild(hdr);
+
+        const wrap = makeEl("div", "drawer-tv-wrap");
+        sec.appendChild(wrap);
+
+        const legendEl = makeEl("div", "drawer-lw-legend");
+        const mkLegChip = (label, dotColor) => {
+          const chip = makeEl("div", "lw-lvl-chip");
+          const k = makeEl("span", "lw-lvl-k");
+          const dot = makeEl("span", "lw-lvl-dot");
+          dot.style.background = dotColor;
+          k.appendChild(dot);
+          k.appendChild(document.createTextNode(label));
+          const v = makeEl("span", "lw-lvl-v", "—");
+          chip.appendChild(k);
+          chip.appendChild(v);
+          legendEl.appendChild(chip);
+          return v;
+        };
+        const legSlEl = mkLegChip("Stop Loss", "#f43f5e");
+        const legEntryEl = mkLegChip("Entry", "#e2e8f0");
+        const legTp1El = mkLegChip("TP1 (1.5R)", "#f59e0b");
+        const legTp2El = mkLegChip("TP2 (3.0R)", "#10b981");
+        sec.appendChild(legendEl);
+
+        let currentPlan = initialPlan || null;
+        let disposed = false;
+        let activeTab = "plan";
+        let renderSeq = 0;
+        let lwChart = null;
+        let lwSeries = null;
+        let lwResizeObs = null;
+        let activePriceLines = [];
+
+        const syncLegend = (plan) => {
+          if (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2)) {
+            legSlEl.textContent = fmtCompactPlanPrice(plan.stop_loss);
+            legSlEl.style.color = "var(--red)";
+            legEntryEl.textContent = fmtCompactPlanPrice(plan.entry);
+            legEntryEl.style.color = "var(--text-bright)";
+            legTp1El.textContent = fmtCompactPlanPrice(plan.tp1);
+            legTp1El.style.color = "var(--amber)";
+            legTp2El.textContent = fmtCompactPlanPrice(plan.tp2);
+            legTp2El.style.color = "var(--green)";
+          } else {
+            [legSlEl, legEntryEl, legTp1El, legTp2El].forEach((el) => {
+              el.textContent = "—";
+              el.style.color = "var(--text-muted)";
+            });
+          }
+        };
+
+        const destroyChartOnly = () => {
+          if (lwResizeObs) {
+            try { lwResizeObs.disconnect(); } catch (err) {}
+            lwResizeObs = null;
+          }
+          activePriceLines = [];
+          lwSeries = null;
+          if (lwChart) {
+            try { lwChart.remove(); } catch (err) {}
+            lwChart = null;
+          }
+        };
+
+        const applyPriceLines = (plan) => {
+          if (!lwSeries) return;
+          activePriceLines.forEach((pl) => {
+            try { lwSeries.removePriceLine(pl); } catch (err) {}
+          });
+          activePriceLines = [];
+          if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
+            return;
+          }
+          const defs = [
+            { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
+            { price: Number(plan.tp1), color: "#f59e0b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1.5R)" },
+            { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry" },
+            { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
+          ];
+          defs.forEach((opt) => {
+            try {
+              activePriceLines.push(lwSeries.createPriceLine(opt));
+            } catch (err) {}
+          });
+          if (lwChart) {
+            try {
+              lwChart.priceScale("right").applyOptions({ autoScale: true });
+            } catch (err) {}
+          }
+        };
+
+        const applyThemePalette = (themeName) => {
+          if (!lwChart) return;
+          const pal = LW_THEME_PALETTES[themeName] || LW_THEME_PALETTES.obsidian;
+          const LWC = window.LightweightCharts;
+          try {
+            lwChart.applyOptions({
+              layout: {
+                background: { type: LWC && LWC.ColorType ? LWC.ColorType.Solid : "solid", color: pal.bg },
+                textColor: pal.text,
+              },
+              grid: {
+                vertLines: { color: pal.grid },
+                horzLines: { color: pal.grid },
+              },
+              rightPriceScale: { borderColor: pal.border },
+              timeScale: { borderColor: pal.border },
+              crosshair: {
+                vertLine: { color: pal.crosshair, labelBackgroundColor: pal.labelBg },
+                horzLine: { color: pal.crosshair, labelBackgroundColor: pal.labelBg },
+              },
+            });
+          } catch (err) {}
+        };
+
+        const showFallback = (reason) => {
+          destroyChartOnly();
+          wrap.innerHTML = "";
+          const fb = makeEl("div", "drawer-tv-fallback");
+          const svgNode = buildSparklineSvg(row.sparkline_60d, row.sma_50, row.last_close, 260, 72);
+          if (svgNode) fb.appendChild(svgNode);
+          fb.appendChild(makeEl("span", "ticker-sub", reason || ("Offline SVG fallback · TradingView symbol: " + (tvSym || "N/A"))));
+          wrap.appendChild(fb);
+        };
+
+        const showPlanChart = async () => {
+          activeTab = "plan";
+          planBtn.classList.add("active");
+          planBtn.setAttribute("aria-selected", "true");
+          tvBtn.classList.remove("active");
+          tvBtn.setAttribute("aria-selected", "false");
+          legendEl.classList.remove("hidden");
+          syncLegend(currentPlan);
+
+          const seq = ++renderSeq;
+          destroyChartOnly();
+          wrap.innerHTML = "";
+
+          const rawBars = Array.isArray(row.ohlcv_90d) ? row.ohlcv_90d : [];
+          const cleanBars = [];
+          const seenDates = new Set();
+          rawBars
+            .slice()
+            .sort((a, b) => String(a && a.time || "").localeCompare(String(b && b.time || "")))
+            .forEach((b) => {
+              if (!b || !b.time || seenDates.has(b.time)) return;
+              const o = Number(b.open);
+              const h = Number(b.high);
+              const l = Number(b.low);
+              const c = Number(b.close);
+              if (!Number.isFinite(o) || !Number.isFinite(h) || !Number.isFinite(l) || !Number.isFinite(c)) return;
+              seenDates.add(b.time);
+              cleanBars.push({ time: String(b.time), open: o, high: h, low: l, close: c });
+            });
+
+          if (!cleanBars.length) {
+            showFallback("90d OHLCV bars unavailable — showing 60d SVG trend");
+            return;
+          }
+
+          const lwBox = makeEl("div", "drawer-lw-box");
+          const loader = makeEl("div", "drawer-lw-loading", "Loading Trade Plan chart...");
+          lwBox.appendChild(loader);
+          wrap.appendChild(lwBox);
+
+          try {
+            const LWC = await ensureLightweightCharts();
+            if (disposed || activeTab !== "plan" || seq !== renderSeq) return;
+            loader.remove();
+
+            const pal = LW_THEME_PALETTES[currentTheme] || LW_THEME_PALETTES.obsidian;
+            const lastC = cleanBars[cleanBars.length - 1].close;
+            const isSubDollar = lastC < 1.0;
+
+            lwChart = LWC.createChart(lwBox, {
+              width: Math.max(lwBox.clientWidth || 460, 260),
+              height: 285,
+              layout: {
+                background: { type: LWC.ColorType ? LWC.ColorType.Solid : "solid", color: pal.bg },
+                textColor: pal.text,
+                fontFamily: "JetBrains Mono, ui-monospace, monospace",
+                fontSize: 11,
+              },
+              grid: {
+                vertLines: { color: pal.grid },
+                horzLines: { color: pal.grid },
+              },
+              crosshair: {
+                vertLine: { color: pal.crosshair, labelBackgroundColor: pal.labelBg },
+                horzLine: { color: pal.crosshair, labelBackgroundColor: pal.labelBg },
+              },
+              rightPriceScale: {
+                borderColor: pal.border,
+                scaleMargins: { top: 0.08, bottom: 0.08 },
+              },
+              timeScale: {
+                borderColor: pal.border,
+                timeVisible: false,
+                rightOffset: 4,
+              },
+            });
+
+            lwSeries = lwChart.addSeries(LWC.CandlestickSeries, {
+              upColor: "#10b981",
+              downColor: "#f43f5e",
+              borderVisible: false,
+              wickUpColor: "#10b981",
+              wickDownColor: "#f43f5e",
+              priceFormat: {
+                type: "price",
+                precision: isSubDollar ? 3 : 2,
+                minMove: isSubDollar ? 0.001 : 0.01,
+              },
+              autoscaleInfoProvider: (original) => {
+                const res = typeof original === "function" ? original() : null;
+                if (!res || !res.priceRange || !currentPlan) return res;
+                const lvls = [currentPlan.stop_loss, currentPlan.entry, currentPlan.tp1, currentPlan.tp2]
+                  .map((v) => Number(v))
+                  .filter((v) => Number.isFinite(v) && v > 0);
+                if (!lvls.length) return res;
+                let minV = Math.min(res.priceRange.minValue, ...lvls);
+                let maxV = Math.max(res.priceRange.maxValue, ...lvls);
+                const pad = Math.max((maxV - minV) * 0.04, lastC * 0.005);
+                return {
+                  priceRange: {
+                    minValue: Math.max(0.0001, minV - pad),
+                    maxValue: maxV + pad,
+                  },
+                };
+              },
+            });
+
+            lwSeries.setData(cleanBars);
+            applyPriceLines(currentPlan);
+            lwChart.timeScale().fitContent();
+
+            if (typeof ResizeObserver === "function") {
+              lwResizeObs = new ResizeObserver((entries) => {
+                if (!lwChart || !entries || !entries.length) return;
+                const w = Math.floor(entries[0].contentRect.width);
+                if (w > 100) {
+                  try { lwChart.applyOptions({ width: w }); } catch (err) {}
+                }
+              });
+              lwResizeObs.observe(lwBox);
+            }
+          } catch (err) {
+            if (disposed || activeTab !== "plan" || seq !== renderSeq) return;
+            showFallback("Could not load Lightweight Charts CDN — showing 60d SVG trend");
+          }
+        };
+
+        const showLiveTradingView = () => {
+          activeTab = "tv";
+          renderSeq += 1;
+          tvBtn.classList.add("active");
+          tvBtn.setAttribute("aria-selected", "true");
+          planBtn.classList.remove("active");
+          planBtn.setAttribute("aria-selected", "false");
+          legendEl.classList.add("hidden");
+          destroyChartOnly();
+
+          if (!tvSym || navigator.onLine === false) {
+            showFallback("Offline SVG fallback · TradingView symbol: " + (tvSym || "N/A"));
+            return;
+          }
+          wrap.innerHTML = "";
+          const box = makeEl("div", "drawer-tv-frame-box");
+          const iframe = document.createElement("iframe");
+          iframe.className = "drawer-tv-iframe";
+          iframe.title = "TradingView chart for " + tvSym;
+          iframe.setAttribute("allowtransparency", "true");
+          iframe.setAttribute("loading", "eager");
+          iframe.src = "https://s.tradingview.com/widgetembed/?frameElementId=tv_"
+            + Math.random().toString(36).slice(2, 8)
+            + "&symbol=" + encodeURIComponent(tvSym)
+            + "&interval=D&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=111622"
+            + "&theme=dark&style=1&timezone=America%2FToronto&withdateranges=1&locale=en";
+          iframe.addEventListener("error", () => showFallback("TradingView embed failed — showing 60d SVG trend"));
+          box.appendChild(iframe);
+          wrap.appendChild(box);
+        };
+
+        planBtn.addEventListener("click", showPlanChart);
+        tvBtn.addEventListener("click", showLiveTradingView);
+        showPlanChart();
+
+        return {
+          sectionEl: sec,
+          updateLevels: (nextPlan) => {
+            currentPlan = nextPlan || null;
+            syncLegend(currentPlan);
+            if (activeTab === "plan" && lwSeries) {
+              applyPriceLines(currentPlan);
+            }
+          },
+          applyThemePalette,
+          destroy: () => {
+            disposed = true;
+            renderSeq += 1;
+            destroyChartOnly();
+          },
+        };
       }
 
       function buildLazyTvChartSection(tvSym, labelText, buildFallbackFn) {
@@ -5651,7 +6350,7 @@
       const lastUpdatedEl = document.getElementById("last-updated");
       lastUpdatedEl.textContent = fmtTimestamp(data.last_updated);
       if (data.last_updated) lastUpdatedEl.title = data.last_updated;
-      updateFreshnessBadge(data.last_updated, data.build_version || "v16");
+      updateFreshnessBadge(data.last_updated, data.build_version || "v17");
       document.getElementById("symbol-count").textContent =
         String(rows.length) + " Long · " + String(shortRows.length) + " Short";
       document.getElementById("spike-pill-count").textContent = String((legacyAlerts.volume_spikes || []).length);
@@ -5827,11 +6526,74 @@
       const drawerTitleEl = document.getElementById("drawer-title");
       const drawerSubtitleEl = document.getElementById("drawer-subtitle");
       const drawerTvLinkEl = document.getElementById("drawer-tv-link");
+      const drawerCopyPineBtn = document.getElementById("drawer-copy-pine-btn");
       const drawerCopyBriefBtn = document.getElementById("drawer-copy-brief-btn");
       const drawerBodyEl = document.getElementById("drawer-body");
       const drawerCloseBtn = document.getElementById("drawer-close");
       let selectedRowEl = null;
       let activeDrawerStock = null;
+      let activeDrawerChartCtrl = null;
+
+      onThemeAppliedHook = (themeName) => {
+        if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.applyThemePalette === "function") {
+          activeDrawerChartCtrl.applyThemePalette(themeName);
+        }
+      };
+
+      function formatPineScript(row, side, plan) {
+        const tk = String(row.ticker || row.yf_symbol || "TICKER").replace(/"/g, "");
+        const isShort = side === "short" || (plan && plan.side === "short");
+        const sideLbl = isShort ? "Short" : "Long";
+        const resolved = (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2))
+          ? plan
+          : resolveTradePlan(row, side);
+        const fmtPineNum = (val, fallback) => {
+          const n = Number(val);
+          if (!Number.isFinite(n) || n <= 0) return String(fallback);
+          return n < 1 ? n.toFixed(4) : n.toFixed(2);
+        };
+        const eVal = resolved ? fmtPineNum(resolved.entry, "1.00") : "1.00";
+        const slVal = resolved ? fmtPineNum(resolved.stop_loss, "0.90") : "0.90";
+        const tp1Val = resolved ? fmtPineNum(resolved.tp1, "1.15") : "1.15";
+        const tp2Val = resolved ? fmtPineNum(resolved.tp2, "1.30") : "1.30";
+
+        return [
+          "//@version=5",
+          'indicator("JMB Trade Plan — ' + tk + " (" + sideLbl + ')", overlay=true)',
+          "",
+          "entryPrice = input.float(" + eVal + ', "Entry Price", step=0.01)',
+          "stopPrice  = input.float(" + slVal + ', "Stop Loss", step=0.01)',
+          "tp1Price   = input.float(" + tp1Val + ', "TP1 (1.5R)", step=0.01)',
+          "tp2Price   = input.float(" + tp2Val + ', "TP2 (3.0R)", step=0.01)',
+          "",
+          'hTp2   = hline(tp2Price,   "TP2 (3.0R)", color=color.new(#10b981, 0),  linestyle=hline.style_solid,  linewidth=2)',
+          'hTp1   = hline(tp1Price,   "TP1 (1.5R)", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
+          'hEntry = hline(entryPrice, "Entry",      color=color.new(#e2e8f0, 0),  linestyle=hline.style_solid,  linewidth=1)',
+          'hStop  = hline(stopPrice,  "Stop Loss",  color=color.new(#f43f5e, 0),  linestyle=hline.style_solid,  linewidth=2)',
+          "",
+          'fill(hEntry, hStop, color=color.new(#f43f5e, 86), title="Risk Zone (1R)")',
+          'fill(hEntry, hTp1,  color=color.new(#10b981, 90), title="Reward Zone (0-1.5R)")',
+          'fill(hTp1,   hTp2,  color=color.new(#10b981, 84), title="Reward Zone (1.5R-3.0R)")',
+        ].join("\n");
+      }
+
+      if (drawerCopyPineBtn) {
+        drawerCopyPineBtn.addEventListener("click", async () => {
+          if (!activeDrawerStock || !activeDrawerStock.row) return;
+          const tk = activeDrawerStock.row.ticker || activeDrawerStock.row.yf_symbol || "Ticker";
+          const scriptText = formatPineScript(
+            activeDrawerStock.row,
+            activeDrawerStock.side,
+            activeDrawerStock.tradePlan
+          );
+          try {
+            await copyTextToClipboard(scriptText);
+            showToast("Copied Pine Script for " + tk + " \u2014 paste into TradingView Pine Editor \u2713", "green");
+          } catch (err) {
+            showToast("Clipboard copy failed");
+          }
+        });
+      }
 
       function formatDiscordBrief(row, side) {
         const tk = row.ticker || row.yf_symbol || "TICKER";
@@ -5923,7 +6685,12 @@
       }
 
       function closeTickerDrawer() {
+        if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.destroy === "function") {
+          activeDrawerChartCtrl.destroy();
+          activeDrawerChartCtrl = null;
+        }
         activeDrawerStock = null;
+        if (drawerCopyPineBtn) drawerCopyPineBtn.classList.add("hidden");
         if (drawerCopyBriefBtn) drawerCopyBriefBtn.classList.add("hidden");
         drawerEl.classList.remove("open");
         drawerBackdrop.classList.remove("open");
@@ -5942,7 +6709,13 @@
 
       function openTickerDrawer(row, side, triggerTr) {
         if (!row) return;
-        activeDrawerStock = { row, side };
+        if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.destroy === "function") {
+          activeDrawerChartCtrl.destroy();
+          activeDrawerChartCtrl = null;
+        }
+        const initialPlan = resolveTradePlan(row, side);
+        activeDrawerStock = { row, side, tradePlan: initialPlan };
+        if (drawerCopyPineBtn) drawerCopyPineBtn.classList.remove("hidden");
         if (drawerCopyBriefBtn) drawerCopyBriefBtn.classList.remove("hidden");
         if (typeof closeBookDrawer === "function") closeBookDrawer(true);
         if (selectedRowEl) selectedRowEl.classList.remove("selected-row");
@@ -5972,14 +6745,10 @@
           );
         }
 
-        // 0. Lazy-Loaded Live TradingView Chart (with SVG fallback)
-        drawerBodyEl.appendChild(
-          buildLazyTvChartSection(
-            resolveTvEmbedSymbol(row, false),
-            (row.ticker || row.yf_symbol || "Ticker") + " · Live Chart",
-            () => buildSparklineSvg(row.sparkline_60d, row.sma_50, row.last_close, 260, 72)
-          )
-        );
+        // 0. Interactive Lightweight Charts v5 SL/TP Trade-Plan Chart + Live TradingView toggle
+        const chartCtrl = buildStockTradePlanChartSection(row, side, initialPlan);
+        activeDrawerChartCtrl = chartCtrl;
+        drawerBodyEl.appendChild(chartCtrl.sectionEl);
 
         // 1. Price, 60d Sparkline & Technicals
         const priceSec = makeEl("section", "drawer-section");
@@ -6473,8 +7242,15 @@
         }
         drawerBodyEl.appendChild(relSec);
 
-        // 7. Interactive Position-Size Calculator
-        drawerBodyEl.appendChild(buildPositionSizerSection(row, side));
+        // 7. Interactive Position-Size Calculator (live-synced to SL/TP chart)
+        drawerBodyEl.appendChild(
+          buildPositionSizerSection(row, side, (nextPlan) => {
+            if (activeDrawerStock) activeDrawerStock.tradePlan = nextPlan;
+            if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.updateLevels === "function") {
+              activeDrawerChartCtrl.updateLevels(nextPlan);
+            }
+          })
+        );
 
         drawerEl.classList.add("open");
         drawerBackdrop.classList.add("open");
@@ -6483,7 +7259,7 @@
         drawerCloseBtn.focus({ preventScroll: true });
       }
 
-      function buildPositionSizerSection(row, side) {
+      function buildPositionSizerSection(row, side, onTradePlanChange) {
         const sec = makeEl("section", "drawer-section");
         const hdr = makeEl("h3", "drawer-section-title", "Position Sizer");
         hdr.appendChild(
@@ -6510,43 +7286,18 @@
           return n < 1 ? n.toFixed(3) : n.toFixed(2);
         };
 
-        const entryNum = (row.last_close !== null && row.last_close !== undefined && Number.isFinite(Number(row.last_close)))
-          ? Number(row.last_close)
-          : null;
+        const defaultPlan = resolveTradePlan(row, side);
+        const entryNum = defaultPlan
+          ? defaultPlan.entry
+          : ((row.last_close !== null && row.last_close !== undefined && Number.isFinite(Number(row.last_close))) ? Number(row.last_close) : null);
 
-        let defaultStop = null;
+        let defaultStop = defaultPlan ? defaultPlan.stop_loss : null;
         let stopHintText = "";
-        if (side === "short") {
-          const sma50 = (row.sma_50 !== null && row.sma_50 !== undefined && Number.isFinite(Number(row.sma_50))) ? Number(row.sma_50) : null;
-          const fibRes = (row.fib_61_8_res !== null && row.fib_61_8_res !== undefined && Number.isFinite(Number(row.fib_61_8_res))) ? Number(row.fib_61_8_res) : null;
-          if (entryNum !== null) {
-            if (sma50 !== null && sma50 > entryNum) {
-              defaultStop = sma50;
-              stopHintText = "Default stop: 50 SMA (C$" + fmtPxInput(sma50) + ")" + (fibRes !== null ? (" · 61.8% Fib Res: C$" + fmtPxInput(fibRes)) : "");
-            } else if (fibRes !== null && fibRes > entryNum) {
-              defaultStop = fibRes;
-              stopHintText = "Default stop: 61.8% Fib Res (C$" + fmtPxInput(fibRes) + ")";
-            } else {
-              defaultStop = entryNum * 1.08;
-              stopHintText = "Default stop: +8% above entry (overhead 50 SMA / 61.8% Fib Res below entry)";
-            }
-          }
-        } else {
-          const fibSup = (row.fib_61_8 !== null && row.fib_61_8 !== undefined && Number.isFinite(Number(row.fib_61_8))) ? Number(row.fib_61_8) : null;
-          const swingLow = (row.swing_low !== null && row.swing_low !== undefined && Number.isFinite(Number(row.swing_low))) ? Number(row.swing_low) : null;
-          if (entryNum !== null) {
-            if (fibSup !== null && fibSup < entryNum) {
-              defaultStop = fibSup;
-              stopHintText = "Default stop: 61.8% Fib support (C$" + fmtPxInput(fibSup) + ")";
-            } else if (swingLow !== null && swingLow < entryNum) {
-              defaultStop = swingLow;
-              stopHintText = (fibSup !== null ? ("61.8% Fib (C$" + fmtPxInput(fibSup) + ") is above close; ") : "")
-                + "defaulted to 60d swing low (C$" + fmtPxInput(swingLow) + ")";
-            } else {
-              defaultStop = entryNum * 0.92;
-              stopHintText = "Default stop: -8% below entry (edit stop level freely)";
-            }
-          }
+        if (defaultStop !== null && entryNum !== null) {
+          const stopPctHint = (((defaultStop - entryNum) / entryNum) * 100.0).toFixed(1);
+          stopHintText = side === "short"
+            ? ("Default v17 stop: max(50 SMA / 61.8% Fib Res, +2x ATR14) capped +15% -> C$" + fmtPxInput(defaultStop) + " (" + (Number(stopPctHint) >= 0 ? "+" : "") + stopPctHint + "%)")
+            : ("Default v17 stop: min(61.8% Fib, -2x ATR14) capped -15% -> C$" + fmtPxInput(defaultStop) + " (" + stopPctHint + "%)");
         }
 
         const inputsGrid = makeEl("div", "pos-sizer-inputs");
@@ -6590,8 +7341,8 @@
         const outSizeEl = makeOutKv("Position Size");
         const outAcctPctEl = makeOutKv("% of Account");
         const outStopPctEl = makeOutKv("Stop Distance");
-        const outTarget15El = makeOutKv("1.5:1 Partial");
-        const outTarget20El = makeOutKv("2:1 Target");
+        const outTarget15El = makeOutKv("TP1 (1.5R)");
+        const outTarget30El = makeOutKv("TP2 (3.0R)");
         const outDaysExitKv = makeEl("div", "drawer-kv");
         outDaysExitKv.appendChild(makeEl("span", "drawer-k", "Days to Exit (10% ADTV)"));
         const outDaysExitEl = makeEl("span", "drawer-v mono", "—");
@@ -6627,8 +7378,9 @@
           if (!Number.isFinite(acct) || acct <= 0 || !Number.isFinite(riskPct) || riskPct <= 0 || !Number.isFinite(entry) || entry <= 0 || !Number.isFinite(stop) || stop <= 0) {
             hintEl.textContent = "Enter positive Account Size, Risk %, Entry, and Stop values.";
             hintEl.classList.add("pos-error");
-            [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget20El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
             posExitWarnEl.classList.add("hidden");
+            if (typeof onTradePlanChange === "function") onTradePlanChange(null);
             return;
           }
 
@@ -6638,8 +7390,9 @@
               ? "Short stop loss must be above entry price."
               : "Long stop loss must be below entry price.";
             hintEl.classList.add("pos-error");
-            [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget20El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
             posExitWarnEl.classList.add("hidden");
+            if (typeof onTradePlanChange === "function") onTradePlanChange(null);
             return;
           }
 
@@ -6651,8 +7404,8 @@
           const posValue = shares * entry;
           const acctPct = (posValue / acct) * 100.0;
           const stopPct = ((stop - entry) / entry) * 100.0;
-          const t15 = side === "short" ? Math.max(0, entry - 1.5 * riskPerShare) : (entry + 1.5 * riskPerShare);
-          const t20 = side === "short" ? Math.max(0, entry - 2.0 * riskPerShare) : (entry + 2.0 * riskPerShare);
+          const tp1 = side === "short" ? Math.max(0.0001, entry - 1.5 * riskPerShare) : (entry + 1.5 * riskPerShare);
+          const tp2 = side === "short" ? Math.max(0.0001, entry - 3.0 * riskPerShare) : (entry + 3.0 * riskPerShare);
 
           outRiskEl.textContent = fmtCad(dollarRisk);
           outRiskEl.className = "drawer-v mono val-amber";
@@ -6662,10 +7415,22 @@
           outAcctPctEl.className = acctPct > 25 ? "drawer-v mono val-amber" : "drawer-v mono";
           outStopPctEl.textContent = (stopPct >= 0 ? "+" : "") + stopPct.toFixed(2) + "%";
           outStopPctEl.className = "drawer-v mono val-red";
-          outTarget15El.textContent = fmtTarget(t15);
-          outTarget15El.className = "drawer-v mono val-green";
-          outTarget20El.textContent = fmtTarget(t20);
-          outTarget20El.className = "drawer-v mono val-green";
+          outTarget15El.textContent = fmtTarget(tp1);
+          outTarget15El.className = "drawer-v mono val-amber";
+          outTarget30El.textContent = fmtTarget(tp2);
+          outTarget30El.className = "drawer-v mono val-green";
+
+          if (typeof onTradePlanChange === "function") {
+            onTradePlanChange({
+              side: side === "short" ? "short" : "long",
+              entry,
+              stop_loss: stop,
+              tp1,
+              tp2,
+              stop_pct: stopPct,
+              risk_per_share: riskPerShare,
+            });
+          }
 
           if (maxSafePosCad && maxSafePosCad > 0) {
             const daysExit = posValue / maxSafePosCad;
@@ -7121,7 +7886,12 @@
 
       function openMetalDrawer(m) {
         if (!m) return;
+        if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.destroy === "function") {
+          activeDrawerChartCtrl.destroy();
+          activeDrawerChartCtrl = null;
+        }
         activeDrawerStock = null;
+        if (drawerCopyPineBtn) drawerCopyPineBtn.classList.add("hidden");
         if (drawerCopyBriefBtn) drawerCopyBriefBtn.classList.add("hidden");
         if (typeof closeBookDrawer === "function") closeBookDrawer(true);
         if (selectedRowEl) {
@@ -8103,6 +8873,12 @@
           addMetricChip(metricsGrid, "DTC", Number(it.days_to_cover).toFixed(1) + "d", "val-purple", "chip-squeeze");
         }
         card.appendChild(metricsGrid);
+
+        const shortRrBar = buildAlertRrBar(
+          resolveTradePlan((foundShort && foundShort.row) ? foundShort.row : it, "short"),
+          "short"
+        );
+        if (shortRrBar) card.appendChild(shortRrBar);
 
         const cleanedNote = cleanShortNote(it.note);
         if (cleanedNote) card.appendChild(makeEl("div", "alert-note", cleanedNote));
@@ -9107,6 +9883,12 @@
             metricsGrid.lastChild.title = fmtPct(rec.distance_from_61_8_pct) + " vs 61.8% Fib (" + fmtNum(rec.fib_61_8, 3) + ")";
           }
           card.appendChild(metricsGrid);
+
+          const longRrBar = buildAlertRrBar(
+            resolveTradePlan((matchedLongForAlert && matchedLongForAlert.row) ? matchedLongForAlert.row : rec, "long"),
+            "long"
+          );
+          if (longRrBar) card.appendChild(longRrBar);
 
           if (rec.notes.length) {
             card.appendChild(makeEl("div", "alert-note", rec.notes[0]));
@@ -10949,7 +11731,7 @@
       // 1. Progressive Disclosure Workspace View Switcher
       const VIEW_STORAGE_KEY = "jmb_workspace_view";
       const viewTabBtns = document.querySelectorAll("#workspace-view-bar .view-tab-btn[data-view]");
-      let currentWorkspaceView = "all";
+      var currentWorkspaceView = "all";
       try {
         const savedView = window.localStorage.getItem(VIEW_STORAGE_KEY);
         if (savedView && ["pulse", "watchlist", "filings", "all"].includes(savedView)) {
