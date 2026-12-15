@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-15T08:58:57-05:00",
+  "config": {
+    "history_period": "3y",
+    "cooldown_trading_days": 15,
+    "rsi_period": 14,
+    "sma_period": 50,
+    "rel_vol_threshold": 2.0,
+    "tax_loss_window": "Dec 12 - Dec 22",
+    "tax_loss_hold": "Jan 15 (or +20 trading days)",
+    "tax_loss_drawdown_threshold_pct": -35.0
+  },
+  "universe": {
+    "tickers_total": 38,
+    "tickers_processed": 38,
+    "tickers_skipped": [],
+    "metal_proxies_loaded": [
+      "GC=F",
+      "HG=F",
+      "LIT",
+      "NTR",
+      "REMX",
+      "SI=F",
+      "URNM"
+    ],
+    "total_logged_trades": 642
+  },
+  "signals": {
+    "rsi_oversold_tailwind": {
+      "label": "RSI <= 35 + Metal > 50 SMA (Tailwind)",
+      "total_signals": 138,
+      "n": 138,
+      "wins_20d": 94,
+      "win_rate_20d_pct": 68.1,
+      "avg_ret_20d_pct": 8.23,
+      "median_ret_20d_pct": 6.4,
+      "profit_factor_20d": 3.48,
+      "avg_ret_5d_pct": 2.32,
+      "avg_ret_60d_pct": 17.05,
+      "avg_max_dd_20d_pct": -16.47
+    },
+    "rsi_oversold_headwind": {
+      "label": "RSI <= 35 + Metal < 50 SMA (Headwind)",
+      "total_signals": 289,
+      "n": 257,
+      "wins_20d": 142,
+      "win_rate_20d_pct": 55.3,
+      "avg_ret_20d_pct": 4.32,
+      "median_ret_20d_pct": 2.11,
+      "profit_factor_20d": 1.85,
+      "avg_ret_5d_pct": 2.92,
+      "avg_ret_60d_pct": 17.81,
+      "avg_max_dd_20d_pct": -18.43
+    },
+    "vol_breakout_50sma": {
+      "label": "RelVol >= 2.0x + Cross > 50 SMA",
+      "total_signals": 161,
+      "n": 161,
+      "wins_20d": 90,
+      "win_rate_20d_pct": 55.9,
+      "avg_ret_20d_pct": 4.72,
+      "median_ret_20d_pct": 3.88,
+      "profit_factor_20d": 1.84,
+      "avg_ret_5d_pct": -0.22,
+      "avg_ret_60d_pct": 15.73,
+      "avg_max_dd_20d_pct": -17.44
+    },
+    "tax_loss_seasonality": {
+      "label": "Tax-Loss Seasonality (Dec 12-22, <= -35% High)",
+      "total_signals": 54,
+      "n": 25,
+      "wins_20d": 14,
+      "win_rate_20d_pct": 56.0,
+      "avg_ret_20d_pct": 5.04,
+      "median_ret_20d_pct": 2.13,
+      "profit_factor_20d": 2.44,
+      "avg_ret_5d_pct": -1.76,
+      "avg_ret_60d_pct": 23.2,
+      "avg_max_dd_20d_pct": -14.91
+    }
+  }
+}
