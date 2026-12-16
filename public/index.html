@@ -2325,6 +2325,66 @@
       white-space: nowrap;
     }
 
+    .pill-smear-warn,
+    .pill-nugget-warn {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      white-space: nowrap;
+    }
+
+    .exit-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .exit-mode-btn {
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: background-color 140ms var(--ease-snappy), color 140ms var(--ease-snappy);
+    }
+
+    .exit-mode-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .exit-mode-btn.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+    }
+
+    .exit-mode-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .chart-hdr-controls {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .metal-card-footer {
       display: flex;
       align-items: center;
@@ -3164,6 +3224,44 @@
       font-size: 0.72rem;
       line-height: 1.45;
       color: var(--text-secondary);
+    }
+
+    .bt-exit-comp {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bt-exit-comp-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bt-exit-comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-bright);
+    }
+
+    .bt-exit-comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.71rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.05);
     }
 
     .bt-kpi-card {
@@ -5111,6 +5209,7 @@
         <div id="backtest-header" class="backtest-header-bar"></div>
         <div id="bt-setup-selector" class="bt-lab-selector" role="tablist" aria-label="Backtest Setup Filter"></div>
         <div id="bt-lab-kpis" class="bt-kpi-strip"></div>
+        <div id="bt-exit-comp" class="bt-exit-comp"></div>
         <div id="bt-survivorship-note" class="bt-survivorship-note"></div>
         <div id="bt-simple-pro-cta" class="bt-simple-cta">
           <span class="ticker-sub">Simple Mode shows the combined robustness summary. Switch to Pro Mode for equity curves, Monte Carlo DD95, OOS &amp; Regime Matrix, and Trade Tape.</span>
@@ -5231,7 +5330,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script id="build-meta" type="application/json">{"build_version": "v19", "report_date": "2026-12-15", "last_updated": "2026-12-15T20:09:57-05:00"}</script>
+  <script id="build-meta" type="application/json">{"build_version": "v20", "report_date": "2026-12-15", "last_updated": "2026-12-15T20:09:57-05:00"}</script>
   <script id="dashboard-data" type="application/json">null</script>
   <script>
     (function () {
@@ -5403,7 +5502,7 @@
       const freshnessLabelEl = document.getElementById("freshness-label");
       function updateFreshnessBadge(isoRaw, buildVer) {
         if (!freshnessBadgeEl || !freshnessLabelEl) return;
-        const ver = buildVer || BUILD_META.build_version || "v18";
+        const ver = buildVer || BUILD_META.build_version || "v20";
         freshnessBadgeEl.classList.remove("fresh-live", "fresh-aging", "fresh-stale");
         if (!isoRaw) {
           freshnessLabelEl.textContent = "Unknown";
@@ -5630,28 +5729,59 @@
         return "$" + (n < 1 ? n.toFixed(3) : n.toFixed(2));
       }
 
-      function resolveTradePlan(row, side) {
+      function defaultExitModeForRow(row, side) {
+        if (!row || side === "short" || row.side === "short") return "swing";
+        const stage = String(row.lassonde_stage || "").toLowerCase();
+        const maScore = row.ma_takeout && row.ma_takeout.takeout_score !== undefined ? Number(row.ma_takeout.takeout_score) : 0;
+        const arch = String(row.setup_archetype || "").toLowerCase();
+        if (stage.includes("discovery") || row.is_ma_target || maScore >= 70 || arch === "breakout") {
+          return "house_money";
+        }
+        return "swing";
+      }
+
+      function resolveTradePlan(row, side, exitMode) {
         if (!row || typeof row !== "object") return null;
         const isShort = side === "short" || row.side === "short";
+        const mode = isShort ? "swing" : ((exitMode === "house_money" || exitMode === "swing") ? exitMode : defaultExitModeForRow(row, side));
+        const applyModeToPlan = (e, sl, atrVal) => {
+          const risk = isShort ? (sl - e) : (e - sl);
+          if (mode === "house_money" && !isShort) {
+            return {
+              side: "long",
+              exit_mode: "house_money",
+              entry: e,
+              stop_loss: sl,
+              tp1: Math.min(e + 2.0 * risk, e * 2.0),
+              tp2: null,
+              runner_label: "50 SMA Trail (No 3R Cap)",
+              atr_14: atrVal,
+              stop_pct: ((sl - e) / e) * 100.0,
+              risk_per_share: risk,
+            };
+          }
+          return {
+            side: isShort ? "short" : "long",
+            exit_mode: "swing",
+            entry: e,
+            stop_loss: sl,
+            tp1: isShort ? Math.max(0.0001, e - 1.5 * risk) : (e + 1.5 * risk),
+            tp2: isShort ? Math.max(0.0001, e - 3.0 * risk) : (e + 3.0 * risk),
+            runner_label: "TP2 (3.0R)",
+            atr_14: atrVal,
+            stop_pct: ((sl - e) / e) * 100.0,
+            risk_per_share: risk,
+          };
+        };
+
         const tp = row.trade_plan;
         if (tp && typeof tp === "object") {
           const e = Number(tp.entry);
           const sl = Number(tp.stop_loss);
-          const t1 = Number(tp.tp1);
-          const t2 = Number(tp.tp2);
           const validDir = isShort ? (sl > e) : (sl < e);
-          if (Number.isFinite(e) && e > 0 && Number.isFinite(sl) && sl > 0 && validDir && Number.isFinite(t1) && t1 > 0 && Number.isFinite(t2) && t2 > 0) {
-            const risk = isShort ? (sl - e) : (e - sl);
-            return {
-              side: isShort ? "short" : "long",
-              entry: e,
-              stop_loss: sl,
-              tp1: t1,
-              tp2: t2,
-              atr_14: Number.isFinite(Number(tp.atr_14)) ? Number(tp.atr_14) : null,
-              stop_pct: ((sl - e) / e) * 100.0,
-              risk_per_share: risk,
-            };
+          if (Number.isFinite(e) && e > 0 && Number.isFinite(sl) && sl > 0 && validDir) {
+            const atrVal = Number.isFinite(Number(tp.atr_14)) ? Number(tp.atr_14) : null;
+            return applyModeToPlan(e, sl, atrVal);
           }
         }
         const entry = Number(row.last_close !== undefined && row.last_close !== null ? row.last_close : row.close);
@@ -5666,34 +5796,14 @@
           const cands = [resLvl, atrStop].filter((x) => x !== null && x > entry);
           const rawStop = cands.length ? Math.max(...cands) : (entry * 1.08);
           stopLoss = Math.min(rawStop, entry * 1.15);
-          const risk = stopLoss - entry;
-          return {
-            side: "short",
-            entry,
-            stop_loss: stopLoss,
-            tp1: Math.max(0.0001, entry - 1.5 * risk),
-            tp2: Math.max(0.0001, entry - 3.0 * risk),
-            atr_14: atr14,
-            stop_pct: ((stopLoss - entry) / entry) * 100.0,
-            risk_per_share: risk,
-          };
+          return applyModeToPlan(entry, stopLoss, atr14);
         }
         const fibSup = Number.isFinite(Number(row.fib_61_8)) ? Number(row.fib_61_8) : null;
         const atrStop = atr14 !== null ? (entry - 2.0 * atr14) : null;
         const cands = [fibSup, atrStop].filter((x) => x !== null && x > 0 && x < entry);
         const rawStop = cands.length ? Math.min(...cands) : (entry * 0.92);
         stopLoss = Math.max(rawStop, entry * 0.85);
-        const risk = entry - stopLoss;
-        return {
-          side: "long",
-          entry,
-          stop_loss: stopLoss,
-          tp1: entry + 1.5 * risk,
-          tp2: entry + 3.0 * risk,
-          atr_14: atr14,
-          stop_pct: ((stopLoss - entry) / entry) * 100.0,
-          risk_per_share: risk,
-        };
+        return applyModeToPlan(entry, stopLoss, atr14);
       }
 
       function isGateTradeable(g) {
@@ -5803,17 +5913,23 @@
       }
 
       function buildAlertRrBar(plan, side) {
-        if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
+        if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1)) {
           return null;
         }
         const isShort = side === "short" || plan.side === "short";
+        const isHm = !isShort && plan.exit_mode === "house_money";
+        if (!isHm && !Number.isFinite(plan.tp2)) return null;
         const riskPct = ((plan.stop_loss - plan.entry) / plan.entry) * 100.0;
         const wrap = makeEl("div", "alert-rr-wrap");
-        wrap.title = (isShort ? "Short" : "Long")
-          + " Trade Plan · SL " + fmtCompactPlanPrice(plan.stop_loss)
-          + " (" + (riskPct >= 0 ? "+" : "") + riskPct.toFixed(1) + "%) · Entry " + fmtCompactPlanPrice(plan.entry)
-          + " · 1.5R " + fmtCompactPlanPrice(plan.tp1)
-          + " · 3.0R " + fmtCompactPlanPrice(plan.tp2);
+        wrap.title = isHm
+          ? ("Long House Money Plan · SL " + fmtCompactPlanPrice(plan.stop_loss)
+            + " (" + (riskPct >= 0 ? "+" : "") + riskPct.toFixed(1) + "%) · Entry " + fmtCompactPlanPrice(plan.entry)
+            + " · 2.0R Trim " + fmtCompactPlanPrice(plan.tp1) + " · Runner: 50 SMA Trail")
+          : ((isShort ? "Short" : "Long")
+            + " Trade Plan · SL " + fmtCompactPlanPrice(plan.stop_loss)
+            + " (" + (riskPct >= 0 ? "+" : "") + riskPct.toFixed(1) + "%) · Entry " + fmtCompactPlanPrice(plan.entry)
+            + " · 1.5R " + fmtCompactPlanPrice(plan.tp1)
+            + " · 3.0R " + fmtCompactPlanPrice(plan.tp2));
 
         const track = makeEl("div", "alert-rr-track");
         track.appendChild(makeEl("div", "alert-rr-risk"));
@@ -5825,17 +5941,39 @@
         const labels = makeEl("div", "alert-rr-labels");
         labels.appendChild(makeEl("span", "alert-rr-lbl is-sl", "SL " + fmtCompactPlanPrice(plan.stop_loss)));
         labels.appendChild(makeEl("span", "alert-rr-lbl is-entry", "\u25CF " + fmtCompactPlanPrice(plan.entry)));
-        labels.appendChild(makeEl("span", "alert-rr-lbl is-tp1", "1.5R " + fmtCompactPlanPrice(plan.tp1)));
-        labels.appendChild(makeEl("span", "alert-rr-lbl is-tp2", "3R " + fmtCompactPlanPrice(plan.tp2)));
+        if (isHm) {
+          labels.appendChild(makeEl("span", "alert-rr-lbl is-tp1", "2R Trim " + fmtCompactPlanPrice(plan.tp1)));
+          labels.appendChild(makeEl("span", "alert-rr-lbl is-tp2", "50 SMA Trail"));
+        } else {
+          labels.appendChild(makeEl("span", "alert-rr-lbl is-tp1", "1.5R " + fmtCompactPlanPrice(plan.tp1)));
+          labels.appendChild(makeEl("span", "alert-rr-lbl is-tp2", "3R " + fmtCompactPlanPrice(plan.tp2)));
+        }
         wrap.appendChild(labels);
         return wrap;
       }
 
-      function buildStockTradePlanChartSection(row, side, initialPlan) {
+      function buildStockTradePlanChartSection(row, side, initialPlan, onExitModeChange) {
         const tvSym = resolveTvEmbedSymbol(row, false);
         const tkLabel = row.ticker || row.yf_symbol || "Ticker";
+        const isShort = side === "short" || row.side === "short";
         const sec = makeEl("section", "drawer-section");
         const hdr = makeEl("h3", "drawer-section-title", tkLabel + " · Trade Plan Chart");
+
+        const hdrControls = makeEl("div", "chart-hdr-controls");
+        let swingExitBtn = null;
+        let hmExitBtn = null;
+        if (!isShort) {
+          const exitWrap = makeEl("div", "exit-mode-toggle");
+          exitWrap.setAttribute("role", "group");
+          exitWrap.setAttribute("aria-label", "Exit Strategy Mode");
+          swingExitBtn = makeEl("button", "exit-mode-btn", "Swing (1.5R / 3R)");
+          swingExitBtn.type = "button";
+          hmExitBtn = makeEl("button", "exit-mode-btn", "House Money (2R + 50 SMA)");
+          hmExitBtn.type = "button";
+          exitWrap.appendChild(swingExitBtn);
+          exitWrap.appendChild(hmExitBtn);
+          hdrControls.appendChild(exitWrap);
+        }
 
         const toggleWrap = makeEl("div", "chart-mode-toggle");
         toggleWrap.setAttribute("role", "tablist");
@@ -5847,7 +5985,8 @@
         tvBtn.setAttribute("aria-selected", "false");
         toggleWrap.appendChild(planBtn);
         toggleWrap.appendChild(tvBtn);
-        hdr.appendChild(toggleWrap);
+        hdrControls.appendChild(toggleWrap);
+        hdr.appendChild(hdrControls);
         sec.appendChild(hdr);
 
         const wrap = makeEl("div", "drawer-tv-wrap");
@@ -5860,20 +5999,22 @@
           const dot = makeEl("span", "lw-lvl-dot");
           dot.style.background = dotColor;
           k.appendChild(dot);
-          k.appendChild(document.createTextNode(label));
+          const kText = document.createTextNode(label);
+          k.appendChild(kText);
           const v = makeEl("span", "lw-lvl-v", "—");
           chip.appendChild(k);
           chip.appendChild(v);
           legendEl.appendChild(chip);
-          return v;
+          return { vEl: v, labelNode: kText };
         };
-        const legSlEl = mkLegChip("Stop Loss", "#f43f5e");
-        const legEntryEl = mkLegChip("Entry", "#e2e8f0");
-        const legTp1El = mkLegChip("TP1 (1.5R)", "#f59e0b");
-        const legTp2El = mkLegChip("TP2 (3.0R)", "#10b981");
+        const legSl = mkLegChip("Stop Loss", "#f43f5e");
+        const legEntry = mkLegChip("Entry", "#e2e8f0");
+        const legTp1 = mkLegChip("TP1 (1.5R)", "#f59e0b");
+        const legTp2 = mkLegChip("TP2 (3.0R)", "#10b981");
         sec.appendChild(legendEl);
 
         let currentPlan = initialPlan || null;
+        let currentExitMode = (initialPlan && initialPlan.exit_mode) ? initialPlan.exit_mode : defaultExitModeForRow(row, side);
         let disposed = false;
         let activeTab = "plan";
         let renderSeq = 0;
@@ -5884,6 +6025,27 @@
         let lwMarkers = null;
         let lwResizeObs = null;
         let activePriceLines = [];
+
+        const syncExitToggleButtons = (mode) => {
+          currentExitMode = isShort ? "swing" : (mode === "house_money" ? "house_money" : "swing");
+          if (swingExitBtn && hmExitBtn) {
+            const isHm = currentExitMode === "house_money";
+            swingExitBtn.classList.toggle("active", !isHm);
+            hmExitBtn.classList.toggle("active", isHm);
+            swingExitBtn.setAttribute("aria-pressed", String(!isHm));
+            hmExitBtn.setAttribute("aria-pressed", String(isHm));
+          }
+        };
+        syncExitToggleButtons(currentExitMode);
+
+        if (swingExitBtn && hmExitBtn) {
+          swingExitBtn.addEventListener("click", () => {
+            if (typeof onExitModeChange === "function") onExitModeChange("swing");
+          });
+          hmExitBtn.addEventListener("click", () => {
+            if (typeof onExitModeChange === "function") onExitModeChange("house_money");
+          });
+        }
 
         const confGate = getRowConfluences(row, side);
         const isBlocked = confGate.status === "BLOCKED";
@@ -5898,17 +6060,28 @@
         };
 
         const syncLegend = (plan) => {
-          if (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2)) {
-            legSlEl.textContent = fmtCompactPlanPrice(plan.stop_loss);
-            legSlEl.style.color = "var(--red)";
-            legEntryEl.textContent = fmtCompactPlanPrice(plan.entry);
-            legEntryEl.style.color = "var(--text-bright)";
-            legTp1El.textContent = fmtCompactPlanPrice(plan.tp1);
-            legTp1El.style.color = "var(--amber)";
-            legTp2El.textContent = fmtCompactPlanPrice(plan.tp2);
-            legTp2El.style.color = "var(--green)";
+          const isHm = !isShort && plan && plan.exit_mode === "house_money";
+          legTp1.labelNode.nodeValue = isHm ? "2.0R Trim (50%)" : "TP1 (1.5R)";
+          legTp2.labelNode.nodeValue = isHm ? "Runner Exit" : "TP2 (3.0R)";
+          if (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1)) {
+            legSl.vEl.textContent = fmtCompactPlanPrice(plan.stop_loss);
+            legSl.vEl.style.color = "var(--red)";
+            legEntry.vEl.textContent = fmtCompactPlanPrice(plan.entry);
+            legEntry.vEl.style.color = "var(--text-bright)";
+            legTp1.vEl.textContent = fmtCompactPlanPrice(plan.tp1);
+            legTp1.vEl.style.color = isHm ? "var(--green)" : "var(--amber)";
+            if (isHm) {
+              legTp2.vEl.textContent = "50 SMA Trail";
+              legTp2.vEl.style.color = "var(--blue)";
+            } else if (Number.isFinite(plan.tp2)) {
+              legTp2.vEl.textContent = fmtCompactPlanPrice(plan.tp2);
+              legTp2.vEl.style.color = "var(--green)";
+            } else {
+              legTp2.vEl.textContent = "—";
+              legTp2.vEl.style.color = "var(--text-muted)";
+            }
           } else {
-            [legSlEl, legEntryEl, legTp1El, legTp2El].forEach((el) => {
+            [legSl.vEl, legEntry.vEl, legTp1.vEl, legTp2.vEl].forEach((el) => {
               el.textContent = "—";
               el.style.color = "var(--text-muted)";
             });
@@ -5954,23 +6127,40 @@
             } catch (err) {}
           }
 
-          if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
+          if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1)) {
             return;
           }
+          const isHm = !isShort && plan.exit_mode === "house_money";
+          if (!isHm && !Number.isFinite(plan.tp2)) return;
           const previewSuffix = isBlocked ? " (Blocked)" : " (Preview)";
-          const defs = isTradeable
-            ? [
-                { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
-                { price: Number(plan.tp1), color: "#f59e0b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1.5R)" },
-                { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry" },
-                { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
-              ]
-            : [
-                { price: Number(plan.tp2), color: "rgba(16, 185, 129, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP2 3R" + previewSuffix },
-                { price: Number(plan.tp1), color: "rgba(245, 158, 11, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 1.5R" + previewSuffix },
-                { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry" + previewSuffix },
-                { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.48)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL" + previewSuffix },
-              ];
+          let defs;
+          if (isHm) {
+            defs = isTradeable
+              ? [
+                  { price: Number(plan.tp1), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "2.0R House Money Trim" },
+                  { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry (BE post-trim)" },
+                  { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
+                ]
+              : [
+                  { price: Number(plan.tp1), color: "rgba(16, 185, 129, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "2.0R Trim" + previewSuffix },
+                  { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry" + previewSuffix },
+                  { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.48)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL" + previewSuffix },
+                ];
+          } else {
+            defs = isTradeable
+              ? [
+                  { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
+                  { price: Number(plan.tp1), color: "#f59e0b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 (1.5R)" },
+                  { price: Number(plan.entry), color: "#e2e8f0", lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: "Entry" },
+                  { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
+                ]
+              : [
+                  { price: Number(plan.tp2), color: "rgba(16, 185, 129, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP2 3R" + previewSuffix },
+                  { price: Number(plan.tp1), color: "rgba(245, 158, 11, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 1.5R" + previewSuffix },
+                  { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry" + previewSuffix },
+                  { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.48)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL" + previewSuffix },
+                ];
+          }
           defs.forEach((opt) => {
             try {
               activePriceLines.push(lwSeries.createPriceLine(opt));
@@ -6301,6 +6491,19 @@
           sectionEl: sec,
           updateLevels: (nextPlan) => {
             currentPlan = nextPlan || null;
+            if (currentPlan && currentPlan.exit_mode) {
+              syncExitToggleButtons(currentPlan.exit_mode);
+            }
+            syncLegend(currentPlan);
+            if (activeTab === "plan" && lwSeries) {
+              applyPriceLines(currentPlan);
+            }
+          },
+          setExitMode: (nextMode, nextPlan) => {
+            syncExitToggleButtons(nextMode);
+            if (nextPlan !== undefined) {
+              currentPlan = nextPlan || null;
+            }
             syncLegend(currentPlan);
             if (activeTab === "plan" && lwSeries) {
               applyPriceLines(currentPlan);
@@ -6867,7 +7070,7 @@
       const lastUpdatedEl = document.getElementById("last-updated");
       lastUpdatedEl.textContent = fmtTimestamp(data.last_updated);
       if (data.last_updated) lastUpdatedEl.title = data.last_updated;
-      updateFreshnessBadge(data.last_updated, data.build_version || "v18");
+      updateFreshnessBadge(data.last_updated, data.build_version || "v20");
       document.getElementById("symbol-count").textContent =
         String(rows.length) + " Long · " + String(shortRows.length) + " Short";
       document.getElementById("spike-pill-count").textContent = String((legacyAlerts.volume_spikes || []).length);
@@ -7062,9 +7265,10 @@
         const tk = cleanPineStr(row.ticker || row.yf_symbol || "TICKER");
         const isShort = side === "short" || (plan && plan.side === "short");
         const sideLbl = isShort ? "Short" : "Long";
-        const resolved = (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1) && Number.isFinite(plan.tp2))
+        const resolved = (plan && Number.isFinite(plan.entry) && Number.isFinite(plan.stop_loss) && Number.isFinite(plan.tp1))
           ? plan
           : resolveTradePlan(row, side);
+        const isHm = !isShort && resolved && resolved.exit_mode === "house_money";
         const fmtPineNum = (val, fallback) => {
           const n = Number(val);
           if (!Number.isFinite(n) || n <= 0) return String(fallback);
@@ -7073,7 +7277,7 @@
         const eVal = resolved ? fmtPineNum(resolved.entry, "1.00") : "1.00";
         const slVal = resolved ? fmtPineNum(resolved.stop_loss, "0.90") : "0.90";
         const tp1Val = resolved ? fmtPineNum(resolved.tp1, "1.15") : "1.15";
-        const tp2Val = resolved ? fmtPineNum(resolved.tp2, "1.30") : "1.30";
+        const tp2Val = (resolved && Number.isFinite(resolved.tp2)) ? fmtPineNum(resolved.tp2, "1.30") : "1.30";
 
         const rawFib = isShort ? Number(row.fib_61_8_res) : Number(row.fib_61_8);
         const hasFib = Number.isFinite(rawFib) && rawFib > 0;
@@ -7094,11 +7298,15 @@
         const lineStyleSolid = isTradeable ? "hline.style_solid" : "hline.style_dashed";
         const lineW = isTradeable ? "2" : "1";
         const pfx = isTradeable ? "" : (isBlocked ? " (Blocked)" : " (Preview)");
-        const hudRowsCount = isBlocked ? 5 : 4;
+        const hudRowsCount = isBlocked ? 6 : 5;
+        const exitModeRow = [
+          '    table.cell(hud, 0, 4, "EXIT MODE", text_color=color.new(#94a3b8, 0), text_size=size.small, text_halign=text.align_left)',
+          '    table.cell(hud, 1, 4, "' + (isHm ? "House Money: 2R Trim + 50 SMA Trail" : "Swing: 1.5R / 3.0R") + '", text_color=' + (isHm ? "#10b981" : "#38bdf8") + ', text_size=size.small, text_halign=text.align_right)',
+        ];
         const vetoRows = isBlocked
           ? [
-              '    table.cell(hud, 0, 4, "VETO", text_color=color.new(#f43f5e, 0), text_size=size.small, text_halign=text.align_left)',
-              '    table.cell(hud, 1, 4, "' + cleanPineStr(g.veto_reason || "Structural Veto Active") + '", text_color=#f43f5e, text_size=size.small, text_halign=text.align_right)',
+              '    table.cell(hud, 0, 5, "VETO", text_color=color.new(#f43f5e, 0), text_size=size.small, text_halign=text.align_left)',
+              '    table.cell(hud, 1, 5, "' + cleanPineStr(g.veto_reason || "Structural Veto Active") + '", text_color=#f43f5e, text_size=size.small, text_halign=text.align_right)',
             ]
           : [];
 
@@ -7112,25 +7320,49 @@
           ];
         };
 
+        const targetInputs = isHm
+          ? [
+              "entryPrice  = input.float(" + eVal + ', "Entry Price (BE after 2R trim)", step=0.01)',
+              "stopPrice   = input.float(" + slVal + ', "Stop Loss", step=0.01)',
+              "tpTrimPrice = input.float(" + tp1Val + ', "2.0R House Money Trim (50%)", step=0.01)',
+            ]
+          : [
+              "entryPrice = input.float(" + eVal + ', "Entry Price", step=0.01)',
+              "stopPrice  = input.float(" + slVal + ', "Stop Loss", step=0.01)',
+              "tp1Price   = input.float(" + tp1Val + ', "TP1 (1.5R)", step=0.01)',
+              "tp2Price   = input.float(" + tp2Val + ', "TP2 (3.0R)", step=0.01)',
+            ];
+
+        const targetPlots = isHm
+          ? [
+              'plot(ta.sma(close, 50), "50 SMA Runner Trail (Close < 50 SMA exits remaining 50%)", color=color.new(#38bdf8, 0), linewidth=2)',
+              'hTrim  = hline(tpTrimPrice, "2.0R House Money Trim (50%)' + pfx + '", color=color.new(#10b981, 0), linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
+              'hEntry = hline(entryPrice,  "Entry / Break-Even' + pfx + '",          color=color.new(#e2e8f0, 0), linestyle=' + lineStyleSolid + ", linewidth=1)",
+              'hStop  = hline(stopPrice,   "Stop Loss' + pfx + '",                   color=color.new(#f43f5e, 0), linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
+              "",
+              'fill(hEntry, hStop, color=color.new(#f43f5e, 86), title="Risk Zone (1R)")',
+              'fill(hEntry, hTrim, color=color.new(#10b981, 86), title="House Money Zone (0-2.0R Trim)")',
+            ]
+          : [
+              'plot(ta.sma(close, 50), "50 SMA", color=color.new(#38bdf8, 15), linewidth=1)',
+              'hTp2   = hline(tp2Price,   "TP2 (3.0R)' + pfx + '", color=color.new(#10b981, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
+              'hTp1   = hline(tp1Price,   "TP1 (1.5R)' + pfx + '", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
+              'hEntry = hline(entryPrice, "Entry' + pfx + '",      color=color.new(#e2e8f0, 0),  linestyle=' + lineStyleSolid + ", linewidth=1)",
+              'hStop  = hline(stopPrice,  "Stop Loss' + pfx + '",  color=color.new(#f43f5e, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
+              "",
+              'fill(hEntry, hStop, color=color.new(#f43f5e, 86), title="Risk Zone (1R)")',
+              'fill(hEntry, hTp1,  color=color.new(#10b981, 90), title="Reward Zone (0-1.5R)")',
+              'fill(hTp1,   hTp2,  color=color.new(#10b981, 84), title="Reward Zone (1.5R-3.0R)")',
+            ];
+
         return [
           "//@version=5",
           'indicator("JMB Trade Plan \u2014 ' + tk + " (" + sideLbl + ')", overlay=true)',
           "",
-          "entryPrice = input.float(" + eVal + ', "Entry Price", step=0.01)',
-          "stopPrice  = input.float(" + slVal + ', "Stop Loss", step=0.01)',
-          "tp1Price   = input.float(" + tp1Val + ', "TP1 (1.5R)", step=0.01)',
-          "tp2Price   = input.float(" + tp2Val + ', "TP2 (3.0R)", step=0.01)',
+          ...targetInputs,
           ...fibLines,
           "",
-          'plot(ta.sma(close, 50), "50 SMA", color=color.new(#38bdf8, 15), linewidth=1)',
-          'hTp2   = hline(tp2Price,   "TP2 (3.0R)' + pfx + '", color=color.new(#10b981, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
-          'hTp1   = hline(tp1Price,   "TP1 (1.5R)' + pfx + '", color=color.new(#f59e0b, 0),  linestyle=hline.style_dashed, linewidth=1)',
-          'hEntry = hline(entryPrice, "Entry' + pfx + '",      color=color.new(#e2e8f0, 0),  linestyle=' + lineStyleSolid + ", linewidth=1)",
-          'hStop  = hline(stopPrice,  "Stop Loss' + pfx + '",  color=color.new(#f43f5e, 0),  linestyle=' + lineStyleSolid + ', linewidth=' + lineW + ")",
-          "",
-          'fill(hEntry, hStop, color=color.new(#f43f5e, 86), title="Risk Zone (1R)")',
-          'fill(hEntry, hTp1,  color=color.new(#10b981, 90), title="Reward Zone (0-1.5R)")',
-          'fill(hTp1,   hTp2,  color=color.new(#10b981, 84), title="Reward Zone (1.5R-3.0R)")',
+          ...targetPlots,
           "",
           "var table hud = table.new(position.top_right, 2, " + hudRowsCount + ", bgcolor=color.new(#0f172a, 14), border_width=1, border_color=color.new(#94a3b8, 65))",
           "if barstate.islast",
@@ -7139,6 +7371,7 @@
           ...fmtCellRow(1, "1. Level", g.tc1_location),
           ...fmtCellRow(2, "2. RSI", g.tc2_momentum),
           ...fmtCellRow(3, "3. Vol", g.tc3_volume),
+          ...exitModeRow,
           ...vetoRows,
         ].join("\n");
       }
@@ -7279,8 +7512,9 @@
           activeDrawerChartCtrl.destroy();
           activeDrawerChartCtrl = null;
         }
-        const initialPlan = resolveTradePlan(row, side);
-        activeDrawerStock = { row, side, tradePlan: initialPlan };
+        let drawerExitMode = defaultExitModeForRow(row, side);
+        const initialPlan = resolveTradePlan(row, side, drawerExitMode);
+        activeDrawerStock = { row, side, tradePlan: initialPlan, exitMode: drawerExitMode };
         if (drawerCopyPineBtn) drawerCopyPineBtn.classList.remove("hidden");
         if (drawerCopyBriefBtn) drawerCopyBriefBtn.classList.remove("hidden");
         if (typeof closeBookDrawer === "function") closeBookDrawer(true);
@@ -7312,7 +7546,22 @@
         }
 
         // 0. Interactive Lightweight Charts v5 SL/TP Trade-Plan Chart + Live TradingView toggle
-        const chartCtrl = buildStockTradePlanChartSection(row, side, initialPlan);
+        let sizerCtrl = null;
+        const handleDrawerExitMode = (nextMode) => {
+          const normMode = side === "short" ? "swing" : (nextMode === "house_money" ? "house_money" : "swing");
+          drawerExitMode = normMode;
+          if (activeDrawerStock) activeDrawerStock.exitMode = normMode;
+          if (sizerCtrl && typeof sizerCtrl.setExitMode === "function") {
+            sizerCtrl.setExitMode(normMode);
+          } else {
+            const p = resolveTradePlan(row, side, normMode);
+            if (activeDrawerStock) activeDrawerStock.tradePlan = p;
+            if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.setExitMode === "function") {
+              activeDrawerChartCtrl.setExitMode(normMode, p);
+            }
+          }
+        };
+        const chartCtrl = buildStockTradePlanChartSection(row, side, initialPlan, handleDrawerExitMode);
         activeDrawerChartCtrl = chartCtrl;
         drawerBodyEl.appendChild(chartCtrl.sectionEl);
 
@@ -7429,7 +7678,19 @@
             evTxt += " (" + pSign + Number(evObj.vs_peer_median_pct).toFixed(0) + "% vs peer)";
             evCls = evObj.vs_peer_median_pct <= -15 ? "mono val-green" : evObj.vs_peer_median_pct >= 25 ? "mono val-amber" : "mono";
           }
-          addDrawerKv(valGrid, "EV / Resource Unit", evTxt, evCls);
+          addDrawerKv(valGrid, "EV / Total Unit", evTxt, evCls);
+
+          if (evObj.weighted_ev_per_unit !== null && evObj.weighted_ev_per_unit !== undefined) {
+            let wEvTxt = fmtEvUnitPrice(evObj.weighted_ev_per_unit, evObj.unit_label);
+            let wEvCls = "mono";
+            if (evObj.weighted_vs_peer_median_pct !== null && evObj.weighted_vs_peer_median_pct !== undefined && (evObj.weighted_peer_count || 0) >= 2) {
+              const wSign = evObj.weighted_vs_peer_median_pct > 0 ? "+" : "";
+              wEvTxt += " (" + wSign + Number(evObj.weighted_vs_peer_median_pct).toFixed(0) + "% vs peer)";
+              wEvCls = evObj.weighted_vs_peer_median_pct <= -15 ? "mono val-green" : evObj.weighted_vs_peer_median_pct >= 25 ? "mono val-amber" : "mono";
+            }
+            addDrawerKv(valGrid, "Weighted EV / (M&I + 50% Inf)", wEvTxt, wEvCls);
+          }
+
           const resTxt = (evObj.total_resource_unit !== null && evObj.total_resource_unit !== undefined
             ? (evObj.total_resource_unit + " " + (evObj.resource_unit_type || ""))
             : "Pre-MRE") + (evObj.ev_usd_m !== null && evObj.ev_usd_m !== undefined ? (" · EV $" + Number(evObj.ev_usd_m).toFixed(1) + "M USD") : "");
@@ -7521,8 +7782,65 @@
         if (row.capex_shock_high) {
           edgeHdrBadges.appendChild(makeEl("span", "badge badge-red", "High CapEx Risk"));
         }
+        if (row.orphan_dead_money_capped) {
+          edgeHdrBadges.appendChild(makeEl("span", "badge badge-amber", "Orphan No-12m Catalyst (WATCH_ONLY)"));
+        }
+        if (row.nugget_effect) {
+          edgeHdrBadges.appendChild(makeEl("span", "pill-nugget-warn", "Nuggety Continuity"));
+        }
         edgeHdr.appendChild(edgeHdrBadges);
         edgeSec.appendChild(edgeHdr);
+
+        // Sub-block 0 (v20): Geological & Capital-Structure Audit
+        const geoBlock = makeEl("div", "edge-subblock");
+        const geoTitle = makeEl("div", "edge-subblock-title", "Geologist & Capital Structure Audit (v20)");
+        const metSt = String(row.metallurgy_status || "Untested");
+        const recPctVal = (row.recovery_pct !== null && row.recovery_pct !== undefined) ? Number(row.recovery_pct) : null;
+        const isRefract = metSt === "Refractory / Complex" || (recPctVal !== null && recPctVal < 80);
+        const isCleanMet = metSt === "Free-Milling / Clean" && (recPctVal === null || recPctVal >= 88);
+        geoTitle.appendChild(
+          makeEl("span", isRefract ? "badge badge-red" : isCleanMet ? "badge badge-green" : "badge badge-neutral", metSt)
+        );
+        geoBlock.appendChild(geoTitle);
+        const geoGrid = makeEl("div", "drawer-grid");
+        const metDisplay = metSt + (recPctVal !== null ? (" · " + recPctVal.toFixed(1) + "%") : "");
+        const metCls = isRefract ? "mono val-red" : isCleanMet ? "mono val-green" : metSt === "Moderate" ? "mono val-amber" : "mono";
+        addDrawerKv(geoGrid, "Metallurgy", metDisplay, metCls);
+
+        const nsrPct = (row.nsr_royalty_pct !== null && row.nsr_royalty_pct !== undefined) ? Number(row.nsr_royalty_pct) : null;
+        const encParts = [];
+        if (nsrPct !== null) encParts.push(nsrPct.toFixed(nsrPct % 1 === 0 ? 1 : 2) + "% NSR" + (row.nsr_buyback ? " (Buyback)" : ""));
+        if (row.has_stream) encParts.push("Stream");
+        if (row.toxic_debt_flag) encParts.push("Toxic / Conv. Debt");
+        const hasEncWarn = Boolean(row.toxic_debt_flag || row.has_stream || (nsrPct !== null && nsrPct > 2.5 && !row.nsr_buyback));
+        const royTxt = encParts.length ? encParts.join(" · ") : "Clean / No Heavy NSR or Toxic Debt";
+        const royCls = row.toxic_debt_flag ? "mono val-red" : hasEncWarn ? "mono val-amber" : "mono val-green";
+        addDrawerKv(geoGrid, "Royalties / Debt", royTxt, royCls);
+
+        const capRatio = (row.capex_to_mcap !== null && row.capex_to_mcap !== undefined) ? Number(row.capex_to_mcap) : null;
+        const capM = (row.initial_capex_cad !== null && row.initial_capex_cad !== undefined) ? (Number(row.initial_capex_cad) / 1e6) : null;
+        const capTxt = capRatio !== null
+          ? (capRatio.toFixed(1) + "x" + (capM !== null ? (" (C$" + Math.round(capM).toLocaleString() + "M)") : "") + (row.unfinanceable_capex_warning ? " · Unfinanceable Risk" : ""))
+          : "Pre-Study / N/A";
+        const capCls = row.unfinanceable_capex_warning ? "mono val-red" : (capRatio !== null && capRatio <= 3.0 ? "mono val-green" : "mono");
+        addDrawerKv(geoGrid, "Capex / MCap", capTxt, capCls);
+
+        let wEvSummary = "N/A";
+        let wEvSummaryCls = "mono";
+        if (evObj && evObj.weighted_ev_per_unit !== null && evObj.weighted_ev_per_unit !== undefined) {
+          wEvSummary = fmtEvUnitPrice(evObj.weighted_ev_per_unit, evObj.unit_label) + " (M&I+50% Inf)";
+          if (evObj.ev_per_unit !== null && evObj.ev_per_unit !== undefined) {
+            wEvSummary += " · Total " + fmtEvUnitPrice(evObj.ev_per_unit, evObj.unit_label);
+          }
+          if (evObj.weighted_vs_peer_median_pct !== null && evObj.weighted_vs_peer_median_pct !== undefined) {
+            wEvSummaryCls = evObj.weighted_vs_peer_median_pct <= -15 ? "mono val-green" : evObj.weighted_vs_peer_median_pct >= 25 ? "mono val-amber" : "mono";
+          }
+        } else if (evObj && evObj.ev_per_unit !== null && evObj.ev_per_unit !== undefined) {
+          wEvSummary = "Total " + fmtEvUnitPrice(evObj.ev_per_unit, evObj.unit_label) + " (No M&I split)";
+        }
+        addDrawerKv(geoGrid, "Weighted EV/Unit", wEvSummary, wEvSummaryCls);
+        geoBlock.appendChild(geoGrid);
+        edgeSec.appendChild(geoBlock);
 
         // Sub-block A: M&A Takeout Radar
         const maBlock = makeEl("div", "edge-subblock");
@@ -7800,6 +8118,16 @@
                 }
                 fMetaRow.appendChild(wbBadge);
               }
+              if (cat.smear_warning) {
+                const smPill = makeEl("span", "pill-smear-warn", "Uncapped Smear");
+                if (cat.smear_detail) smPill.title = cat.smear_detail;
+                fMetaRow.appendChild(smPill);
+              }
+              if (cat.nugget_effect) {
+                const ngPill = makeEl("span", "pill-nugget-warn", "Nuggety Continuity");
+                ngPill.title = "Coarse / visible gold nugget effect system — continuity caution";
+                fMetaRow.appendChild(ngPill);
+              }
               fItem.appendChild(fMetaRow);
             }
             if (cat.summary) fItem.appendChild(makeEl("p", "drawer-text-box", cat.summary));
@@ -7809,14 +8137,19 @@
         drawerBodyEl.appendChild(relSec);
 
         // 7. Interactive Position-Size Calculator (live-synced to SL/TP chart)
-        drawerBodyEl.appendChild(
-          buildPositionSizerSection(row, side, (nextPlan) => {
+        sizerCtrl = buildPositionSizerSection(
+          row,
+          side,
+          drawerExitMode,
+          (nextPlan) => {
             if (activeDrawerStock) activeDrawerStock.tradePlan = nextPlan;
             if (activeDrawerChartCtrl && typeof activeDrawerChartCtrl.updateLevels === "function") {
               activeDrawerChartCtrl.updateLevels(nextPlan);
             }
-          })
+          },
+          handleDrawerExitMode
         );
+        drawerBodyEl.appendChild(sizerCtrl.sectionEl);
 
         drawerEl.classList.add("open");
         drawerBackdrop.classList.add("open");
@@ -7825,16 +8158,34 @@
         drawerCloseBtn.focus({ preventScroll: true });
       }
 
-      function buildPositionSizerSection(row, side, onTradePlanChange) {
+      function buildPositionSizerSection(row, side, initialExitMode, onTradePlanChange, onExitModeChange) {
+        const isShort = side === "short" || row.side === "short";
+        let currentExitMode = isShort ? "swing" : ((initialExitMode === "house_money" || initialExitMode === "swing") ? initialExitMode : defaultExitModeForRow(row, side));
         const sec = makeEl("section", "drawer-section");
         const hdr = makeEl("h3", "drawer-section-title", "Position Sizer");
-        hdr.appendChild(
+        const hdrCtrl = makeEl("div", "chart-hdr-controls");
+        let sizerSwingBtn = null;
+        let sizerHmBtn = null;
+        if (!isShort) {
+          const exToggle = makeEl("div", "exit-mode-toggle");
+          exToggle.setAttribute("role", "group");
+          exToggle.setAttribute("aria-label", "Sizer Exit Mode");
+          sizerSwingBtn = makeEl("button", "exit-mode-btn", "Swing (1.5R / 3R)");
+          sizerSwingBtn.type = "button";
+          sizerHmBtn = makeEl("button", "exit-mode-btn", "House Money (2R + 50 SMA)");
+          sizerHmBtn.type = "button";
+          exToggle.appendChild(sizerSwingBtn);
+          exToggle.appendChild(sizerHmBtn);
+          hdrCtrl.appendChild(exToggle);
+        }
+        hdrCtrl.appendChild(
           makeEl(
             "span",
-            side === "short" ? "badge badge-red" : "badge badge-green",
-            side === "short" ? "Short Sizing" : "Long Sizing"
+            isShort ? "badge badge-red" : "badge badge-green",
+            isShort ? "Short Sizing" : "Long Sizing"
           )
         );
+        hdr.appendChild(hdrCtrl);
         sec.appendChild(hdr);
 
         let savedAccount = 100000;
@@ -7855,7 +8206,7 @@
           return n < 1 ? n.toFixed(3) : n.toFixed(2);
         };
 
-        const defaultPlan = resolveTradePlan(row, side);
+        const defaultPlan = resolveTradePlan(row, side, currentExitMode);
         const entryNum = defaultPlan
           ? defaultPlan.entry
           : ((row.last_close !== null && row.last_close !== undefined && Number.isFinite(Number(row.last_close))) ? Number(row.last_close) : null);
@@ -7903,18 +8254,25 @@
         const outGrid = makeEl("div", "drawer-grid");
         const makeOutKv = (labelText) => {
           const kv = makeEl("div", "drawer-kv");
-          kv.appendChild(makeEl("span", "drawer-k", labelText));
+          const lblEl = makeEl("span", "drawer-k", labelText);
+          kv.appendChild(lblEl);
           const valEl = makeEl("span", "drawer-v mono", "—");
           kv.appendChild(valEl);
           outGrid.appendChild(kv);
-          return valEl;
+          return { valEl, lblEl };
         };
-        const outRiskEl = makeOutKv("Dollar Risk");
-        const outSizeEl = makeOutKv("Position Size");
-        const outAcctPctEl = makeOutKv("% of Account");
-        const outStopPctEl = makeOutKv("Stop Distance");
-        const outTarget15El = makeOutKv("TP1 (1.5R)");
-        const outTarget30El = makeOutKv("TP2 (3.0R)");
+        const outRisk = makeOutKv("Dollar Risk");
+        const outSize = makeOutKv("Position Size");
+        const outAcctPct = makeOutKv("% of Account");
+        const outStopPct = makeOutKv("Stop Distance");
+        const outTarget15 = makeOutKv("TP1 (1.5R)");
+        const outTarget30 = makeOutKv("TP2 (3.0R)");
+        const outRiskEl = outRisk.valEl;
+        const outSizeEl = outSize.valEl;
+        const outAcctPctEl = outAcctPct.valEl;
+        const outStopPctEl = outStopPct.valEl;
+        const outTarget15El = outTarget15.valEl;
+        const outTarget30El = outTarget30.valEl;
         const outDaysExitKv = makeEl("div", "drawer-kv");
         outDaysExitKv.appendChild(makeEl("span", "drawer-k", "Days to Exit (10% ADTV)"));
         const outDaysExitEl = makeEl("span", "drawer-v mono", "—");
@@ -7988,8 +8346,11 @@
           const actualDollarRisk = shares * riskPerShare;
           const acctPct = (posValue / acct) * 100.0;
           const stopPct = ((stop - entry) / entry) * 100.0;
-          const tp1 = side === "short" ? Math.max(0.0001, entry - 1.5 * riskPerShare) : (entry + 1.5 * riskPerShare);
-          const tp2 = side === "short" ? Math.max(0.0001, entry - 3.0 * riskPerShare) : (entry + 3.0 * riskPerShare);
+          const isHm = !isShort && currentExitMode === "house_money";
+          const tp1 = isShort
+            ? Math.max(0.0001, entry - 1.5 * riskPerShare)
+            : (isHm ? Math.min(entry + 2.0 * riskPerShare, entry * 2.0) : (entry + 1.5 * riskPerShare));
+          const tp2 = isHm ? null : (isShort ? Math.max(0.0001, entry - 3.0 * riskPerShare) : (entry + 3.0 * riskPerShare));
 
           if (wasCapped) {
             posCapNoteEl.textContent = "Capped at " + maxAllocPct.toFixed(maxAllocPct % 1 === 0 ? 0 : 1) + "% max allocation (gap risk) — reduced from " + rawShares.toLocaleString() + " to " + shares.toLocaleString() + " sh.";
@@ -8006,18 +8367,32 @@
           outAcctPctEl.className = (wasCapped || acctPct > maxAllocPct) ? "drawer-v mono val-amber" : "drawer-v mono";
           outStopPctEl.textContent = (stopPct >= 0 ? "+" : "") + stopPct.toFixed(2) + "%";
           outStopPctEl.className = "drawer-v mono val-red";
-          outTarget15El.textContent = fmtTarget(tp1);
-          outTarget15El.className = "drawer-v mono val-amber";
-          outTarget30El.textContent = fmtTarget(tp2);
-          outTarget30El.className = "drawer-v mono val-green";
+          if (isHm) {
+            const trimProfit = Math.floor(shares * 0.5) * (tp1 - entry);
+            outTarget15.lblEl.textContent = "House Money Trim 50% (2.0R)";
+            outTarget15El.textContent = fmtTarget(tp1) + " (+" + fmtCad(trimProfit) + ")";
+            outTarget15El.className = "drawer-v mono val-green";
+            outTarget30.lblEl.textContent = "Runner 50% Exit";
+            outTarget30El.textContent = "50 SMA Trail (No 3R Cap · BE Stop)";
+            outTarget30El.className = "drawer-v mono val-blue";
+          } else {
+            outTarget15.lblEl.textContent = "TP1 (1.5R)";
+            outTarget15El.textContent = fmtTarget(tp1);
+            outTarget15El.className = "drawer-v mono val-amber";
+            outTarget30.lblEl.textContent = "TP2 (3.0R)";
+            outTarget30El.textContent = fmtTarget(tp2);
+            outTarget30El.className = "drawer-v mono val-green";
+          }
 
           if (typeof onTradePlanChange === "function") {
             onTradePlanChange({
-              side: side === "short" ? "short" : "long",
+              side: isShort ? "short" : "long",
+              exit_mode: currentExitMode,
               entry,
               stop_loss: stop,
               tp1,
               tp2,
+              runner_label: isHm ? "50 SMA Trail (No 3R Cap)" : "TP2 (3.0R)",
               stop_pct: stopPct,
               risk_per_share: riskPerShare,
             });
@@ -8042,11 +8417,47 @@
           }
         };
 
+        const syncSizerExitBtns = (mode) => {
+          currentExitMode = isShort ? "swing" : (mode === "house_money" ? "house_money" : "swing");
+          if (sizerSwingBtn && sizerHmBtn) {
+            const isHm = currentExitMode === "house_money";
+            sizerSwingBtn.classList.toggle("active", !isHm);
+            sizerHmBtn.classList.toggle("active", isHm);
+            sizerSwingBtn.setAttribute("aria-pressed", String(!isHm));
+            sizerHmBtn.setAttribute("aria-pressed", String(isHm));
+          }
+        };
+        if (sizerSwingBtn && sizerHmBtn) {
+          sizerSwingBtn.addEventListener("click", () => {
+            if (typeof onExitModeChange === "function") {
+              onExitModeChange("swing");
+            } else {
+              syncSizerExitBtns("swing");
+              recalc();
+            }
+          });
+          sizerHmBtn.addEventListener("click", () => {
+            if (typeof onExitModeChange === "function") {
+              onExitModeChange("house_money");
+            } else {
+              syncSizerExitBtns("house_money");
+              recalc();
+            }
+          });
+        }
+        syncSizerExitBtns(currentExitMode);
+
         [acctInput, riskInput, maxAllocInput, entryInput, stopInput].forEach((inp) => {
           inp.addEventListener("input", recalc);
         });
         recalc();
-        return sec;
+        return {
+          sectionEl: sec,
+          setExitMode: (nextMode) => {
+            syncSizerExitBtns(nextMode);
+            recalc();
+          },
+        };
       }
 
       drawerCloseBtn.addEventListener("click", closeTickerDrawer);
@@ -10808,6 +11219,16 @@
             }
             meta.appendChild(wbBadge);
           }
+          if (cat.smear_warning) {
+            const smPill = makeEl("span", "pill-smear-warn", "Uncapped Smear");
+            if (cat.smear_detail) smPill.title = cat.smear_detail;
+            meta.appendChild(smPill);
+          }
+          if (cat.nugget_effect) {
+            const ngPill = makeEl("span", "pill-nugget-warn", "Nuggety Continuity");
+            ngPill.title = "Coarse / visible gold nugget effect system — continuity caution";
+            meta.appendChild(ngPill);
+          }
           (cat.tickers || []).forEach((t) => {
             const bare = normalizeBareTicker(t);
             const inL = bare && longBareTickers.has(bare);
@@ -11422,6 +11843,7 @@
         const hdrEl = document.getElementById("backtest-header");
         const selEl = document.getElementById("bt-setup-selector");
         const kpiEl = document.getElementById("bt-lab-kpis");
+        const compEl = document.getElementById("bt-exit-comp");
         const survEl = document.getElementById("bt-survivorship-note");
         const gridEl = document.getElementById("backtest-grid");
         if (!hdrEl || !gridEl) return;
@@ -11432,6 +11854,7 @@
         gridEl.innerHTML = "";
         if (selEl) selEl.innerHTML = "";
         if (kpiEl) kpiEl.innerHTML = "";
+        if (compEl) compEl.innerHTML = "";
         if (survEl) survEl.innerHTML = "";
 
         const availableKeys = BT_ORDERED_KEYS.filter((k) => Boolean(btSignals[k]));
@@ -11525,6 +11948,42 @@
             qKelly > 0 ? "val-green" : "val-red",
             "Sharpe: " + Number(activeObj.sharpe_ratio || 0).toFixed(2) + " · n=" + (activeObj.n || 0) + (activeObj.low_sample_warning ? " (Low <30)" : "")
           );
+        }
+
+        if (compEl) {
+          const comp = edgeStats && edgeStats.exit_mode_comparison;
+          if (comp && (comp.breakout_longs || comp.all_long_setups)) {
+            compEl.classList.remove("hidden");
+            ["breakout_longs", "all_long_setups"].forEach((blkKey) => {
+              const blk = comp[blkKey];
+              if (!blk) return;
+              const cCard = makeEl("div", "bt-exit-comp-card");
+              const cHead = makeEl("div", "bt-exit-comp-head");
+              cHead.appendChild(makeEl("span", "", blk.label || blkKey));
+              cHead.appendChild(makeEl("span", "badge badge-blue", "v20 Runner Test"));
+              cCard.appendChild(cHead);
+              [
+                { k: "swing_3r_cap", lbl: "Swing (1.5R / 3R Cap)" },
+                { k: "house_money_50sma_trail", lbl: "House Money (2R + 50 SMA Trail)" },
+              ].forEach((mDef) => {
+                const m = blk[mDef.k] || {};
+                const rowDiv = makeEl("div", "bt-exit-comp-row");
+                rowDiv.appendChild(makeEl("span", "", mDef.lbl));
+                const npfTxt = (m.net_pf !== null && m.net_pf !== undefined) ? Number(m.net_pf).toFixed(2) : "n/a";
+                const expVal = Number(m.net_expectancy_r || 0);
+                const statSpan = makeEl(
+                  "span",
+                  expVal > 0 ? "mono val-green" : "mono val-amber",
+                  "PF " + npfTxt + " · " + (expVal >= 0 ? "+" : "") + expVal.toFixed(3) + "R · Win " + Number(m.win_rate_pct || 0).toFixed(1) + "% · Hold " + Number(m.avg_hold_days || 0).toFixed(0) + "d · Max " + Number(m.max_single_trade_r || 0).toFixed(1) + "R"
+                );
+                rowDiv.appendChild(statSpan);
+                cCard.appendChild(rowDiv);
+              });
+              compEl.appendChild(cCard);
+            });
+          } else {
+            compEl.classList.add("hidden");
+          }
         }
 
         if (survEl) {

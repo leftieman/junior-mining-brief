@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T20:16:22-05:00",
-  "version": "v19",
+  "generated_at": "2026-12-15T20:40:29-05:00",
+  "version": "v20",
   "survivorship_note": "Survivorship & Methodology Guardrail: 3-year backtest runs on active 2026 watchlist tickers (excluding delisted or bankrupt juniors). Judge robustness primarily on Excess Return vs. Benchmark and Ex-Top-3 Profit Factor.",
   "config": {
     "history_period": "3y",
@@ -9,8 +9,10 @@
     "cooldown_trading_days": 15,
     "max_hold_days": 60,
     "initial_stop": "2.0 * ATR(14), capped at 15% risk",
-    "partial_take_profit": "50% at 1.5R -> SL moved to Break-Even (0R)",
-    "runner_exit": "Remaining 50% at 3.0R, 20 SMA Close cross, or Day 60",
+    "partial_take_profit": "Swing: 50% at 1.5R -> BE | House Money: 50% at 2.0R (+100% cap) -> BE",
+    "runner_exit": "Swing: 3.0R / 20 SMA Close / Day 60 | House Money: 50 SMA Close Trail / Day 120",
+    "house_money_trim_r": 2.0,
+    "house_money_max_hold_days": 120,
     "slippage_tiers_cad": ">=500K: 25bps | 100K-500K: 75bps | <100K: 150bps per side",
     "short_liquidity_gate_cad": 500000,
     "short_borrow_tiers_pct": "3% Liquid TSX/Dual | 12% DTC >=5d | 25% HTB",
@@ -45,6 +47,67 @@
     "excess_return_vs_benchmark_pct": 27.48
   },
   "gap_slippage_events": 52,
+  "exit_mode_comparison": {
+    "primary_setup": "vol_breakout_50sma",
+    "breakout_longs": {
+      "label": "Breakout Longs (RelVol >= 2x + > 50 SMA)",
+      "swing_3r_cap": {
+        "n": 161,
+        "win_rate_pct": 46.0,
+        "net_pf": 1.09,
+        "gross_pf": 1.35,
+        "ex_top3_net_pf": 1.01,
+        "net_expectancy_r": 0.052,
+        "avg_hold_days": 14.9,
+        "total_strategy_return_pct": 7.1,
+        "excess_return_vs_benchmark_pct": -53.34,
+        "gap_slippage_events": 8,
+        "max_single_trade_r": 2.95
+      },
+      "house_money_50sma_trail": {
+        "n": 161,
+        "win_rate_pct": 46.6,
+        "net_pf": 1.63,
+        "gross_pf": 1.97,
+        "ex_top3_net_pf": 1.39,
+        "net_expectancy_r": 0.385,
+        "avg_hold_days": 29.1,
+        "total_strategy_return_pct": 79.9,
+        "excess_return_vs_benchmark_pct": 19.46,
+        "gap_slippage_events": 9,
+        "max_single_trade_r": 8.97
+      }
+    },
+    "all_long_setups": {
+      "label": "All Long Setups Combined",
+      "swing_3r_cap": {
+        "n": 694,
+        "win_rate_pct": 47.0,
+        "net_pf": 1.21,
+        "gross_pf": 1.45,
+        "ex_top3_net_pf": 1.19,
+        "net_expectancy_r": 0.116,
+        "avg_hold_days": 16.2,
+        "total_strategy_return_pct": 110.5,
+        "excess_return_vs_benchmark_pct": 47.46,
+        "gap_slippage_events": 52,
+        "max_single_trade_r": 2.95
+      },
+      "house_money_50sma_trail": {
+        "n": 694,
+        "win_rate_pct": 42.9,
+        "net_pf": 1.4,
+        "gross_pf": 1.64,
+        "ex_top3_net_pf": 1.33,
+        "net_expectancy_r": 0.242,
+        "avg_hold_days": 27.7,
+        "total_strategy_return_pct": 378.32,
+        "excess_return_vs_benchmark_pct": 315.28,
+        "gap_slippage_events": 54,
+        "max_single_trade_r": 11.8
+      }
+    }
+  },
   "combined": {
     "key": "combined",
     "label": "Combined Portfolio (All 5 Setups, 1% Risk / Trade)",
@@ -115,9 +178,9 @@
         "payoff_ratio": 1.36
       }
     },
-    "mc_dd95": 33.43,
-    "mc_p5_return": 13.05,
-    "mc_median_return": 92.17,
+    "mc_dd95": 34.14,
+    "mc_p5_return": 5.59,
+    "mc_median_return": 89.51,
     "quarter_kelly_risk_pct": 1.75,
     "exit_reason_counts": {
       "SL Hit": 349,
@@ -3072,7 +3135,20 @@
       "avg_ret_20d_pct": 2.63,
       "median_ret_20d_pct": 4.69,
       "profit_factor_20d": 1.53,
-      "avg_max_dd_20d_pct": -13.94
+      "avg_max_dd_20d_pct": -13.94,
+      "house_money": {
+        "n": 151,
+        "win_rate_pct": 47.0,
+        "net_pf": 1.73,
+        "gross_pf": 2.05,
+        "ex_top3_net_pf": 1.39,
+        "net_expectancy_r": 0.435,
+        "avg_hold_days": 31.2,
+        "total_strategy_return_pct": 86.4,
+        "excess_return_vs_benchmark_pct": 24.28,
+        "gap_slippage_events": 13,
+        "max_single_trade_r": 11.8
+      }
     },
     "rsi_oversold_headwind": {
       "key": "rsi_oversold_headwind",
@@ -3144,9 +3220,9 @@
           "payoff_ratio": 1.22
         }
       },
-      "mc_dd95": 30.65,
-      "mc_p5_return": -12.56,
-      "mc_median_return": 29.12,
+      "mc_dd95": 29.88,
+      "mc_p5_return": -11.57,
+      "mc_median_return": 28.24,
       "quarter_kelly_risk_pct": 1.46,
       "exit_reason_counts": {
         "SL Hit": 166,
@@ -4277,7 +4353,20 @@
       "avg_ret_20d_pct": 1.39,
       "median_ret_20d_pct": 0.0,
       "profit_factor_20d": 1.15,
-      "avg_max_dd_20d_pct": -49.32
+      "avg_max_dd_20d_pct": -49.32,
+      "house_money": {
+        "n": 326,
+        "win_rate_pct": 40.2,
+        "net_pf": 1.22,
+        "gross_pf": 1.39,
+        "ex_top3_net_pf": 1.13,
+        "net_expectancy_r": 0.14,
+        "avg_hold_days": 27.4,
+        "total_strategy_return_pct": 51.24,
+        "excess_return_vs_benchmark_pct": -11.8,
+        "gap_slippage_events": 28,
+        "max_single_trade_r": 6.51
+      }
     },
     "vol_breakout_50sma": {
       "key": "vol_breakout_50sma",
@@ -4349,9 +4438,9 @@
           "payoff_ratio": 2.65
         }
       },
-      "mc_dd95": 27.9,
-      "mc_p5_return": -19.99,
-      "mc_median_return": 6.36,
+      "mc_dd95": 28.11,
+      "mc_p5_return": -18.3,
+      "mc_median_return": 8.2,
       "quarter_kelly_risk_pct": 0.95,
       "exit_reason_counts": {
         "SL Hit": 86,
@@ -5206,7 +5295,20 @@
       "avg_ret_20d_pct": 0.1,
       "median_ret_20d_pct": 3.56,
       "profit_factor_20d": 1.09,
-      "avg_max_dd_20d_pct": -16.89
+      "avg_max_dd_20d_pct": -16.89,
+      "house_money": {
+        "n": 161,
+        "win_rate_pct": 46.6,
+        "net_pf": 1.63,
+        "gross_pf": 1.97,
+        "ex_top3_net_pf": 1.39,
+        "net_expectancy_r": 0.385,
+        "avg_hold_days": 29.1,
+        "total_strategy_return_pct": 79.9,
+        "excess_return_vs_benchmark_pct": 19.46,
+        "gap_slippage_events": 9,
+        "max_single_trade_r": 8.97
+      }
     },
     "tax_loss_seasonality": {
       "key": "tax_loss_seasonality",
@@ -5278,9 +5380,9 @@
           "payoff_ratio": null
         }
       },
-      "mc_dd95": 13.58,
-      "mc_p5_return": -10.25,
-      "mc_median_return": 2.5,
+      "mc_dd95": 12.92,
+      "mc_p5_return": -9.19,
+      "mc_median_return": 2.47,
       "quarter_kelly_risk_pct": 1.25,
       "exit_reason_counts": {
         "SL Hit": 14,
@@ -5432,7 +5534,20 @@
       "avg_ret_20d_pct": 0.81,
       "median_ret_20d_pct": 0.83,
       "profit_factor_20d": 1.15,
-      "avg_max_dd_20d_pct": -11.11
+      "avg_max_dd_20d_pct": -11.11,
+      "house_money": {
+        "n": 56,
+        "win_rate_pct": 37.5,
+        "net_pf": 0.76,
+        "gross_pf": 0.99,
+        "ex_top3_net_pf": 0.49,
+        "net_expectancy_r": -0.1,
+        "avg_hold_days": 16.1,
+        "total_strategy_return_pct": -5.69,
+        "excess_return_vs_benchmark_pct": -41.09,
+        "gap_slippage_events": 4,
+        "max_single_trade_r": 2.58
+      }
     },
     "short_overbought_headwind": {
       "key": "short_overbought_headwind",
@@ -5504,9 +5619,9 @@
           "payoff_ratio": 0.0
         }
       },
-      "mc_dd95": 16.3,
-      "mc_p5_return": -16.15,
-      "mc_median_return": -10.12,
+      "mc_dd95": 16.09,
+      "mc_p5_return": -15.9,
+      "mc_median_return": -9.73,
       "quarter_kelly_risk_pct": 0.0,
       "exit_reason_counts": {
         "SL Hit": 15,

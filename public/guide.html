@@ -646,6 +646,7 @@
         <li><a href="#edge-glossary" class="toc-link"><span class="toc-num">03</span><span>Junior Mining Edge &amp; Glossary</span></a></li>
         <li><a href="#execution-risk" class="toc-link"><span class="toc-num">04</span><span>Execution, Sizing &amp; Risk</span></a></li>
         <li><a href="#backtest-lab" class="toc-link"><span class="toc-num">05</span><span>Reading the Quant Backtest Lab</span></a></li>
+        <li><a href="#veteran-rules-v20" class="toc-link"><span class="toc-num">06</span><span>Geologist &amp; Speculator Rules (v20)</span></a></li>
       </ul>
       <p class="toc-sub">
         Theme preference (<span class="mono">jmb_theme</span>) stays synced automatically with the main dashboard. Last built 2026-12-15.
@@ -985,6 +986,52 @@
           <article class="card" data-searchable>
             <h3>Monte Carlo DD95 &amp; Quarter-Kelly</h3>
             <p>Runs <strong>1,000 random bootstrap resamples</strong> of trade sequences at 1% risk per trade. <strong>MC DD95</strong> is the 95th-percentile worst drawdown you should prepare for psychologically. <strong>Quarter-Kelly Risk %</strong> gives a conservative risk-per-trade ceiling.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 6: VETERAN GEOLOGIST & SPECULATOR RULES (v20) -->
+      <section id="veteran-rules-v20" class="guide-section" data-section>
+        <div class="section-head">
+          <h2>6. Veteran Geologist &amp; Speculator Rules (v20)</h2>
+          <span class="section-kicker">Metallurgy, Capital Encumbrance &amp; Power-Law Exits</span>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card" data-searchable>
+            <h3>1. Metallurgy &amp; Recovery Gate <span class="pill pill-red">-12 pts / Cap &le; 65</span></h3>
+            <p>Assesses latest NI 43-101 recovery flowsheets into <strong>Free-Milling / Clean</strong> (&ge;88&ndash;90% standard CIL/gravity/flotation), <strong>Moderate</strong> (80&ndash;87%), <strong>Refractory / Complex</strong> (&lt;80% conventional recovery, preg-robbing carbon, high arsenic, or requiring POX/autoclave/roasting), or <strong>Untested</strong>.</p>
+            <div class="example-box"><strong>Rule:</strong> Refractory / &lt;80% recovery projects lose <strong>-12 Alpha pts</strong> and cap at <strong>&le; 65</strong> unless backed by a Tier-1 major on a high-grade deposit.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>2. Drill &ldquo;Smearing&rdquo; &amp; Nuggety Gold Audit <span class="pill pill-amber">Filings Feed</span></h3>
+            <p>Prevents headline dilution traps on assay releases. Whenever an intercept contains an <em>&ldquo;including&rdquo;</em> sub-interval accounting for <strong>&gt; 60%</strong> of total headline gram-meters, it flags <span class="pill pill-amber">Uncapped Smear</span>. Coarse/visible-gold quartz systems flag <span class="pill pill-amber">Nuggety Continuity</span>.</p>
+            <div class="example-box"><strong>Check:</strong> A 20m @ 5.0 g/t headline (100 g&middot;m) inflated by 0.5m @ 180 g/t (90 g&middot;m = 90%) signals extreme grade variance.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>3. Weighted EV/Unit &amp; Capex-to-MCap <span class="pill pill-red">-8 pts &gt; 5.0x</span></h3>
+            <p>Computes <strong>Risk-Weighted EV/Unit</strong> as <span class="mono">EV / (M&amp;I + 0.5 &times; Inferred)</span> alongside total EV/oz so Inferred-heavy promoters don&rsquo;t look artificially cheap. Evaluates <span class="mono">Capex / MCap</span> on developers with PEA/PFS/FS initial CapEx.</p>
+            <div class="example-box"><strong>Gate:</strong> If <span class="mono">Capex / MCap &gt; 5.0x</span> AND Takeout Score &lt; 70, the engine flags <em>Unfinanceable CapEx Risk</em> (<strong>-8 pts</strong>).</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>4. Royalties, Streams &amp; Toxic Debt <span class="pill pill-red">-8 to -18 pts</span></h3>
+            <p>Tracks project-level margin encumberers before equity holders ever see free cash flow: uncapped <strong>NSR &gt; 2.5%</strong> without a buyback or a <strong>Metal Stream</strong> deducts <strong>-8 pts</strong>; convertible debentures or death-spiral financing flag <strong>Toxic Debt</strong> (<strong>-10 pts</strong>).</p>
+            <div class="example-box"><strong>Inspect:</strong> Check the <em>Royalties / Debt</em> row inside every ticker&rsquo;s Slide-Over Drawer before sizing up.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>5. Orphan Period 12m Catalyst Gate <span class="pill pill-amber">WATCH_ONLY Cap</span></h3>
+            <p>Developers languishing in the post-discovery, pre-construction <strong>Orphan Period</strong> often drift sideways for years without a concrete binary trigger (final permit, construction FID, PFS/FS delivery, or active M&amp;A process within 6&ndash;12 months).</p>
+            <div class="example-box"><strong>Guardrail:</strong> Orphan Period names with no 12m catalyst cap Valuation at <strong>12 pts</strong> and cap Trade Status at <strong>WATCH_ONLY</strong>.</div>
+          </article>
+
+          <article class="card" data-searchable>
+            <h3>6. &ldquo;House Money&rdquo; Power-Law Runner <span class="pill pill-green">2R Trim + 50 SMA</span></h3>
+            <p>Junior mining winners follow right-skewed power laws. For <strong>Discovery, M&amp;A &amp; Breakout Longs</strong>, House Money Mode trims 50% at <strong>+2.0R</strong> (capped at +100%), moves SL to Break Even (0R), removes the 3.0R ceiling, and trails the remaining 50% strictly on daily closes below the <strong>50 SMA</strong> (up to 120d).</p>
+            <div class="example-box"><strong>Compare:</strong> Flip the exit toggle inside any Long Slide-Over Drawer or view 3-year stats in the Backtest Lab.</div>
           </article>
         </div>
       </section>
