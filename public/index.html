@@ -4292,6 +4292,7 @@
     body.view-simple .alert-hist-edge,
     body.view-simple #bt-setup-selector,
     body.view-simple #bt-equity-chart-wrap,
+    body.view-simple #bt-overfit-strip,
     body.view-simple #backtest-grid,
     body.view-simple #bt-validation-grid,
     body.view-simple #bt-trade-tape-section {
@@ -4821,6 +4822,371 @@
         font-size: 0.63rem;
       }
     }
+
+    /* v21 Truth & Discipline: Provenance Bar, Human DD Gate, Trade Journal & Overfit Strip */
+    .provenance-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(9, 13, 22, 0.56);
+      border: 1px solid var(--border);
+    }
+
+    .provenance-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .provenance-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .provenance-meta.is-stale {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .provenance-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      transition: background-color 140ms var(--ease-snappy), color 140ms var(--ease-snappy);
+    }
+
+    .provenance-link:hover {
+      color: var(--text-bright);
+      background: rgba(56, 189, 248, 0.20);
+    }
+
+    .dd-gate-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid var(--border-strong);
+      margin: 2px 0;
+    }
+
+    .dd-gate-box.is-cleared {
+      border-color: var(--green-border);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .dd-gate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dd-gate-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .dd-gate-status {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .dd-gate-status.is-cleared {
+      color: var(--green);
+    }
+
+    .dd-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .dd-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dd-check-input {
+      accent-color: var(--green);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dd-size-locked {
+      color: var(--text-muted) !important;
+      opacity: 0.62;
+    }
+
+    .dd-size-unlocked {
+      color: var(--green) !important;
+      font-weight: 700;
+    }
+
+    .book-tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .book-tab-btn {
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 140ms var(--ease-snappy);
+    }
+
+    .book-tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .book-tab-btn.active {
+      background: var(--bg-chrome-active);
+      color: var(--text-bright);
+      border-color: var(--border-strong);
+    }
+
+    .journal-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .journal-kpi-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .journal-kpi-card {
+      background: rgba(9, 13, 22, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .journal-form-card {
+      background: rgba(9, 13, 22, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .journal-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .journal-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .journal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .journal-field.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .journal-field label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .journal-input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .journal-input:focus {
+      border-color: var(--accent);
+    }
+
+    .journal-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(9, 13, 22, 0.45);
+    }
+
+    .journal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+
+    .journal-table th,
+    .journal-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .journal-table th {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .journal-table td.num,
+    .journal-table th.num {
+      text-align: right;
+    }
+
+    .bt-overfit-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .bt-overfit-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bt-overfit-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      box-shadow: var(--surface-machined);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bt-overfit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bt-overfit-delta {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bt-overfit-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bt-overfit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.05);
+      font-size: 0.72rem;
+    }
+
+    .bt-shift-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    @media (max-width: 560px) {
+      .bt-shift-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bt-shift-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+
+    .bt-shift-pill.is-pass {
+      border-color: var(--green-border);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .bt-shift-pill.is-fail {
+      border-color: rgba(244, 63, 94, 0.42);
+      background: rgba(244, 63, 94, 0.07);
+    }
   </style>
 </head>
 <body>
@@ -4888,7 +5254,7 @@
       </div>
       <div class="meta-pills">
         <span class="meta-pill">Report Date: <strong id="report-date"></strong></span>
-        <span class="meta-pill">Last Updated: <strong id="last-updated"></strong><span id="freshness-badge" class="freshness-badge" title="Build v16"><span class="freshness-dot" aria-hidden="true"></span><span id="freshness-label">--</span></span></span>
+        <span class="meta-pill">Last Updated: <strong id="last-updated"></strong><span id="freshness-badge" class="freshness-badge" title="Build v21"><span class="freshness-dot" aria-hidden="true"></span><span id="freshness-label">--</span></span></span>
         <span class="meta-pill">Watchlist: <strong id="symbol-count"></strong></span>
         <span class="meta-pill">Vol Spikes (&ge;2x): <strong id="spike-pill-count"></strong></span>
       </div>
@@ -4999,7 +5365,7 @@
         <div class="search-row">
           <input id="search-input" class="search-input" type="search" placeholder="Search ticker, commodity, metal confluence, jurisdiction, or catalyst..." aria-label="Search junior watchlist" />
           <div class="search-actions">
-            <button type="button" id="long-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Tradeable (0)</button>
+            <button type="button" id="long-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Ready for DD (0)</button>
             <button type="button" id="high-conviction-toggle" class="filter-btn conviction-btn" aria-pressed="false">High-Conviction Only (Strong Metal Tailwind)</button>
             <button type="button" id="tax-loss-sniper-toggle" class="filter-btn sniper-filter-btn adv-filter-ctrl" aria-pressed="false">Tax-Loss Sniper (0)</button>
             <button type="button" id="ma-targets-toggle" class="filter-btn ma-filter-btn adv-filter-ctrl" aria-pressed="false">M&amp;A Targets (0)</button>
@@ -5130,7 +5496,7 @@
           <div class="search-row">
             <input id="short-search-input" class="search-input" type="search" placeholder="Search short ticker, commodity, metal confluence, dilution risk, or CIRO / squeeze note..." aria-label="Search short watchlist" />
             <div class="search-actions">
-              <button type="button" id="short-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Tradeable (0)</button>
+              <button type="button" id="short-tradeable-toggle" class="filter-btn tradeable-filter-btn" aria-pressed="false">3/3 Tech Ready for DD (0)</button>
               <button type="button" id="short-starred-toggle" class="filter-btn star-filter-btn" aria-pressed="false">&#9733; Starred Only (0)</button>
               <button type="button" id="short-more-filters-btn" class="filter-btn more-filters-btn" aria-expanded="false">More Filters &#9662;</button>
               <button type="button" id="short-copy-tv-btn" class="copy-tv-btn">Copy to TradingView</button>
@@ -5216,6 +5582,7 @@
           <button type="button" id="bt-switch-pro-btn" class="bt-setup-btn active">Switch to Pro Mode for Monte Carlo &amp; Regime Matrix &rarr;</button>
         </div>
         <div id="bt-equity-chart-wrap" class="bt-chart-panel"></div>
+        <div id="bt-overfit-strip" class="bt-overfit-strip"></div>
         <div id="backtest-grid" class="backtest-grid"></div>
         <div id="bt-validation-grid" class="bt-validation-grid"></div>
         <div id="bt-trade-tape-section" class="bt-subpanel bt-tape-panel">
@@ -5330,7 +5697,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script id="build-meta" type="application/json">{"build_version": "v20", "report_date": "2026-12-15", "last_updated": "2026-12-15T20:09:57-05:00"}</script>
+  <script id="build-meta" type="application/json">{"build_version": "v21", "report_date": "2026-12-15", "last_updated": "2026-12-15T20:49:00-05:00"}</script>
   <script id="dashboard-data" type="application/json">null</script>
   <script>
     (function () {
@@ -5502,7 +5869,7 @@
       const freshnessLabelEl = document.getElementById("freshness-label");
       function updateFreshnessBadge(isoRaw, buildVer) {
         if (!freshnessBadgeEl || !freshnessLabelEl) return;
-        const ver = buildVer || BUILD_META.build_version || "v20";
+        const ver = buildVer || BUILD_META.build_version || "v21";
         freshnessBadgeEl.classList.remove("fresh-live", "fresh-aging", "fresh-stale");
         if (!isoRaw) {
           freshnessLabelEl.textContent = "Unknown";
@@ -5905,7 +6272,7 @@
         const archTag = g.setup_archetype ? (" · " + g.setup_archetype) : "";
         const tagTxt = isBlocked
           ? ("3/3 BLOCKED")
-          : (g.score === 3 ? ("3/3 TRADEABLE" + archTag) : (g.score + "/3" + archTag));
+          : (g.score === 3 ? ("3/3 READY FOR DD" + archTag) : (g.score + "/3" + archTag));
         const tagEl = makeEl("span", tagCls, tagTxt);
         if (isBlocked && g.veto_reason) tagEl.title = "Blocked: " + g.veto_reason;
         strip.appendChild(tagEl);
@@ -6264,7 +6631,7 @@
           const statusLabel = isBlocked
             ? ("3/3 BLOCKED \u2014 " + (confGate.veto_reason || "Risk Veto"))
             : confGate.score === 3
-              ? ("3/3 TRADEABLE" + archSuffix)
+              ? ("3/3 READY FOR DD" + archSuffix)
               : confGate.score === 2
                 ? ("2/3 WATCH ONLY" + archSuffix)
                 : (confGate.score + "/3 NO TRADE" + archSuffix);
@@ -7070,7 +7437,7 @@
       const lastUpdatedEl = document.getElementById("last-updated");
       lastUpdatedEl.textContent = fmtTimestamp(data.last_updated);
       if (data.last_updated) lastUpdatedEl.title = data.last_updated;
-      updateFreshnessBadge(data.last_updated, data.build_version || "v20");
+      updateFreshnessBadge(data.last_updated, data.build_version || "v21");
       document.getElementById("symbol-count").textContent =
         String(rows.length) + " Long · " + String(shortRows.length) + " Short";
       document.getElementById("spike-pill-count").textContent = String((legacyAlerts.volume_spikes || []).length);
@@ -7293,7 +7660,7 @@
         const isTradeable = isGateTradeable(g);
         const gateText = isBlocked
           ? ("3/3 BLOCKED - " + cleanPineStr(g.veto_reason || "Risk Veto"))
-          : (g.score === 3 ? ("3/3 TRADEABLE" + (g.setup_archetype ? (" (" + cleanPineStr(g.setup_archetype) + ")") : "")) : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE"));
+          : (g.score === 3 ? ("3/3 READY FOR DD" + (g.setup_archetype ? (" (" + cleanPineStr(g.setup_archetype) + ")") : "")) : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE"));
         const gateCol = isBlocked ? "#f43f5e" : g.score === 3 ? "#10b981" : g.score === 2 ? "#f59e0b" : "#94a3b8";
         const lineStyleSolid = isTradeable ? "hline.style_solid" : "hline.style_dashed";
         const lineW = isTradeable ? "2" : "1";
@@ -7791,6 +8158,39 @@
         edgeHdr.appendChild(edgeHdrBadges);
         edgeSec.appendChild(edgeHdr);
 
+        // v21 Data Confidence & Provenance Bar
+        const provBar = makeEl("div", "provenance-bar");
+        const provLeft = makeEl("div", "provenance-left");
+        const isProvVerified = row.data_confidence === "Verified" && Boolean(row.human_verified);
+        provLeft.appendChild(
+          makeEl(
+            "span",
+            isProvVerified ? "badge badge-green" : "badge badge-amber",
+            isProvVerified ? "Verified \u2713" : "Unverified \u00B7 Verify PR"
+          )
+        );
+        const asOfLabel = row.fundamentals_as_of || row.last_verified || "Unknown";
+        const ageMeta = row.is_stale_fundamentals
+          ? ("As of " + asOfLabel + " \u00B7 >90d stale")
+          : (row.data_age_days !== null && row.data_age_days !== undefined
+            ? ("As of " + asOfLabel + " \u00B7 " + row.data_age_days + "d")
+            : ("As of " + asOfLabel));
+        provLeft.appendChild(
+          makeEl("span", row.is_stale_fundamentals ? "provenance-meta is-stale" : "provenance-meta", ageMeta)
+        );
+        if (row.fundamental_pillar_capped) {
+          provLeft.appendChild(makeEl("span", "ticker-sub", "(70% val cap)"));
+        }
+        provBar.appendChild(provLeft);
+        if (row.source_url && /^https?:\/\//i.test(String(row.source_url).trim())) {
+          const provAnchor = makeEl("a", "provenance-link", "Verify SEDAR+ / PR \u2197");
+          provAnchor.href = String(row.source_url).trim();
+          provAnchor.target = "_blank";
+          provAnchor.rel = "noopener noreferrer";
+          provBar.appendChild(provAnchor);
+        }
+        edgeSec.appendChild(provBar);
+
         // Sub-block 0 (v20): Geological & Capital-Structure Audit
         const geoBlock = makeEl("div", "edge-subblock");
         const geoTitle = makeEl("div", "edge-subblock-title", "Geologist & Capital Structure Audit (v20)");
@@ -8251,6 +8651,34 @@
         const posCapNoteEl = makeEl("div", "pos-cap-note hidden", "");
         sec.appendChild(posCapNoteEl);
 
+        // v21 Pre-Trade Human DD Gate (3-checkbox checklist)
+        const ddGateBox = makeEl("div", "dd-gate-box");
+        const ddGateHead = makeEl("div", "dd-gate-head");
+        ddGateHead.appendChild(makeEl("span", "dd-gate-title", "Pre-Trade Human DD Gate"));
+        const ddStatusEl = makeEl("span", "dd-gate-status", "Complete 3-box DD checklist to unlock sizing");
+        ddGateHead.appendChild(ddStatusEl);
+        ddGateBox.appendChild(ddGateHead);
+
+        const ddList = makeEl("div", "dd-check-list");
+        const ddItems = [
+          "Checked latest SEDAR+ / press release",
+          "Verified cash & no imminent financing",
+          "Checked live broker bid/ask spread",
+        ];
+        const ddChecks = ddItems.map((labelTxt) => {
+          const lbl = makeEl("label", "dd-check-item");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "dd-check-input";
+          lbl.appendChild(cb);
+          lbl.appendChild(document.createTextNode(labelTxt));
+          ddList.appendChild(lbl);
+          return cb;
+        });
+        ddGateBox.appendChild(ddList);
+        sec.appendChild(ddGateBox);
+        const isDdCleared = () => ddChecks.every((cb) => cb.checked);
+
         const outGrid = makeEl("div", "drawer-grid");
         const makeOutKv = (labelText) => {
           const kv = makeEl("div", "drawer-kv");
@@ -8314,6 +8742,11 @@
             hintEl.textContent = "Enter positive Account Size, Risk %, Entry, and Stop values.";
             hintEl.classList.add("pos-error");
             [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            const cleared = isDdCleared();
+            ddGateBox.classList.toggle("is-cleared", cleared);
+            ddStatusEl.className = cleared ? "dd-gate-status is-cleared" : "dd-gate-status";
+            ddStatusEl.textContent = cleared ? "DD Gate Cleared \u2713" : "Complete 3-box DD checklist to unlock sizing";
+            outSizeEl.className = cleared ? "drawer-v mono dd-size-unlocked" : "drawer-v mono val-muted dd-size-locked";
             posCapNoteEl.classList.add("hidden");
             posExitWarnEl.classList.add("hidden");
             if (typeof onTradePlanChange === "function") onTradePlanChange(null);
@@ -8327,6 +8760,11 @@
               : "Long stop loss must be below entry price.";
             hintEl.classList.add("pos-error");
             [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            const cleared = isDdCleared();
+            ddGateBox.classList.toggle("is-cleared", cleared);
+            ddStatusEl.className = cleared ? "dd-gate-status is-cleared" : "dd-gate-status";
+            ddStatusEl.textContent = cleared ? "DD Gate Cleared \u2713" : "Complete 3-box DD checklist to unlock sizing";
+            outSizeEl.className = cleared ? "drawer-v mono dd-size-unlocked" : "drawer-v mono val-muted dd-size-locked";
             posCapNoteEl.classList.add("hidden");
             posExitWarnEl.classList.add("hidden");
             if (typeof onTradePlanChange === "function") onTradePlanChange(null);
@@ -8359,10 +8797,17 @@
             posCapNoteEl.classList.add("hidden");
           }
 
+          const ddCleared = isDdCleared();
+          ddGateBox.classList.toggle("is-cleared", ddCleared);
+          ddStatusEl.className = ddCleared ? "dd-gate-status is-cleared" : "dd-gate-status";
+          ddStatusEl.textContent = ddCleared ? "DD Gate Cleared \u2713" : "Complete 3-box DD checklist to unlock sizing";
+
           outRiskEl.textContent = wasCapped ? (fmtCad(actualDollarRisk) + " (vs " + fmtCad(targetDollarRisk) + ")") : fmtCad(actualDollarRisk);
           outRiskEl.className = "drawer-v mono val-amber";
           outSizeEl.textContent = shares.toLocaleString() + " sh (" + fmtCad(posValue) + ")";
-          outSizeEl.className = "drawer-v mono";
+          outSizeEl.className = ddCleared
+            ? "drawer-v mono val-green dd-size-unlocked"
+            : "drawer-v mono val-muted dd-size-locked";
           outAcctPctEl.textContent = acctPct.toFixed(1) + "%";
           outAcctPctEl.className = (wasCapped || acctPct > maxAllocPct) ? "drawer-v mono val-amber" : "drawer-v mono";
           outStopPctEl.textContent = (stopPct >= 0 ? "+" : "") + stopPct.toFixed(2) + "%";
@@ -8449,6 +8894,9 @@
 
         [acctInput, riskInput, maxAllocInput, entryInput, stopInput].forEach((inp) => {
           inp.addEventListener("input", recalc);
+        });
+        ddChecks.forEach((cb) => {
+          cb.addEventListener("change", recalc);
         });
         recalc();
         return {
@@ -9176,7 +9624,7 @@
 
       const longTradeableCount = rows.filter((r) => isGateTradeable(getRowConfluences(r, "long"))).length;
       if (longTradeableToggle) {
-        longTradeableToggle.textContent = "3/3 Tech Tradeable (" + longTradeableCount + ")";
+        longTradeableToggle.textContent = "3/3 Tech Ready for DD (" + longTradeableCount + ")";
         longTradeableToggle.title = "Filter to Long setups passing all 3 technical confluences (Level + RSI + Vol/RS)";
         longTradeableToggle.addEventListener("click", () => {
           longTradeableOnly = !longTradeableOnly;
@@ -10232,7 +10680,7 @@
 
       const shortTradeableCount = shortRows.filter((r) => isGateTradeable(getRowConfluences(r, "short"))).length;
       if (shortTradeableToggle) {
-        shortTradeableToggle.textContent = "3/3 Tech Tradeable (" + shortTradeableCount + ")";
+        shortTradeableToggle.textContent = "3/3 Tech Ready for DD (" + shortTradeableCount + ")";
         shortTradeableToggle.title = "Filter to Short setups passing all 3 technical confluences (Level + Bearish RSI + Breakdown Vol)";
         shortTradeableToggle.addEventListener("click", () => {
           shortTradeableOnly = !shortTradeableOnly;
@@ -11845,6 +12293,7 @@
         const kpiEl = document.getElementById("bt-lab-kpis");
         const compEl = document.getElementById("bt-exit-comp");
         const survEl = document.getElementById("bt-survivorship-note");
+        const overfitEl = document.getElementById("bt-overfit-strip");
         const gridEl = document.getElementById("backtest-grid");
         if (!hdrEl || !gridEl) return;
 
@@ -11856,6 +12305,7 @@
         if (kpiEl) kpiEl.innerHTML = "";
         if (compEl) compEl.innerHTML = "";
         if (survEl) survEl.innerHTML = "";
+        if (overfitEl) overfitEl.innerHTML = "";
 
         const availableKeys = BT_ORDERED_KEYS.filter((k) => Boolean(btSignals[k]));
         if (!availableKeys.length) {
@@ -12016,6 +12466,132 @@
         }
 
         if (activeObj) renderLabEquitySvg(activeObj, edgeStats.benchmark);
+
+        // v21 Overfitting Stress-Test Strip (Pro Mode: Ablation vs. Naive Baseline + ±15% Parameter Stability)
+        if (overfitEl) {
+          const abl = edgeStats && edgeStats.ablation_vs_baseline;
+          const stab = edgeStats && edgeStats.parameter_stability;
+          if (!abl && !stab) {
+            overfitEl.classList.add("hidden");
+          } else {
+            overfitEl.classList.remove("hidden");
+            // Card 1: vs. Naive Baseline
+            const ablCard = makeEl("div", "bt-overfit-card");
+            const ablHead = makeEl("div", "bt-overfit-head");
+            ablHead.appendChild(makeEl("span", "bt-subpanel-title", "vs. Naive Baseline"));
+            const beats = Boolean(abl && abl.beats_baseline);
+            const verdictTxt = (abl && abl.verdict) || (beats ? "Beats Naive Baseline" : "Lags Naive Baseline");
+            ablHead.appendChild(
+              makeEl("span", beats ? "badge badge-green" : "badge badge-amber", verdictTxt)
+            );
+            ablCard.appendChild(ablHead);
+
+            if (abl) {
+              const deltaR = Number(abl.v20_vs_baseline_delta_r || 0);
+              const deltaTxt = (deltaR >= 0 ? "+" : "") + deltaR.toFixed(3) + "R";
+              const deltaRow = makeEl("div", "bt-overfit-head");
+              deltaRow.appendChild(
+                makeEl(
+                  "span",
+                  deltaR > 0 ? "bt-overfit-delta val-green" : deltaR < 0 ? "bt-overfit-delta val-red" : "bt-overfit-delta",
+                  deltaTxt + " vs. Naive Baseline"
+                )
+              );
+              const deltaPf = Number(abl.v20_vs_baseline_delta_pf || 0);
+              deltaRow.appendChild(
+                makeEl(
+                  "span",
+                  "mono ticker-sub",
+                  "PF Delta: " + (deltaPf >= 0 ? "+" : "") + deltaPf.toFixed(2)
+                )
+              );
+              ablCard.appendChild(deltaRow);
+
+              const ablRows = makeEl("div", "bt-overfit-rows");
+              const mkAblRow = (lbl, obj) => {
+                const r = obj || {};
+                const rowDiv = makeEl("div", "bt-overfit-row");
+                rowDiv.appendChild(makeEl("span", "", lbl));
+                const pfTxt = r.profit_factor !== null && r.profit_factor !== undefined ? Number(r.profit_factor).toFixed(2) : "n/a";
+                const expVal = Number(r.expectancy_r || 0);
+                rowDiv.appendChild(
+                  makeEl(
+                    "span",
+                    expVal > 0 ? "mono val-green" : "mono val-amber",
+                    "PF " + pfTxt + " · " + (expVal >= 0 ? "+" : "") + expVal.toFixed(3) + "R · Win " + Number(r.win_rate_pct || 0).toFixed(1) + "% · n=" + (r.n || 0)
+                  )
+                );
+                ablRows.appendChild(rowDiv);
+              };
+              mkAblRow("v20 Longs (3/3 Rules)", abl.v20_longs);
+              mkAblRow("Naive Baseline (Close > 50 SMA + Metal > 50 SMA)", abl.baseline);
+              if (abl.v20_combined) {
+                mkAblRow("v20 Combined (Long + Short)", abl.v20_combined);
+              }
+              ablCard.appendChild(ablRows);
+            } else {
+              ablCard.appendChild(makeEl("span", "ticker-sub", "Ablation benchmark data unavailable."));
+            }
+            overfitEl.appendChild(ablCard);
+
+            // Card 2: Parameter Stability (±15%)
+            const stabCard = makeEl("div", "bt-overfit-card");
+            const stabHead = makeEl("div", "bt-overfit-head");
+            stabHead.appendChild(makeEl("span", "bt-subpanel-title", "Parameter Stability (\u00B115%)"));
+            const flagTxt = (stab && stab.stability_flag) || "Needle (Overfit Risk)";
+            const isPlateau = String(flagTxt).toLowerCase().includes("plateau");
+            stabHead.appendChild(
+              makeEl("span", isPlateau ? "badge badge-green" : "badge badge-red", flagTxt)
+            );
+            stabCard.appendChild(stabHead);
+
+            if (stab) {
+              const minPf = stab.min_profit_factor !== null && stab.min_profit_factor !== undefined ? Number(stab.min_profit_factor).toFixed(2) : "N/A";
+              const maxPf = stab.max_profit_factor !== null && stab.max_profit_factor !== undefined ? Number(stab.max_profit_factor).toFixed(2) : "N/A";
+              const thrPf = Number(stab.threshold_pf || 1.2).toFixed(2);
+              stabCard.appendChild(
+                makeEl(
+                  "div",
+                  "mono ticker-sub",
+                  "PF Range: " + minPf + " \u2013 " + maxPf + " (Threshold >= " + thrPf + " across all shifts)"
+                )
+              );
+
+              const pillsWrap = makeEl("div", "bt-shift-pills");
+              const shifts = Array.isArray(stab.shifts) ? stab.shifts : [];
+              shifts.forEach((sh) => {
+                const pass = Boolean(sh.passes_threshold);
+                const pill = makeEl("div", "bt-shift-pill " + (pass ? "is-pass" : "is-fail"));
+                pill.title = "RSI OS " + sh.rsi_oversold + " / OB " + sh.rsi_overbought + " · SMA " + sh.sma_length + " · ATR SL " + sh.atr_stop_mult + "x";
+                const topL = makeEl("div", "bt-overfit-head");
+                topL.appendChild(makeEl("span", "ticker-main", sh.label || ""));
+                topL.appendChild(makeEl("span", pass ? "val-green" : "val-red", pass ? "PASS" : "FAIL"));
+                pill.appendChild(topL);
+                const shPf = sh.profit_factor !== null && sh.profit_factor !== undefined ? Number(sh.profit_factor).toFixed(2) : "N/A";
+                const shExp = Number(sh.expectancy_r || 0);
+                pill.appendChild(
+                  makeEl(
+                    "span",
+                    pass ? "val-green" : "val-amber",
+                    "PF " + shPf + " · " + (shExp >= 0 ? "+" : "") + shExp.toFixed(3) + "R"
+                  )
+                );
+                pill.appendChild(
+                  makeEl(
+                    "span",
+                    "ticker-sub",
+                    "Win " + Number(sh.win_rate_pct || 0).toFixed(1) + "% · n=" + (sh.n || 0)
+                  )
+                );
+                pillsWrap.appendChild(pill);
+              });
+              stabCard.appendChild(pillsWrap);
+            } else {
+              stabCard.appendChild(makeEl("span", "ticker-sub", "Parameter stability data unavailable."));
+            }
+            overfitEl.appendChild(stabCard);
+          }
+        }
 
         // 5-Setup Compact Comparison Strip
         availableKeys.forEach((sigKey) => {
@@ -12228,6 +12804,7 @@
       // Private "My Active Book" Risk Drawer (100% browser localStorage)
       // =========================================================================
       const ACTIVE_BOOK_KEY = "jmb_active_book";
+      const TRADE_JOURNAL_KEY = "jmb_trade_journal";
       const activeBookBtn = document.getElementById("active-book-btn");
       const activeBookCountEl = document.getElementById("active-book-count");
       const bookDrawerEl = document.getElementById("book-drawer");
@@ -12245,7 +12822,48 @@
         }
       }
 
+      function sanitizeTradeJournalArray(arr) {
+        if (!Array.isArray(arr)) return [];
+        const clean = [];
+        arr.forEach((item) => {
+          if (!item || typeof item !== "object") return;
+          const tk = String(item.ticker || "").trim().toUpperCase();
+          const sigPx = Number(item.signal_price);
+          const fillPx = Number(item.fill_price);
+          const exitPx = Number(item.exit_price);
+          const realR = Number(item.realized_r);
+          if (!tk || !Number.isFinite(sigPx) || sigPx <= 0 || !Number.isFinite(fillPx) || fillPx <= 0 || !Number.isFinite(exitPx) || exitPx <= 0 || !Number.isFinite(realR)) {
+            return;
+          }
+          const sideNorm = String(item.side || "Long").toLowerCase() === "short" ? "Short" : "Long";
+          clean.push({
+            id: String(item.id || ("tj-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7))),
+            closed_at: String(item.closed_at || new Date().toISOString().slice(0, 10)).slice(0, 10),
+            ticker: tk,
+            side: sideNorm,
+            signal_price: sigPx,
+            fill_price: fillPx,
+            exit_price: exitPx,
+            realized_r: realR,
+            notes: String(item.notes || "").trim().slice(0, 240),
+          });
+        });
+        return clean;
+      }
+
+      function loadTradeJournal() {
+        try {
+          const raw = window.localStorage.getItem(TRADE_JOURNAL_KEY);
+          if (!raw) return [];
+          return sanitizeTradeJournalArray(JSON.parse(raw));
+        } catch (err) {
+          return [];
+        }
+      }
+
       let activeBookMap = loadActiveBookMap();
+      let tradeJournalList = loadTradeJournal();
+      let activeBookTab = "positions";
 
       function saveActiveBookMap() {
         try {
@@ -12253,6 +12871,22 @@
         } catch (err) {
           // Ignore storage quota / private mode restrictions
         }
+      }
+
+      function saveTradeJournal() {
+        try {
+          window.localStorage.setItem(TRADE_JOURNAL_KEY, JSON.stringify(tradeJournalList));
+        } catch (err) {
+          // Ignore storage quota / private mode restrictions
+        }
+      }
+
+      function calcTradeSlippagePct(entry) {
+        const sig = Number(entry && entry.signal_price);
+        const fill = Number(entry && entry.fill_price);
+        if (!Number.isFinite(sig) || sig <= 0 || !Number.isFinite(fill) || fill <= 0) return null;
+        const isShort = String((entry && entry.side) || "").toLowerCase() === "short";
+        return isShort ? ((sig - fill) / sig) * 100.0 : ((fill - sig) / sig) * 100.0;
       }
 
       function resolveBookCatalog() {
@@ -12549,10 +13183,297 @@
         analyticsEl.appendChild(jurSec);
       }
 
+      function renderTradeJournalTab() {
+        if (!bookDrawerBodyEl) return;
+
+        // 1. Live vs. Backtest KPI comparison strip
+        const totalTrades = tradeJournalList.length;
+        const wins = tradeJournalList.filter((t) => Number(t.realized_r) > 0).length;
+        const liveWinRate = totalTrades > 0 ? (wins / totalTrades) * 100.0 : null;
+        const liveAvgR = totalTrades > 0
+          ? tradeJournalList.reduce((acc, t) => acc + Number(t.realized_r || 0), 0) / totalTrades
+          : null;
+        const slipVals = tradeJournalList.map(calcTradeSlippagePct).filter((v) => v !== null && Number.isFinite(v));
+        const avgSlip = slipVals.length > 0
+          ? slipVals.reduce((a, b) => a + b, 0) / slipVals.length
+          : null;
+
+        const btWinRate = edgeCombined && edgeCombined.win_rate_pct !== undefined && edgeCombined.win_rate_pct !== null
+          ? Number(edgeCombined.win_rate_pct)
+          : null;
+        const btAvgR = edgeCombined && edgeCombined.expectancy_r !== undefined && edgeCombined.expectancy_r !== null
+          ? Number(edgeCombined.expectancy_r)
+          : null;
+
+        const kpiStrip = makeEl("div", "journal-kpi-strip");
+        const mkJournalKpi = (title, liveTxt, liveCls, btTxt) => {
+          const card = makeEl("div", "journal-kpi-card");
+          card.appendChild(makeEl("span", "drawer-k", title));
+          card.appendChild(makeEl("span", liveCls ? ("drawer-v mono " + liveCls) : "drawer-v mono", liveTxt));
+          card.appendChild(makeEl("span", "drawer-alpha-sub", btTxt));
+          kpiStrip.appendChild(card);
+        };
+
+        mkJournalKpi(
+          "Live Win Rate",
+          liveWinRate !== null ? (liveWinRate.toFixed(1) + "% (" + wins + "/" + totalTrades + ")") : "No trades yet",
+          liveWinRate !== null ? (liveWinRate >= 50 ? "val-green" : "val-amber") : "val-muted",
+          "Backtest: " + (btWinRate !== null ? (btWinRate.toFixed(1) + "%") : "N/A")
+        );
+        mkJournalKpi(
+          "Live Avg R",
+          liveAvgR !== null ? ((liveAvgR >= 0 ? "+" : "") + liveAvgR.toFixed(2) + "R") : "No trades yet",
+          liveAvgR !== null ? (liveAvgR > 0 ? "val-green" : liveAvgR < 0 ? "val-red" : "") : "val-muted",
+          "Backtest: " + (btAvgR !== null ? ((btAvgR >= 0 ? "+" : "") + btAvgR.toFixed(3) + "R") : "N/A")
+        );
+        mkJournalKpi(
+          "Avg Real Slippage %",
+          avgSlip !== null ? ((avgSlip >= 0 ? "+" : "") + avgSlip.toFixed(2) + "%") : "No trades yet",
+          avgSlip !== null ? (avgSlip <= 1.5 ? "val-green" : "val-red") : "val-muted",
+          "Model Slippage: 0.25%\u20131.50%"
+        );
+        bookDrawerBodyEl.appendChild(kpiStrip);
+
+        // 2. Log Closed Trade Form
+        const formCard = makeEl("form", "journal-form-card");
+        formCard.appendChild(makeEl("div", "drawer-section-title", "Log Closed Trade (Signal vs. Fill)"));
+
+        const catalog = resolveBookCatalog();
+        const dlId = "book-journal-ticker-list";
+        const dl = document.createElement("datalist");
+        dl.id = dlId;
+        Array.from(catalog.keys()).sort().forEach((k) => {
+          const entry = catalog.get(k);
+          const opt = document.createElement("option");
+          opt.value = (entry && entry.row && entry.row.ticker) ? entry.row.ticker : k;
+          dl.appendChild(opt);
+        });
+        formCard.appendChild(dl);
+
+        const formGrid = makeEl("div", "journal-form-grid");
+        const jUid = "tj-" + Math.random().toString(36).slice(2, 7);
+        const mkJInput = (labelTxt, type, placeholder, attrs) => {
+          const fld = makeEl("div", "journal-field");
+          const lbl = makeEl("label", "", labelTxt);
+          const inpId = jUid + "-" + labelTxt.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          lbl.htmlFor = inpId;
+          const inp = document.createElement("input");
+          inp.id = inpId;
+          inp.type = type;
+          inp.className = "journal-input";
+          if (placeholder) inp.placeholder = placeholder;
+          if (attrs) {
+            Object.keys(attrs).forEach((ak) => {
+              if (ak === "list") inp.setAttribute("list", attrs[ak]);
+              else inp[ak] = attrs[ak];
+            });
+          }
+          fld.appendChild(lbl);
+          fld.appendChild(inp);
+          formGrid.appendChild(fld);
+          return inp;
+        };
+
+        const tkInp = mkJInput("Ticker", "text", "e.g. GDXJ / ABX.TO", { list: dlId, required: true });
+
+        const sideFld = makeEl("div", "journal-field");
+        const sideLbl = makeEl("label", "", "Side");
+        const sideSelId = jUid + "-side";
+        sideLbl.htmlFor = sideSelId;
+        const sideSel = document.createElement("select");
+        sideSel.id = sideSelId;
+        sideSel.className = "journal-input";
+        ["Long", "Short"].forEach((sOpt) => {
+          const opt = document.createElement("option");
+          opt.value = sOpt;
+          opt.textContent = sOpt;
+          sideSel.appendChild(opt);
+        });
+        sideFld.appendChild(sideLbl);
+        sideFld.appendChild(sideSel);
+        formGrid.appendChild(sideFld);
+
+        const sigInp = mkJInput("Signal Price", "number", "e.g. 1.25", { step: "any", min: "0.0001", required: true });
+        const fillInp = mkJInput("Actual Fill Price", "number", "e.g. 1.27", { step: "any", min: "0.0001", required: true });
+        const exitInp = mkJInput("Exit Price", "number", "e.g. 1.55", { step: "any", min: "0.0001", required: true });
+        const rInp = mkJInput("Realized R-Multiple", "number", "e.g. 1.85", { step: "0.01", required: true });
+
+        const notesFld = makeEl("div", "journal-field full-span");
+        const notesLbl = makeEl("label", "", "Notes");
+        const notesId = jUid + "-notes";
+        notesLbl.htmlFor = notesId;
+        const notesInp = document.createElement("input");
+        notesInp.id = notesId;
+        notesInp.type = "text";
+        notesInp.className = "journal-input";
+        notesInp.placeholder = "Setup, spread/slippage context, exit reason...";
+        notesInp.maxLength = 240;
+        notesFld.appendChild(notesLbl);
+        notesFld.appendChild(notesInp);
+        formGrid.appendChild(notesFld);
+
+        formCard.appendChild(formGrid);
+
+        const formActions = makeEl("div", "book-toolbar");
+        const logBtn = makeEl("button", "book-btn-mini", "Log Closed Trade");
+        logBtn.type = "submit";
+        logBtn.style.color = "var(--green)";
+        logBtn.style.borderColor = "var(--green-border)";
+        formActions.appendChild(logBtn);
+        formCard.appendChild(formActions);
+
+        formCard.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ticker = String(tkInp.value || "").trim().toUpperCase();
+          const side = sideSel.value === "Short" ? "Short" : "Long";
+          const signal_price = Number(sigInp.value);
+          const fill_price = Number(fillInp.value);
+          const exit_price = Number(exitInp.value);
+          const realized_r = Number(rInp.value);
+          const notes = String(notesInp.value || "").trim();
+          if (!ticker || !Number.isFinite(signal_price) || signal_price <= 0 || !Number.isFinite(fill_price) || fill_price <= 0 || !Number.isFinite(exit_price) || exit_price <= 0 || !Number.isFinite(realized_r)) {
+            showToast("Enter valid Ticker, positive Signal/Fill/Exit prices, and Realized R.");
+            return;
+          }
+          tradeJournalList.unshift({
+            id: "tj-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            closed_at: new Date().toISOString().slice(0, 10),
+            ticker,
+            side,
+            signal_price,
+            fill_price,
+            exit_price,
+            realized_r,
+            notes,
+          });
+          saveTradeJournal();
+          renderActiveBookDrawer();
+          showToast("Logged closed trade for " + ticker + " (" + (realized_r >= 0 ? "+" : "") + realized_r.toFixed(2) + "R)", "green");
+        });
+        bookDrawerBodyEl.appendChild(formCard);
+
+        // 3. Logged Closed Trades Table
+        if (!tradeJournalList.length) {
+          bookDrawerBodyEl.appendChild(
+            makeEl(
+              "div",
+              "drawer-text-box",
+              "No closed trades logged yet. Log each completed fill above to measure real slippage vs. backtest assumptions."
+            )
+          );
+          return;
+        }
+
+        const tblWrap = makeEl("div", "journal-table-wrap");
+        const tbl = document.createElement("table");
+        tbl.className = "journal-table";
+        const thead = document.createElement("thead");
+        thead.innerHTML = "<tr><th>Date</th><th>Ticker</th><th>Side</th><th class=\"num\">Signal</th><th class=\"num\">Fill</th><th class=\"num\">Exit</th><th class=\"num\">Slip %</th><th class=\"num\">Real R</th><th>Notes</th><th></th></tr>";
+        tbl.appendChild(thead);
+        const tbody = document.createElement("tbody");
+
+        tradeJournalList.forEach((trItem) => {
+          const tr = document.createElement("tr");
+          tr.appendChild(makeEl("td", "mono ticker-sub", trItem.closed_at || ""));
+          tr.appendChild(makeEl("td", "ticker-main", trItem.ticker || ""));
+          const sideTd = document.createElement("td");
+          sideTd.appendChild(
+            makeEl(
+              "span",
+              trItem.side === "Short" ? "badge badge-red" : "badge badge-green",
+              trItem.side
+            )
+          );
+          tr.appendChild(sideTd);
+          tr.appendChild(makeEl("td", "num mono", fmtNum(trItem.signal_price, 3)));
+          tr.appendChild(makeEl("td", "num mono", fmtNum(trItem.fill_price, 3)));
+          tr.appendChild(makeEl("td", "num mono", fmtNum(trItem.exit_price, 3)));
+
+          const slipPct = calcTradeSlippagePct(trItem);
+          const slipCls = slipPct === null ? "num mono val-muted" : (slipPct > 1.5 ? "num mono val-red" : slipPct <= 0 ? "num mono val-green" : "num mono val-amber");
+          tr.appendChild(
+            makeEl(
+              "td",
+              slipCls,
+              slipPct !== null ? ((slipPct >= 0 ? "+" : "") + slipPct.toFixed(2) + "%") : "—"
+            )
+          );
+
+          const rNum = Number(trItem.realized_r || 0);
+          tr.appendChild(
+            makeEl(
+              "td",
+              rNum > 0 ? "num mono val-green" : rNum < 0 ? "num mono val-red" : "num mono",
+              (rNum >= 0 ? "+" : "") + rNum.toFixed(2) + "R"
+            )
+          );
+
+          const noteTd = makeEl("td", "ticker-sub", trItem.notes || "—");
+          noteTd.style.maxWidth = "140px";
+          noteTd.style.overflow = "hidden";
+          noteTd.style.textOverflow = "ellipsis";
+          if (trItem.notes) noteTd.title = trItem.notes;
+          tr.appendChild(noteTd);
+
+          const actTd = document.createElement("td");
+          const delBtn = makeEl("button", "book-btn-mini", "Delete");
+          delBtn.type = "button";
+          delBtn.addEventListener("click", () => {
+            tradeJournalList = tradeJournalList.filter((x) => x.id !== trItem.id);
+            saveTradeJournal();
+            renderActiveBookDrawer();
+            showToast("Deleted trade entry for " + trItem.ticker);
+          });
+          actTd.appendChild(delBtn);
+          tr.appendChild(actTd);
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        tblWrap.appendChild(tbl);
+        bookDrawerBodyEl.appendChild(tblWrap);
+      }
+
       function renderActiveBookDrawer() {
         if (!bookDrawerBodyEl) return;
         bookDrawerBodyEl.innerHTML = "";
         updateActiveBookCount();
+
+        // 2-Tab Switcher: Active Positions | Trade Journal (N)
+        const tabBar = makeEl("div", "book-tab-bar");
+        tabBar.setAttribute("role", "tablist");
+        const posTabBtn = makeEl(
+          "button",
+          activeBookTab === "positions" ? "book-tab-btn active" : "book-tab-btn",
+          "Active Positions"
+        );
+        posTabBtn.type = "button";
+        posTabBtn.setAttribute("role", "tab");
+        posTabBtn.setAttribute("aria-selected", String(activeBookTab === "positions"));
+        posTabBtn.addEventListener("click", () => {
+          activeBookTab = "positions";
+          renderActiveBookDrawer();
+        });
+
+        const jTabBtn = makeEl(
+          "button",
+          activeBookTab === "journal" ? "book-tab-btn active" : "book-tab-btn",
+          "Trade Journal (" + tradeJournalList.length + ")"
+        );
+        jTabBtn.type = "button";
+        jTabBtn.setAttribute("role", "tab");
+        jTabBtn.setAttribute("aria-selected", String(activeBookTab === "journal"));
+        jTabBtn.addEventListener("click", () => {
+          activeBookTab = "journal";
+          renderActiveBookDrawer();
+        });
+        tabBar.appendChild(posTabBtn);
+        tabBar.appendChild(jTabBtn);
+        bookDrawerBodyEl.appendChild(tabBar);
+
+        if (activeBookTab === "journal") {
+          renderTradeJournalTab();
+          return;
+        }
 
         // Privacy notice
         bookDrawerBodyEl.appendChild(
@@ -12779,10 +13700,11 @@
         const presetsVal = loadUserPresets();
         const backupObj = {
           app: "Canadian Junior Mining Brief",
-          version: "v19",
+          version: "v21",
           exported_at: new Date().toISOString(),
           keys: {
             jmb_active_book: activeBookMap,
+            jmb_trade_journal: tradeJournalList,
             jmb_starred_tickers: Array.from(starredTickers),
             jmb_saved_presets: presetsVal,
             jmb_filter_presets: presetsVal,
@@ -12833,6 +13755,15 @@
               }
               activeBookMap = nextBook;
               saveActiveBookMap();
+            }
+
+            const nextJournal = parseMaybe(src.jmb_trade_journal);
+            if (nextJournal !== undefined) {
+              if (!Array.isArray(nextJournal)) {
+                throw new Error("Invalid jmb_trade_journal format");
+              }
+              tradeJournalList = sanitizeTradeJournalArray(nextJournal);
+              saveTradeJournal();
             }
 
             const nextStars = parseMaybe(src.jmb_starred_tickers);
@@ -12888,7 +13819,7 @@
               const rec = activeBookMap[k] || {};
               return Number(rec.shares) > 0;
             }).length || Object.keys(activeBookMap || {}).length;
-            showToast("Restored " + restoredPos + " positions and " + starredTickers.size + " starred tickers", "green");
+            showToast("Restored " + restoredPos + " positions, " + tradeJournalList.length + " journal trades, and " + starredTickers.size + " starred tickers", "green");
           } catch (err) {
             showToast("Invalid backup JSON: " + (err.message || "Parse error"));
           } finally {
