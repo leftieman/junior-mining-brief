@@ -2299,6 +2299,32 @@
       color: var(--red);
     }
 
+    .pos-cap-note {
+      font-size: 0.71rem;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin: 4px 0 6px;
+      line-height: 1.35;
+    }
+
+    .proxy-type-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
     .metal-card-footer {
       display: flex;
       align-items: center;
@@ -3124,9 +3150,20 @@
 
     .bt-kpi-strip {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bt-survivorship-note {
       margin-bottom: 14px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
     }
 
     .bt-kpi-card {
@@ -4383,6 +4420,12 @@
       border: 1px solid var(--border-strong);
     }
 
+    .hud-status-blocked {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
     .hud-row {
       display: flex;
       align-items: baseline;
@@ -4477,6 +4520,12 @@
       border: 1px solid var(--border-hairline);
     }
 
+    .conf-score-tag.gate-blocked {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
     .tradeable-filter-btn.active {
       background: var(--green-bg);
       color: var(--green);
@@ -4516,6 +4565,12 @@
       background: var(--slate-bg);
       color: var(--text-muted);
       border: 1px solid var(--border-hairline);
+    }
+
+    .gate-mini-pill.gate-blocked {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
     }
 
     .drawer-lw-loading {
@@ -5056,6 +5111,7 @@
         <div id="backtest-header" class="backtest-header-bar"></div>
         <div id="bt-setup-selector" class="bt-lab-selector" role="tablist" aria-label="Backtest Setup Filter"></div>
         <div id="bt-lab-kpis" class="bt-kpi-strip"></div>
+        <div id="bt-survivorship-note" class="bt-survivorship-note"></div>
         <div id="bt-simple-pro-cta" class="bt-simple-cta">
           <span class="ticker-sub">Simple Mode shows the combined robustness summary. Switch to Pro Mode for equity curves, Monte Carlo DD95, OOS &amp; Regime Matrix, and Trade Tape.</span>
           <button type="button" id="bt-switch-pro-btn" class="bt-setup-btn active">Switch to Pro Mode for Monte Carlo &amp; Regime Matrix &rarr;</button>
@@ -5175,7 +5231,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script id="build-meta" type="application/json">{"build_version": "v18", "report_date": "2026-12-15", "last_updated": "2026-12-15T15:28:39-05:00"}</script>
+  <script id="build-meta" type="application/json">{"build_version": "v19", "report_date": "2026-12-15", "last_updated": "2026-12-15T20:09:57-05:00"}</script>
   <script id="dashboard-data" type="application/json">null</script>
   <script>
     (function () {
@@ -5640,11 +5696,17 @@
         };
       }
 
+      function isGateTradeable(g) {
+        return Boolean(g && Number(g.score) === 3 && String(g.status || "") !== "BLOCKED");
+      }
+
       function getRowConfluences(row, side) {
         if (!row || typeof row !== "object") {
           return {
             score: 0,
             status: "NO_TRADE",
+            veto_reason: "",
+            setup_archetype: "",
             tc1_location: { passed: false, name: "Level", label: "Unverified", level: null },
             tc2_momentum: { passed: false, name: "RSI", label: "Unverified", level: null },
             tc3_volume: { passed: false, name: "Vol", label: "Unverified", level: null },
@@ -5656,10 +5718,13 @@
           const score = Number.isFinite(Number(c.score))
             ? Number(c.score)
             : (Number(Boolean(c.tc1_location.passed)) + Number(Boolean(c.tc2_momentum.passed)) + Number(Boolean(c.tc3_volume.passed)));
-          const status = c.status || row.trade_status || (score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE");
+          const vetoReason = String(row.veto_reason || c.veto_reason || "");
+          const status = row.trade_status || c.status || (score === 3 ? (vetoReason ? "BLOCKED" : "TRADEABLE") : score === 2 ? "WATCH_ONLY" : "NO_TRADE");
           return {
             score,
             status,
+            veto_reason: vetoReason,
+            setup_archetype: String(row.setup_archetype || c.setup_archetype || ""),
             tc1_location: c.tc1_location,
             tc2_momentum: c.tc2_momentum,
             tc3_volume: c.tc3_volume,
@@ -5685,6 +5750,8 @@
         return {
           score,
           status: score === 3 ? "TRADEABLE" : score === 2 ? "WATCH_ONLY" : "NO_TRADE",
+          veto_reason: String(row.veto_reason || ""),
+          setup_archetype: String(row.setup_archetype || ""),
           tc1_location: {
             passed: tc1Pass,
             name: "Level",
@@ -5721,9 +5788,17 @@
           pill.title = it.label + ": " + ((it.p && it.p.label) || (passed ? "Passed" : "Missing"));
           strip.appendChild(pill);
         });
-        const tagCls = g.score === 3 ? "conf-score-tag gate-3" : g.score === 2 ? "conf-score-tag gate-2" : "conf-score-tag gate-low";
-        const tagTxt = g.score === 3 ? "3/3 TRADEABLE" : (g.score + "/3");
-        strip.appendChild(makeEl("span", tagCls, tagTxt));
+        const isBlocked = g.status === "BLOCKED";
+        const tagCls = isBlocked
+          ? "conf-score-tag gate-blocked"
+          : (g.score === 3 ? "conf-score-tag gate-3" : g.score === 2 ? "conf-score-tag gate-2" : "conf-score-tag gate-low");
+        const archTag = g.setup_archetype ? (" · " + g.setup_archetype) : "";
+        const tagTxt = isBlocked
+          ? ("3/3 BLOCKED")
+          : (g.score === 3 ? ("3/3 TRADEABLE" + archTag) : (g.score + "/3" + archTag));
+        const tagEl = makeEl("span", tagCls, tagTxt);
+        if (isBlocked && g.veto_reason) tagEl.title = "Blocked: " + g.veto_reason;
+        strip.appendChild(tagEl);
         return strip;
       }
 
@@ -5811,7 +5886,8 @@
         let activePriceLines = [];
 
         const confGate = getRowConfluences(row, side);
-        const isTradeable = confGate.score === 3;
+        const isBlocked = confGate.status === "BLOCKED";
+        const isTradeable = isGateTradeable(confGate);
 
         const pickFibRefLine = () => {
           const val = side === "short" ? Number(row.fib_61_8_res) : Number(row.fib_61_8);
@@ -5881,6 +5957,7 @@
           if (!plan || !Number.isFinite(plan.entry) || !Number.isFinite(plan.stop_loss) || !Number.isFinite(plan.tp1) || !Number.isFinite(plan.tp2)) {
             return;
           }
+          const previewSuffix = isBlocked ? " (Blocked)" : " (Preview)";
           const defs = isTradeable
             ? [
                 { price: Number(plan.tp2), color: "#10b981", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "TP2 (3.0R)" },
@@ -5889,10 +5966,10 @@
                 { price: Number(plan.stop_loss), color: "#f43f5e", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: "Stop Loss" },
               ]
             : [
-                { price: Number(plan.tp2), color: "rgba(16, 185, 129, 0.52)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP2 3R (Preview)" },
-                { price: Number(plan.tp1), color: "rgba(245, 158, 11, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 1.5R (Preview)" },
-                { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.55)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry (Preview)" },
-                { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.55)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL (Preview)" },
+                { price: Number(plan.tp2), color: "rgba(16, 185, 129, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP2 3R" + previewSuffix },
+                { price: Number(plan.tp1), color: "rgba(245, 158, 11, 0.45)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "TP1 1.5R" + previewSuffix },
+                { price: Number(plan.entry), color: "rgba(226, 232, 240, 0.50)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "Entry" + previewSuffix },
+                { price: Number(plan.stop_loss), color: "rgba(244, 63, 94, 0.48)", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL" + previewSuffix },
               ];
           defs.forEach((opt) => {
             try {
@@ -5986,16 +6063,21 @@
           const lwBox = makeEl("div", "drawer-lw-box");
           const hud = makeEl("div", "drawer-lw-hud");
           const hudHead = makeEl("div", "hud-head");
-          const statusCls = confGate.score === 3
-            ? "hud-status-badge hud-status-tradeable"
-            : confGate.score === 2
-              ? "hud-status-badge hud-status-watch"
-              : "hud-status-badge hud-status-notrade";
-          const statusLabel = confGate.score === 3
-            ? "3/3 TRADEABLE"
-            : confGate.score === 2
-              ? "2/3 WATCH ONLY"
-              : (confGate.score + "/3 NO TRADE");
+          const statusCls = isBlocked
+            ? "hud-status-badge hud-status-blocked"
+            : confGate.score === 3
+              ? "hud-status-badge hud-status-tradeable"
+              : confGate.score === 2
+                ? "hud-status-badge hud-status-watch"
+                : "hud-status-badge hud-status-notrade";
+          const archSuffix = confGate.setup_archetype ? (" · " + confGate.setup_archetype) : "";
+          const statusLabel = isBlocked
+            ? ("3/3 BLOCKED \u2014 " + (confGate.veto_reason || "Risk Veto"))
+            : confGate.score === 3
+              ? ("3/3 TRADEABLE" + archSuffix)
+              : confGate.score === 2
+                ? ("2/3 WATCH ONLY" + archSuffix)
+                : (confGate.score + "/3 NO TRADE" + archSuffix);
           hudHead.appendChild(makeEl("span", statusCls, statusLabel));
           hud.appendChild(hudHead);
           [
@@ -6350,6 +6432,7 @@
       const STARRED_STORAGE_KEY = "jmb_starred_tickers";
       const POS_ACCOUNT_STORAGE_KEY = "jmb_pos_sizer_account";
       const POS_RISK_STORAGE_KEY = "jmb_pos_sizer_risk";
+      const POS_MAX_ALLOC_STORAGE_KEY = "jmb_pos_sizer_max_alloc";
 
       const getStarKey = (row) => String((row && (row.ticker || row.yf_symbol)) || "").trim().toUpperCase();
 
@@ -7002,12 +7085,22 @@
           : [];
 
         const g = getRowConfluences(row, side);
-        const isTradeable = g.score === 3;
-        const gateText = g.score === 3 ? "3/3 TRADEABLE" : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE");
-        const gateCol = g.score === 3 ? "#10b981" : g.score === 2 ? "#f59e0b" : "#94a3b8";
+        const isBlocked = g.status === "BLOCKED";
+        const isTradeable = isGateTradeable(g);
+        const gateText = isBlocked
+          ? ("3/3 BLOCKED - " + cleanPineStr(g.veto_reason || "Risk Veto"))
+          : (g.score === 3 ? ("3/3 TRADEABLE" + (g.setup_archetype ? (" (" + cleanPineStr(g.setup_archetype) + ")") : "")) : g.score === 2 ? "2/3 WATCH ONLY" : (g.score + "/3 NO TRADE"));
+        const gateCol = isBlocked ? "#f43f5e" : g.score === 3 ? "#10b981" : g.score === 2 ? "#f59e0b" : "#94a3b8";
         const lineStyleSolid = isTradeable ? "hline.style_solid" : "hline.style_dashed";
         const lineW = isTradeable ? "2" : "1";
-        const pfx = isTradeable ? "" : " (Preview)";
+        const pfx = isTradeable ? "" : (isBlocked ? " (Blocked)" : " (Preview)");
+        const hudRowsCount = isBlocked ? 5 : 4;
+        const vetoRows = isBlocked
+          ? [
+              '    table.cell(hud, 0, 4, "VETO", text_color=color.new(#f43f5e, 0), text_size=size.small, text_halign=text.align_left)',
+              '    table.cell(hud, 1, 4, "' + cleanPineStr(g.veto_reason || "Structural Veto Active") + '", text_color=#f43f5e, text_size=size.small, text_halign=text.align_right)',
+            ]
+          : [];
 
         const fmtCellRow = (idx, label, pObj) => {
           const ok = Boolean(pObj && pObj.passed);
@@ -7039,13 +7132,14 @@
           'fill(hEntry, hTp1,  color=color.new(#10b981, 90), title="Reward Zone (0-1.5R)")',
           'fill(hTp1,   hTp2,  color=color.new(#10b981, 84), title="Reward Zone (1.5R-3.0R)")',
           "",
-          "var table hud = table.new(position.top_right, 2, 4, bgcolor=color.new(#0f172a, 14), border_width=1, border_color=color.new(#94a3b8, 65))",
+          "var table hud = table.new(position.top_right, 2, " + hudRowsCount + ", bgcolor=color.new(#0f172a, 14), border_width=1, border_color=color.new(#94a3b8, 65))",
           "if barstate.islast",
           '    table.cell(hud, 0, 0, "3-TECH GATE", text_color=color.new(#94a3b8, 0), text_size=size.small, text_halign=text.align_left)',
           '    table.cell(hud, 1, 0, "' + gateText + '", text_color=' + gateCol + ', text_size=size.small, text_halign=text.align_right)',
           ...fmtCellRow(1, "1. Level", g.tc1_location),
           ...fmtCellRow(2, "2. RSI", g.tc2_momentum),
           ...fmtCellRow(3, "3. Vol", g.tc3_volume),
+          ...vetoRows,
         ].join("\n");
       }
 
@@ -7745,11 +7839,14 @@
 
         let savedAccount = 100000;
         let savedRisk = 1.0;
+        let savedMaxAlloc = 8.0;
         try {
           const a = parseFloat(window.localStorage.getItem(POS_ACCOUNT_STORAGE_KEY));
           if (Number.isFinite(a) && a > 0) savedAccount = a;
           const rk = parseFloat(window.localStorage.getItem(POS_RISK_STORAGE_KEY));
           if (Number.isFinite(rk) && rk > 0) savedRisk = rk;
+          const ma = parseFloat(window.localStorage.getItem(POS_MAX_ALLOC_STORAGE_KEY));
+          if (Number.isFinite(ma) && ma > 0 && ma <= 100) savedMaxAlloc = ma;
         } catch (err) {}
 
         const fmtPxInput = (v) => {
@@ -7793,12 +7890,15 @@
 
         const acctInput = makeField("Account (C$)", "acct", String(savedAccount), "1000");
         const riskInput = makeField("Risk %", "risk", String(savedRisk), "0.25");
+        const maxAllocInput = makeField("Max Position %", "maxalloc", String(savedMaxAlloc), "0.5");
         const entryInput = makeField("Entry Price", "entry", fmtPxInput(entryNum), "0.01");
         const stopInput = makeField("Stop Loss", "stop", fmtPxInput(defaultStop), "0.01");
         sec.appendChild(inputsGrid);
 
         const hintEl = makeEl("p", "pos-hint", stopHintText || "Enter entry and stop levels to size position.");
         sec.appendChild(hintEl);
+        const posCapNoteEl = makeEl("div", "pos-cap-note hidden", "");
+        sec.appendChild(posCapNoteEl);
 
         const outGrid = makeEl("div", "drawer-grid");
         const makeOutKv = (labelText) => {
@@ -7837,6 +7937,8 @@
         const recalc = () => {
           const acct = parseFloat(acctInput.value);
           const riskPct = parseFloat(riskInput.value);
+          const maxAllocRaw = parseFloat(maxAllocInput.value);
+          const maxAllocPct = (Number.isFinite(maxAllocRaw) && maxAllocRaw > 0) ? Math.min(100, maxAllocRaw) : 8.0;
           const entry = parseFloat(entryInput.value);
           const stop = parseFloat(stopInput.value);
 
@@ -7846,11 +7948,15 @@
           if (Number.isFinite(riskPct) && riskPct > 0) {
             try { window.localStorage.setItem(POS_RISK_STORAGE_KEY, String(riskPct)); } catch (err) {}
           }
+          if (Number.isFinite(maxAllocRaw) && maxAllocRaw > 0 && maxAllocRaw <= 100) {
+            try { window.localStorage.setItem(POS_MAX_ALLOC_STORAGE_KEY, String(maxAllocRaw)); } catch (err) {}
+          }
 
           if (!Number.isFinite(acct) || acct <= 0 || !Number.isFinite(riskPct) || riskPct <= 0 || !Number.isFinite(entry) || entry <= 0 || !Number.isFinite(stop) || stop <= 0) {
             hintEl.textContent = "Enter positive Account Size, Risk %, Entry, and Stop values.";
             hintEl.classList.add("pos-error");
             [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            posCapNoteEl.classList.add("hidden");
             posExitWarnEl.classList.add("hidden");
             if (typeof onTradePlanChange === "function") onTradePlanChange(null);
             return;
@@ -7863,6 +7969,7 @@
               : "Long stop loss must be below entry price.";
             hintEl.classList.add("pos-error");
             [outRiskEl, outSizeEl, outAcctPctEl, outStopPctEl, outTarget15El, outTarget30El, outDaysExitEl].forEach((el) => { el.textContent = "—"; });
+            posCapNoteEl.classList.add("hidden");
             posExitWarnEl.classList.add("hidden");
             if (typeof onTradePlanChange === "function") onTradePlanChange(null);
             return;
@@ -7871,20 +7978,32 @@
           hintEl.textContent = stopHintText || "Live sizing updates as you edit inputs.";
           hintEl.classList.remove("pos-error");
 
-          const dollarRisk = acct * (riskPct / 100.0);
-          const shares = Math.floor(dollarRisk / riskPerShare);
+          const targetDollarRisk = acct * (riskPct / 100.0);
+          const rawShares = Math.floor(targetDollarRisk / riskPerShare);
+          const maxCapValue = acct * (maxAllocPct / 100.0);
+          const maxCapShares = Math.floor(maxCapValue / entry);
+          const wasCapped = rawShares > maxCapShares;
+          const shares = wasCapped ? maxCapShares : rawShares;
           const posValue = shares * entry;
+          const actualDollarRisk = shares * riskPerShare;
           const acctPct = (posValue / acct) * 100.0;
           const stopPct = ((stop - entry) / entry) * 100.0;
           const tp1 = side === "short" ? Math.max(0.0001, entry - 1.5 * riskPerShare) : (entry + 1.5 * riskPerShare);
           const tp2 = side === "short" ? Math.max(0.0001, entry - 3.0 * riskPerShare) : (entry + 3.0 * riskPerShare);
 
-          outRiskEl.textContent = fmtCad(dollarRisk);
+          if (wasCapped) {
+            posCapNoteEl.textContent = "Capped at " + maxAllocPct.toFixed(maxAllocPct % 1 === 0 ? 0 : 1) + "% max allocation (gap risk) — reduced from " + rawShares.toLocaleString() + " to " + shares.toLocaleString() + " sh.";
+            posCapNoteEl.classList.remove("hidden");
+          } else {
+            posCapNoteEl.classList.add("hidden");
+          }
+
+          outRiskEl.textContent = wasCapped ? (fmtCad(actualDollarRisk) + " (vs " + fmtCad(targetDollarRisk) + ")") : fmtCad(actualDollarRisk);
           outRiskEl.className = "drawer-v mono val-amber";
           outSizeEl.textContent = shares.toLocaleString() + " sh (" + fmtCad(posValue) + ")";
           outSizeEl.className = "drawer-v mono";
           outAcctPctEl.textContent = acctPct.toFixed(1) + "%";
-          outAcctPctEl.className = acctPct > 25 ? "drawer-v mono val-amber" : "drawer-v mono";
+          outAcctPctEl.className = (wasCapped || acctPct > maxAllocPct) ? "drawer-v mono val-amber" : "drawer-v mono";
           outStopPctEl.textContent = (stopPct >= 0 ? "+" : "") + stopPct.toFixed(2) + "%";
           outStopPctEl.className = "drawer-v mono val-red";
           outTarget15El.textContent = fmtTarget(tp1);
@@ -7923,7 +8042,7 @@
           }
         };
 
-        [acctInput, riskInput, entryInput, stopInput].forEach((inp) => {
+        [acctInput, riskInput, maxAllocInput, entryInput, stopInput].forEach((inp) => {
           inp.addEventListener("input", recalc);
         });
         recalc();
@@ -8066,6 +8185,15 @@
           const titleWrap = makeEl("div", "metal-title-wrap");
           titleWrap.appendChild(makeEl("span", "kpi-name", m.metal));
           if (m.proxy_symbol) titleWrap.appendChild(makeEl("span", "kpi-symbol", m.proxy_symbol));
+          if (m.proxy_type === "Sector ETF") {
+            const pPill = makeEl("span", "proxy-type-pill", "ETF Proxy");
+            pPill.title = "Sector ETF proxy (not raw spot commodity price)";
+            titleWrap.appendChild(pPill);
+          } else if (m.proxy_type === "Single-Stock Proxy") {
+            const pPill = makeEl("span", "proxy-type-pill", "Stock Proxy");
+            pPill.title = "Single-stock equity proxy; Headwind requires Bearish spot fundamentals";
+            titleWrap.appendChild(pPill);
+          }
           head.appendChild(titleWrap);
           head.appendChild(makeEl("span", confluenceBadgeCls(m.metal_confluence), m.metal_confluence));
           card.appendChild(head);
@@ -8398,6 +8526,11 @@
         const ratingBadges = makeEl("div", "alert-badges");
         ratingBadges.appendChild(makeEl("span", ratingBadgeCls(m.metal_tech_rating), "Tech: " + (m.metal_tech_rating || "Unverified")));
         ratingBadges.appendChild(makeEl("span", ratingBadgeCls(m.metal_fundamental_rating), "Fund: " + (m.metal_fundamental_rating || "Unverified")));
+        if (m.proxy_type === "Sector ETF") {
+          ratingBadges.appendChild(makeEl("span", "proxy-type-pill", "ETF Proxy"));
+        } else if (m.proxy_type === "Single-Stock Proxy") {
+          ratingBadges.appendChild(makeEl("span", "proxy-type-pill", "Stock Proxy"));
+        }
         if (m.rsi_14 !== null && m.rsi_14 !== undefined) {
           ratingBadges.appendChild(makeEl("span", "badge badge-neutral", "RSI(14): " + Number(m.rsi_14).toFixed(1)));
         }
@@ -8630,7 +8763,7 @@
       const shortStarredToggle = document.getElementById("short-starred-toggle");
       const shortTradeableToggle = document.getElementById("short-tradeable-toggle");
 
-      const longTradeableCount = rows.filter((r) => getRowConfluences(r, "long").score === 3).length;
+      const longTradeableCount = rows.filter((r) => isGateTradeable(getRowConfluences(r, "long"))).length;
       if (longTradeableToggle) {
         longTradeableToggle.textContent = "3/3 Tech Tradeable (" + longTradeableCount + ")";
         longTradeableToggle.title = "Filter to Long setups passing all 3 technical confluences (Level + RSI + Vol/RS)";
@@ -8912,7 +9045,7 @@
           if (activeCommodity !== "all" && r.commodity_bucket !== activeCommodity) return false;
           if (activeStage !== "all" && r.lassonde_key !== activeStage) return false;
           if (!matchesSetup(r, activeSetup)) return false;
-          if (longTradeableOnly && getRowConfluences(r, "long").score !== 3) return false;
+          if (longTradeableOnly && !isGateTradeable(getRowConfluences(r, "long"))) return false;
           if (highConvictionOnly && !r.is_strong_tailwind) return false;
           if (taxLossSniperOnly && !r.tax_loss_sniper) return false;
           if (maTargetsOnly && !r.is_ma_target) return false;
@@ -9049,13 +9182,19 @@
           const alphaStack = makeEl("div", "alpha-gate-stack");
           alphaStack.appendChild(buildAlphaPill(r));
           const longGate = getRowConfluences(r, "long");
-          const longGateCls = longGate.score === 3 ? "gate-mini-pill gate-3" : longGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
-          const longGatePill = makeEl("span", longGateCls, longGate.score + "/3");
-          longGatePill.title = [
+          const longBlocked = longGate.status === "BLOCKED";
+          const longGateCls = longBlocked
+            ? "gate-mini-pill gate-blocked"
+            : (longGate.score === 3 ? "gate-mini-pill gate-3" : longGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low");
+          const longGatePill = makeEl("span", longGateCls, longBlocked ? "3/3 BLK" : (longGate.score + "/3"));
+          const longTip = [
+            longGate.setup_archetype ? ("Archetype: " + longGate.setup_archetype) : "",
             "1. Level: " + longGate.tc1_location.label,
             "2. RSI: " + longGate.tc2_momentum.label,
             "3. Vol: " + longGate.tc3_volume.label,
-          ].join(" | ");
+            longBlocked && longGate.veto_reason ? ("BLOCKED: " + longGate.veto_reason) : "",
+          ].filter(Boolean);
+          longGatePill.title = longTip.join(" | ");
           alphaStack.appendChild(longGatePill);
           tdAlpha.appendChild(alphaStack);
           tr.appendChild(tdAlpha);
@@ -9646,7 +9785,7 @@
             matchesShortCommodity(r, val)
             && matchesShortFundamental(r, activeShortFundamental)
             && matchesShortTech(r, activeShortTech)
-            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
+            && (!shortTradeableOnly || isGateTradeable(getRowConfluences(r, "short")))
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
@@ -9659,7 +9798,7 @@
             matchesShortCommodity(r, activeShortCommodity)
             && matchesShortFundamental(r, val)
             && matchesShortTech(r, activeShortTech)
-            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
+            && (!shortTradeableOnly || isGateTradeable(getRowConfluences(r, "short")))
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
@@ -9672,7 +9811,7 @@
             matchesShortCommodity(r, activeShortCommodity)
             && matchesShortFundamental(r, activeShortFundamental)
             && matchesShortTech(r, val)
-            && (!shortTradeableOnly || getRowConfluences(r, "short").score === 3)
+            && (!shortTradeableOnly || isGateTradeable(getRowConfluences(r, "short")))
             && (!shortStarredOnly || starredTickers.has(getStarKey(r)))
             && matchesShortSearch(r, shortSearchQuery)
           )).length;
@@ -9680,7 +9819,7 @@
         });
       }
 
-      const shortTradeableCount = shortRows.filter((r) => getRowConfluences(r, "short").score === 3).length;
+      const shortTradeableCount = shortRows.filter((r) => isGateTradeable(getRowConfluences(r, "short"))).length;
       if (shortTradeableToggle) {
         shortTradeableToggle.textContent = "3/3 Tech Tradeable (" + shortTradeableCount + ")";
         shortTradeableToggle.title = "Filter to Short setups passing all 3 technical confluences (Level + Bearish RSI + Breakdown Vol)";
@@ -9817,7 +9956,7 @@
           if (!matchesShortCommodity(r, activeShortCommodity)) return false;
           if (!matchesShortFundamental(r, activeShortFundamental)) return false;
           if (!matchesShortTech(r, activeShortTech)) return false;
-          if (shortTradeableOnly && getRowConfluences(r, "short").score !== 3) return false;
+          if (shortTradeableOnly && !isGateTradeable(getRowConfluences(r, "short"))) return false;
           if (shortStarredOnly && !starredTickers.has(getStarKey(r))) return false;
           if (!matchesShortSearch(r, shortSearchQuery)) return false;
           return true;
@@ -9921,13 +10060,18 @@
           const alphaStack = makeEl("div", "alpha-gate-stack");
           alphaStack.appendChild(buildAlphaPill(r));
           const shortGate = getRowConfluences(r, "short");
-          const shortGateCls = shortGate.score === 3 ? "gate-mini-pill gate-3" : shortGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low";
-          const shortGatePill = makeEl("span", shortGateCls, shortGate.score + "/3");
-          shortGatePill.title = [
+          const shortBlocked = shortGate.status === "BLOCKED";
+          const shortGateCls = shortBlocked
+            ? "gate-mini-pill gate-blocked"
+            : (shortGate.score === 3 ? "gate-mini-pill gate-3" : shortGate.score === 2 ? "gate-mini-pill gate-2" : "gate-mini-pill gate-low");
+          const shortGatePill = makeEl("span", shortGateCls, shortBlocked ? "3/3 BLK" : (shortGate.score + "/3"));
+          const shortTip = [
             "1. Level: " + shortGate.tc1_location.label,
             "2. RSI: " + shortGate.tc2_momentum.label,
             "3. Vol: " + shortGate.tc3_volume.label,
-          ].join(" | ");
+            shortBlocked && shortGate.veto_reason ? ("BLOCKED: " + shortGate.veto_reason) : "",
+          ].filter(Boolean);
+          shortGatePill.title = shortTip.join(" | ");
           alphaStack.appendChild(shortGatePill);
           tdAlpha.appendChild(alphaStack);
           tr.appendChild(tdAlpha);
@@ -11278,6 +11422,7 @@
         const hdrEl = document.getElementById("backtest-header");
         const selEl = document.getElementById("bt-setup-selector");
         const kpiEl = document.getElementById("bt-lab-kpis");
+        const survEl = document.getElementById("bt-survivorship-note");
         const gridEl = document.getElementById("backtest-grid");
         if (!hdrEl || !gridEl) return;
 
@@ -11287,6 +11432,7 @@
         gridEl.innerHTML = "";
         if (selEl) selEl.innerHTML = "";
         if (kpiEl) kpiEl.innerHTML = "";
+        if (survEl) survEl.innerHTML = "";
 
         const availableKeys = BT_ORDERED_KEYS.filter((k) => Boolean(btSignals[k]));
         if (!availableKeys.length) {
@@ -11302,14 +11448,14 @@
         const hdrRight = makeEl(
           "span",
           "mono ticker-sub",
-          "SL 2*ATR(<=15%) · 50% @ 1.5R->BE · Trail 3R/20SMA · 25-150bps Slip · 8% Short Borrow"
+          "SL 2*ATR(<=15%) · Gap-Adj Open SL · 50% @ 1.5R->BE · Trail 3R/20SMA · 25-150bps Slip · 3-25% Tiered Borrow"
         );
         hdrEl.appendChild(hdrLeft);
         hdrEl.appendChild(hdrRight);
 
         const activeObj = getLabSetupObject(activeLabSetup);
 
-        // Top 5 Robustness KPI Strip (shown in both Simple & Pro modes)
+        // Top 6 Robustness KPI Strip (shown in both Simple & Pro modes)
         if (kpiEl && activeObj) {
           const addLabKpi = (lbl, valTxt, valCls, subTxt) => {
             const card = makeEl("div", "bt-kpi-card");
@@ -11325,6 +11471,19 @@
           const mcDd = activeObj.mc_dd95 !== null && activeObj.mc_dd95 !== undefined ? Number(activeObj.mc_dd95) : 0;
           const ex3Pf = activeObj.profit_factor_ex_top3 !== null && activeObj.profit_factor_ex_top3 !== undefined ? Number(activeObj.profit_factor_ex_top3) : null;
           const qKelly = activeObj.quarter_kelly_risk_pct !== null && activeObj.quarter_kelly_risk_pct !== undefined ? Number(activeObj.quarter_kelly_risk_pct) : 0;
+          const excessRet = activeObj.excess_return_vs_benchmark_pct !== null && activeObj.excess_return_vs_benchmark_pct !== undefined
+            ? Number(activeObj.excess_return_vs_benchmark_pct)
+            : (edgeStats && edgeStats.benchmark && edgeStats.benchmark.excess_return_vs_benchmark_pct !== undefined && edgeStats.benchmark.excess_return_vs_benchmark_pct !== null
+              ? Number(edgeStats.benchmark.excess_return_vs_benchmark_pct)
+              : null);
+          const bmRetVal = activeObj.benchmark_return_pct !== null && activeObj.benchmark_return_pct !== undefined
+            ? Number(activeObj.benchmark_return_pct)
+            : (edgeStats && edgeStats.benchmark && edgeStats.benchmark.total_return_pct !== undefined && edgeStats.benchmark.total_return_pct !== null
+              ? Number(edgeStats.benchmark.total_return_pct)
+              : null);
+          const gapSlips = activeObj.gap_slippage_events !== undefined && activeObj.gap_slippage_events !== null
+            ? Number(activeObj.gap_slippage_events)
+            : Number(uni.gap_slippage_events || 0);
           const isRobust = activeObj.robustness_flag === "Robust";
 
           addLabKpi(
@@ -11338,6 +11497,12 @@
             (expR >= 0 ? "+" : "") + expR.toFixed(3) + "R",
             expR > 0 ? "val-green" : expR < 0 ? "val-red" : "val-muted",
             "Avg Net: " + fmtPct(activeObj.avg_net_return_pct) + " · Hold: " + Number(activeObj.avg_days_held || 0).toFixed(1) + "d"
+          );
+          addLabKpi(
+            "Excess Return vs. Benchmark",
+            excessRet !== null ? fmtPct(excessRet) : "N/A",
+            excessRet !== null ? (excessRet >= 0 ? "val-green" : "val-red") : "val-muted",
+            "Strat " + fmtPct(activeObj.total_strategy_return_pct) + " vs " + ((edgeStats && edgeStats.benchmark && edgeStats.benchmark.symbol) || "^GSPTSE") + " " + (bmRetVal !== null ? fmtPct(bmRetVal) : "N/A") + " · Gap Slips: " + gapSlips
           );
           addLabKpi(
             "Monte Carlo DD95",
@@ -11360,6 +11525,12 @@
             qKelly > 0 ? "val-green" : "val-red",
             "Sharpe: " + Number(activeObj.sharpe_ratio || 0).toFixed(2) + " · n=" + (activeObj.n || 0) + (activeObj.low_sample_warning ? " (Low <30)" : "")
           );
+        }
+
+        if (survEl) {
+          const survText = (edgeStats && edgeStats.survivorship_note)
+            || "Methodology & Survivorship Note: This 3-year backtest runs on active 2026 watchlist tickers (excluding delisted or bankrupt juniors) and models overnight gap-through stops at Open alongside tiered short borrow (3%-25%). Judge durability primarily on Excess Return vs. Benchmark and Ex-Top-3 Profit Factor.";
+          survEl.textContent = survText;
         }
 
         // Lazy-skip heavy Pro DOM (SVG equity curve, validation tables, trade tape) in Simple Mode
@@ -12140,14 +12311,16 @@
       function exportLocalBackup() {
         let acctVal = null;
         let riskVal = null;
+        let maxAllocVal = null;
         try {
           acctVal = window.localStorage.getItem(POS_ACCOUNT_STORAGE_KEY);
           riskVal = window.localStorage.getItem(POS_RISK_STORAGE_KEY);
+          maxAllocVal = window.localStorage.getItem(POS_MAX_ALLOC_STORAGE_KEY);
         } catch (err) {}
         const presetsVal = loadUserPresets();
         const backupObj = {
           app: "Canadian Junior Mining Brief",
-          version: "v16",
+          version: "v19",
           exported_at: new Date().toISOString(),
           keys: {
             jmb_active_book: activeBookMap,
@@ -12158,6 +12331,7 @@
             jmb_view_mode: currentViewMode,
             jmb_pos_sizer_account: acctVal,
             jmb_pos_sizer_risk: riskVal,
+            jmb_pos_sizer_max_alloc: maxAllocVal,
           },
         };
         const stamp = new Date().toISOString().slice(0, 10);
@@ -12238,6 +12412,12 @@
               const riskNum = Number(src.jmb_pos_sizer_risk);
               if (Number.isFinite(riskNum) && riskNum > 0) {
                 try { window.localStorage.setItem(POS_RISK_STORAGE_KEY, String(riskNum)); } catch (e) {}
+              }
+            }
+            if (src.jmb_pos_sizer_max_alloc !== null && src.jmb_pos_sizer_max_alloc !== undefined) {
+              const maNum = Number(src.jmb_pos_sizer_max_alloc);
+              if (Number.isFinite(maNum) && maNum > 0 && maNum <= 100) {
+                try { window.localStorage.setItem(POS_MAX_ALLOC_STORAGE_KEY, String(maNum)); } catch (e) {}
               }
             }
 
